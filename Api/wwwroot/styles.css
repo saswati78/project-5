@@ -16,3 +16,14 @@ button:disabled { opacity: .5; cursor: progress; }
 .hint { background: #eef6ff; padding: .5rem; border-radius: 4px; }
 .busy { color: #555; }
 .fail { display: block; margin: .5rem 0; font-size: .9rem; }
+/* P5 owned: completion banner and small-screen layout (cells scale with the viewport, no horizontal scroll). */
+.completion { font-weight: 600; padding: .6rem .75rem; border-radius: 4px; margin: .5rem 0 .75rem; }
+.completion[data-status="won"] { color: #0b5d1e; background: #e6f6ea; border: 1px solid #7bc48c; }
+.completion[data-status="lost"] { color: #7a4a00; background: #fff4e0; border: 1px solid #e0b15a; }
+.side { min-width: 0; flex: 1 1 260px; }
+@media (max-width: 480px) {
+  main { margin: 1rem auto; }
+  .board { grid-template-columns: repeat(3, min(72px, 26vw)); grid-template-rows: repeat(3, min(72px, 26vw)); }
+  .moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls input { max-width: 100%; }
+}

@@ -44,6 +44,46 @@ CheckError(await ReadJsonAsync(unknown), "INVALID_REQUEST", "unknown direction")
 Check(JsonNode.DeepEquals(confirmed, await GetSessionAsync(client, id)), "GET after the unknown direction is unchanged");
 // <<< W5.06 owned
 
+// >>> P5 owned: completed-game rejection (win and loss) --------------------------------------------
+// Win: East, East, South, South reaches the exit with score 10. The next action is rejected with 409
+// GAME_COMPLETE, carries a requestId, and the stored envelope is unchanged.
+var winCreated = await ReadJsonAsync(await client.PostAsJsonAsync("/api/sessions", new { boardId = "reference" }));
+var winId = winCreated["sessionId"]!.GetValue<string>();
+JsonNode? winEnvelope = null;
+foreach (var direction in new[] { "east", "east", "south", "south" })
+{
+    var step = await MoveAsync(client, winId, direction);
+    Check((int)step.StatusCode == 200, $"win sequence: {direction} returns 200");
+    winEnvelope = await ReadJsonAsync(step);
+}
+Check(winEnvelope!["state"]!["status"]!.GetValue<string>() == "won", "win sequence ends with status won");
+Check(winEnvelope["state"]!["score"]!.GetValue<int>() == 10, "win sequence ends with score 10");
+Check(JsonNode.DeepEquals(winEnvelope, await GetSessionAsync(client, winId)), "GET after the win equals the won envelope");
+
+var afterWin = await MoveAsync(client, winId, "west");
+Check((int)afterWin.StatusCode == 409, "move after the win returns 409");
+CheckError(await ReadJsonAsync(afterWin), "GAME_COMPLETE", "move after the win");
+Check(JsonNode.DeepEquals(winEnvelope, await GetSessionAsync(client, winId)), "GET after the rejected move after the win is unchanged");
+
+// Loss: six moves that never reach the exit (East, West, East, West, East, West) use the whole budget.
+var lossCreated = await ReadJsonAsync(await client.PostAsJsonAsync("/api/sessions", new { boardId = "reference" }));
+var lossId = lossCreated["sessionId"]!.GetValue<string>();
+JsonNode? lossEnvelope = null;
+foreach (var direction in new[] { "east", "west", "east", "west", "east", "west" })
+{
+    var step = await MoveAsync(client, lossId, direction);
+    Check((int)step.StatusCode == 200, $"loss sequence: {direction} returns 200");
+    lossEnvelope = await ReadJsonAsync(step);
+}
+Check(lossEnvelope!["state"]!["status"]!.GetValue<string>() == "lost", "loss sequence ends with status lost");
+Check(lossEnvelope["state"]!["movesRemaining"]!.GetValue<int>() == 0, "loss sequence ends with zero moves");
+
+var afterLoss = await MoveAsync(client, lossId, "east");
+Check((int)afterLoss.StatusCode == 409, "move after the loss returns 409");
+CheckError(await ReadJsonAsync(afterLoss), "GAME_COMPLETE", "move after the loss");
+Check(JsonNode.DeepEquals(lossEnvelope, await GetSessionAsync(client, lossId)), "GET after the rejected move after the loss is unchanged");
+// <<< P5 owned
+
 // --- Supplied atomic save check (only when the host runs with TRAINING_FAILURES=1) ---------------
 if (Environment.GetEnvironmentVariable("TRAINING_FAILURES") == "1")
 {

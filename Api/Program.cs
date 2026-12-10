@@ -6,7 +6,7 @@ using Academy.Api;
 //   dotnet Api.dll --migrate     explicit migration, then exit (the container init step)
 
 // Release label compiled into the image and returned in X-Lab-Release (W5.08/W5.09 change it).
-const string Release = "known-good";
+const string Release = "p5-candidate"; // P5 owned: candidate label (the supplied known-good label is kept in the known-good commit)
 
 var migrate = args.Contains("--migrate");
 var builder = WebApplication.CreateBuilder(args.Where(a => a != "--migrate").ToArray());

@@ -1,0 +1,16 @@
+build: dotnet build /tmp/w5b-yokqr66c/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-schema-P4-02/build.log)
+  ok   migrations: same files on HEAD and base
+  ok   migrations: blob hashes identical to base (no new or changed migration)
+  ok   migrations: git diff vs base is empty
+  ok   reference: a move east is accepted through the API (HTTP 200)
+  ok   mansion-5x5: a move east is accepted through the API (HTTP 200)
+  ok   tables: Sessions plus the EF Core migration tables only
+  ok   Sessions columns are exactly SessionId, BoardId, StateJson (TEXT, NOT NULL)
+  ok   SessionId is the primary key
+  ok   migration history is exactly InitialSessions
+  ok   two rows, one per board
+  ok   reference row stores its session with no mansion-only key (hasKey absent)
+  ok   mansion row stores hasKey in StateJson (the Mansion fields use the same column)
+  ok   reference: stored row sessionId matches the API session
+  ok   mansion-5x5: stored row sessionId matches the API session
+PASS mansion schema checks (14/14) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-schema-P4-02

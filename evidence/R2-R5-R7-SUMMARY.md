@@ -15,6 +15,14 @@ R7 used source `9001b6e` for the restored candidate. Evidence commits after thes
 
 Supporting suites on the same code: rules 14/14 (reference) and 25/25 (Mansion); hint-server contract 25/25.
 
+## Gap closure (2026-12-11)
+
+The full Mansion acceptance status, with paths and limitations, is in [EVIDENCE-INDEX.md](EVIDENCE-INDEX.md).
+New in this pass: J4 hint service stopped (API and browser) PASS; J5 malformed hint replies PASS (13 cases, 2 controls);
+J6 rerun PASS; P4 schema PASS (migrations identical to `main`); U1–U25 rerun PASS. R3 known-good provenance is
+PARTIAL: the known-good source tree is identical to `main` commit `aed488b`, but the recorded commit `6ec2de92` is not in
+this repository (see [R3-known-good-provenance/README.md](R3-known-good-provenance/README.md)).
+
 ## R5 note (source run, not the candidate container)
 
 The R5 telemetry check ran the Mansion API **built from the source** (commit `22935de`), with

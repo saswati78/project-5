@@ -1,0 +1,12 @@
+build: dotnet build /tmp/w5b-s026nc1_/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/legacy-row-P1-01/main-build.log)
+build: dotnet build /tmp/w5b-0qivx4pb/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/legacy-row-P1-01/new-build.log)
+  ok   main wrote the reference session (East accepted)
+  ok   main's stored state has exactly the five reference fields
+  ok   current API reads the legacy row: 200
+  ok   the envelope read by the current API equals the one main wrote
+  ok   the reference state gains no mansion fields
+  ok   West on the legacy session is accepted (200)
+  ok   West costs exactly one move (6 -> 5 -> 4)
+  ok   the reference state keeps only the five original fields after the move
+  ok   the stored JSON for the reference session has no mansion fields
+PASS P1 legacy-row check (9/9) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/legacy-row-P1-01

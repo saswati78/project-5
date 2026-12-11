@@ -40,7 +40,7 @@ Returns 200 with the board (used by the page to draw the grid). Fields:
 }
 ```
 
-Note: `{"x":4,"y":1}` is the proposed wall fix (pending approval, see §8). Without it the exit can be reached without the key.
+Note: `{"x":4,"y":1}` is the approved wall (decision A, §8). Without it the exit can be reached without the key.
 
 Unknown board: 404 `NOT_FOUND`, with `requestId`.
 

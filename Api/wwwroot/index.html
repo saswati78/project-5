@@ -7,40 +7,64 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>Academy treasure hunt</h1>
-    <p class="lead">Week 5: the browser requests actions; the .NET API decides and stores the outcome.</p>
+  <main class="card">
+    <header class="top">
+      <h1>Treasure hunt</h1>
+      <button id="new-game" type="button" class="primary">New game</button>
+    </header>
 
-    <section class="controls" aria-label="Session">
-      <button id="new-game" type="button">New game</button>
-      <label>Session ID <input id="session-id" autocomplete="off" spellcheck="false" size="34"></label>
-      <button id="load-session" type="button">Load session</button>
-    </section>
-
-    <section class="play">
+    <div class="stage">
       <div id="board" class="board" role="grid" aria-label="Board"></div>
-      <div class="side">
-        <div class="moves" aria-label="Moves">
-          <button data-direction="north" type="button">North</button>
-          <button data-direction="west" type="button">West</button>
-          <button data-direction="east" type="button">East</button>
-          <button data-direction="south" type="button">South</button>
-        </div>
-        <p id="completion" class="completion" role="status" hidden></p>
-        <button id="hint" type="button">Hint</button>
-        <p id="hint-result" class="hint" hidden></p>
-        <label class="fail"><input id="fail-next" type="checkbox"> Fail next save (needs TRAINING_FAILURES=1)</label>
-        <dl id="state" class="state">
-          <dt>Position</dt><dd data-field="position">-</dd>
-          <dt>Moves remaining</dt><dd data-field="movesRemaining">-</dd>
-          <dt>Score</dt><dd data-field="score">-</dd>
-          <dt>Collected</dt><dd data-field="collected">-</dd>
-          <dt>Status</dt><dd data-field="status">-</dd>
+
+      <aside class="panel">
+        <dl class="stats">
+          <div><dt>Moves left</dt><dd data-field="movesRemaining">-</dd></div>
+          <div><dt>Score</dt><dd data-field="score">-</dd></div>
+          <div><dt>Status</dt><dd data-field="status">-</dd></div>
         </dl>
-        <p id="busy" class="busy" hidden>Waiting for the server...</p>
+
+        <p id="completion" class="completion" role="status" hidden></p>
+
+        <nav class="pad" aria-label="Moves">
+          <span class="spacer"></span>
+          <button data-direction="north" type="button" class="dir n">&#8593; North</button>
+          <span class="spacer"></span>
+          <button data-direction="west" type="button" class="dir w">&#8592; West</button>
+          <span class="spacer center"></span>
+          <button data-direction="east" type="button" class="dir e">East &#8594;</button>
+          <span class="spacer"></span>
+          <button data-direction="south" type="button" class="dir s">&#8595; South</button>
+          <span class="spacer"></span>
+        </nav>
+
+        <button id="hint" type="button" class="ghost">Get a hint</button>
+        <p id="hint-result" class="hint" hidden></p>
+
+        <p id="busy" class="busy" hidden>Working&hellip;</p>
         <p id="error" class="error" role="alert" hidden></p>
-      </div>
-    </section>
+
+        <details class="more">
+          <summary>Details</summary>
+          <dl class="stats small">
+            <div><dt>Position</dt><dd data-field="position">-</dd></div>
+            <div><dt>Collected</dt><dd data-field="collected">-</dd></div>
+          </dl>
+        </details>
+
+        <details class="more">
+          <summary>Session</summary>
+          <label class="field">Session ID
+            <input id="session-id" autocomplete="off" spellcheck="false">
+          </label>
+          <button id="load-session" type="button" class="ghost">Load session</button>
+        </details>
+
+        <details class="more">
+          <summary>Testing</summary>
+          <label class="fail"><input id="fail-next" type="checkbox"> Fail next save (needs TRAINING_FAILURES=1)</label>
+        </details>
+      </aside>
+    </div>
   </main>
   <script type="module" src="app.js"></script>
 </body>

@@ -14,6 +14,7 @@
 //   timeout     the simulated model answers after the deadline (-> fallback)
 // Fallback: the first permitted direction in N, E, S, W order, or null. Advice never changes state.
 import http from 'node:http';
+import { pathToFileURL } from 'node:url';
 
 const PORT = Number(process.env.HINT_PORT ?? 5056);
 const MODE = process.env.HINT_MODE ?? 'success';
@@ -81,7 +82,7 @@ function validate(answer, permitted) {
     && typeof answer.explanation === 'string' && answer.explanation.length > 0 && answer.explanation.length <= MAX_EXPLANATION;
 }
 
-async function advise(request) {
+export async function advise(request) {
   const answer = await Promise.race([simulatedModel(request), sleep(DEADLINE_MS).then(() => 'TIMEOUT')]);
   if (answer !== 'TIMEOUT' && validate(answer, request.permitted)) {
     return { hint: { action: move(answer.direction), explanation: answer.explanation }, source: 'model' };
@@ -129,4 +130,7 @@ const server = http.createServer(async (req, res) => {
   send(res, 200, result, requestId);
 });
 
-server.listen(PORT, '127.0.0.1', () => console.log(`Hint server (simulated model mode: ${MODE}) on http://127.0.0.1:${PORT}`));
+// Start listening only when run directly (node server.mjs). Tests import the functions without a port.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  server.listen(PORT, '127.0.0.1', () => console.log(`Hint server (simulated model mode: ${MODE}) on http://127.0.0.1:${PORT}`));
+}

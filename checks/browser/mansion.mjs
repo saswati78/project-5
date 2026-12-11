@@ -6,11 +6,13 @@
 // the expected results of each scripted move.
 import { chromium } from 'playwright';
 
-const [base] = process.argv.slice(2);
+const [base, hintMode = 'success'] = process.argv.slice(2);
 if (!base) {
-  console.error('usage: node mansion.mjs <baseUrl>');
+  console.error('usage: node mansion.mjs <baseUrl> [success|validation|timeout]');
   process.exit(2);
 }
+// The hint source the server must report for this hint mode (simulated model: success gives "model").
+const EXPECTED_HINT_SOURCE = hintMode === 'success' ? 'model' : 'fallback';
 const MANSION = `${base}/mansion.html`;
 const REFERENCE = `${base}/`;
 const MANSION_KEY = 'haunted-mansion.lastSessionId';
@@ -274,8 +276,8 @@ test('B9', 'Hint: the server suggests a permitted direction, shown clearly; the 
   const before = await snapshot(page);
   const beforeServer = await stored(page);
   const { status, body } = await askHint(page);
-  check(status === 200 && body && body.hint && ['model', 'fallback'].includes(body.source),
-    `hint returned HTTP ${status} with a hint and source ${body?.source}`);
+  check(status === 200 && body && body.hint && body.source === EXPECTED_HINT_SOURCE,
+    `hint returned HTTP ${status} with source ${body?.source} (mode ${hintMode} expects ${EXPECTED_HINT_SOURCE})`);
   // At the start, the only permitted direction is east (north is a wall, west and south are the edge).
   check(body?.hint?.action?.direction === 'east', `suggested direction is east, the only permitted move (got ${body?.hint?.action?.direction})`);
   const box = page.locator('#hint-result');

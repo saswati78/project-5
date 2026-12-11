@@ -283,7 +283,7 @@ public class MansionRulesTests
         Assert.True(revisit.Accepted);
         Assert.Equal(away.MovesRemaining - 1, revisit.State.MovesRemaining);
         Assert.Equal(atB.Score, revisit.State.Score);
-        Assert.Single(revisit.State.GhostsEncountered.Where(id => id == "ghost-b"));
+        Assert.Equal(1, revisit.State.GhostsEncountered.Count(id => id == "ghost-b"));
     }
 
     [Fact]

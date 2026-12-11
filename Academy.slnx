@@ -4,4 +4,5 @@
   <Project Path="Rules/Rules.csproj" />
   <Project Path="Rules.Mansion.Tests/Rules.Mansion.Tests.csproj" />
   <Project Path="Tests/Tests.csproj" />
+  <Project Path="Tests.Mansion/Tests.Mansion.csproj" />
 </Solution>

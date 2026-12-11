@@ -1,0 +1,41 @@
+build: dotnet build /tmp/w5b-1ubgrt52/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-hint-failure-J4J5-01/build.log)
+  ok   J4 setup: nothing listens on the hint port (service stopped)
+  ok   J4 hint with the service stopped -> 503
+  ok   J4 error code HINT_UNAVAILABLE
+  ok   J4 error carries a requestId
+  ok   J4 stored state unchanged by the failed hint
+  ok   J4 game still accepts a move east while the hint service is down
+  ok   J4 the move charged one move
+  ok   J4 browser: page shows the unavailable message, state unchanged, move accepted (exit 0)
+  ok   J5 setup: session at start (0,4), permitted only east
+  ok   J5 not JSON: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 not JSON: stored state unchanged
+  ok   J5 JSON array instead of an object: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 JSON array instead of an object: stored state unchanged
+  ok   J5 JSON string instead of an object: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 JSON string instead of an object: stored state unchanged
+  ok   J5 source is not model or fallback: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 source is not model or fallback: stored state unchanged
+  ok   J5 source missing: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 source missing: stored state unchanged
+  ok   J5 hint is a string, not an object: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 hint is a string, not an object: stored state unchanged
+  ok   J5 hint without action: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 hint without action: stored state unchanged
+  ok   J5 action type is not move: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 action type is not move: stored state unchanged
+  ok   J5 direction is a compass word not in permittedDirections (north: wall): service reached, 503 HINT_UNAVAILABLE
+  ok   J5 direction is a compass word not in permittedDirections (north: wall): stored state unchanged
+  ok   J5 direction is not a compass direction (up): service reached, 503 HINT_UNAVAILABLE
+  ok   J5 direction is not a compass direction (up): stored state unchanged
+  ok   J5 explanation empty: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 explanation empty: stored state unchanged
+  ok   J5 explanation longer than 160 characters: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 explanation longer than 160 characters: stored state unchanged
+  ok   J5 hint service answers HTTP 500: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 hint service answers HTTP 500: stored state unchanged
+  ok   control: valid model hint east -> 200
+  ok   control: valid model hint east -> 200: stored state unchanged
+  ok   control: valid fallback with no hint -> 200
+  ok   control: valid fallback with no hint -> 200: stored state unchanged
+PASS mansion hint failure checks (39/39) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-hint-failure-J4J5-01

@@ -1,0 +1,9 @@
+build: dotnet build /tmp/w5b-vbg23njm/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-hint-contract-01/build.log)
+Traceback (most recent call last):
+  File "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/checks/mansion_hint_contract_check.py", line 147, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/checks/mansion_hint_contract_check.py", line 131, in main
+    sorted(sent.keys()) == ["permittedDirections", "position", "stateVersion", "target"]))
+           ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'keys'

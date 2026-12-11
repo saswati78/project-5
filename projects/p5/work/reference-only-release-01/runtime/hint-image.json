@@ -1,0 +1,8 @@
+{
+  "image": "localhost/academy-w5-hint:src-ae6aafef9a1e",
+  "sourceSha256": "ae6aafef9a1edc3f2da2bcf19fb65a6c4211f993e5878267a9fc4dd2096fe9cc",
+  "how": "reused (label matches the source hash)",
+  "contractTests": [
+    "no hint contract tests in this source (nothing to run)"
+  ]
+}

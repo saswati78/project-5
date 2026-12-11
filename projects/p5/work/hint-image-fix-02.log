@@ -1,0 +1,163 @@
+$ podman run --rm --entrypoint node -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source/hint-server/test:/hint/test:ro localhost/academy-w5-hint:src-5d3e81b4af44 --test test/contract.test.mjs
+TAP version 13
+# Subtest: accepts a well-formed request
+ok 1 - accepts a well-formed request
+  ---
+  duration_ms: 2.360971
+  type: 'test'
+  ...
+# Subtest: accepts an empty permitted list (finished game) and a null target
+ok 2 - accepts an empty permitted list (finished game) and a null target
+  ---
+  duration_ms: 0.639761
+  type: 'test'
+  ...
+# Subtest: rejects an unknown direction
+ok 3 - rejects an unknown direction
+  ---
+  duration_ms: 0.566845
+  type: 'test'
+  ...
+# Subtest: rejects an upper-case direction
+ok 4 - rejects an upper-case direction
+  ---
+  duration_ms: 0.141222
+  type: 'test'
+  ...
+# Subtest: rejects a duplicate direction
+ok 5 - rejects a duplicate direction
+  ---
+  duration_ms: 0.136543
+  type: 'test'
+  ...
+# Subtest: rejects a non-array permitted list
+ok 6 - rejects a non-array permitted list
+  ---
+  duration_ms: 0.17796
+  type: 'test'
+  ...
+# Subtest: rejects a missing permitted list
+ok 7 - rejects a missing permitted list
+  ---
+  duration_ms: 0.111539
+  type: 'test'
+  ...
+# Subtest: rejects a missing position
+ok 8 - rejects a missing position
+  ---
+  duration_ms: 0.114822
+  type: 'test'
+  ...
+# Subtest: rejects a non-integer position
+ok 9 - rejects a non-integer position
+  ---
+  duration_ms: 0.372961
+  type: 'test'
+  ...
+# Subtest: rejects a target without a label
+ok 10 - rejects a target without a label
+  ---
+  duration_ms: 0.574598
+  type: 'test'
+  ...
+# Subtest: rejects a target with a non-integer coordinate
+ok 11 - rejects a target with a non-integer coordinate
+  ---
+  duration_ms: 0.255276
+  type: 'test'
+  ...
+# Subtest: rejects the old board/state contract
+ok 12 - rejects the old board/state contract
+  ---
+  duration_ms: 0.10672
+  type: 'test'
+  ...
+# Subtest: rejects a non-object body
+ok 13 - rejects a non-object body
+  ---
+  duration_ms: 0.081646
+  type: 'test'
+  ...
+# Subtest: rejects no body
+ok 14 - rejects no body
+  ---
+  duration_ms: 0.147648
+  type: 'test'
+  ...
+# Subtest: success mode never returns a direction outside permittedDirections
+ok 15 - success mode never returns a direction outside permittedDirections
+  ---
+  duration_ms: 1.287764
+  type: 'test'
+  ...
+# Subtest: success mode prefers the permitted direction closest to the target
+ok 16 - success mode prefers the permitted direction closest to the target
+  ---
+  duration_ms: 0.442804
+  type: 'test'
+  ...
+# Subtest: a single permitted direction is the only possible answer
+ok 17 - a single permitted direction is the only possible answer
+  ---
+  duration_ms: 0.379177
+  type: 'test'
+  ...
+# Subtest: no permitted direction gives hint null with source fallback
+ok 18 - no permitted direction gives hint null with source fallback
+  ---
+  duration_ms: 0.28007
+  type: 'test'
+  ...
+# Subtest: HTTP success mode answers only with a permitted direction
+ok 19 - HTTP success mode answers only with a permitted direction
+  ---
+  duration_ms: 201.531788
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode answers only with a permitted direction
+ok 20 - HTTP validation mode answers only with a permitted direction
+  ---
+  duration_ms: 199.16083
+  type: 'test'
+  ...
+# Subtest: HTTP timeout mode answers only with a permitted direction
+ok 21 - HTTP timeout mode answers only with a permitted direction
+  ---
+  duration_ms: 596.122859
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+ok 22 - HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+  ---
+  duration_ms: 177.323529
+  type: 'test'
+  ...
+# Subtest: HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+ok 23 - HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+  ---
+  duration_ms: 196.338687
+  type: 'test'
+  ...
+# Subtest: server.mjs does not import or mention treasure-rules.mjs
+ok 24 - server.mjs does not import or mention treasure-rules.mjs
+  ---
+  duration_ms: 2.239932
+  type: 'test'
+  ...
+# Subtest: no hint-service file imports treasure-rules.mjs
+ok 25 - no hint-service file imports treasure-rules.mjs
+  ---
+  duration_ms: 2.382133
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1588.256694
+
+exit 0

@@ -1,0 +1,25 @@
+{
+  "serviceUrl": "http://127.0.0.1:59765",
+  "time": "2026-12-11T06:03:22+00:00",
+  "healthRelease": "p5-candidate",
+  "retainedForLaterChecks": "a5f85e2fddff47ce9d4695c96e1435b9",
+  "checks": {
+    "create 201": true,
+    "East 200, x=1, five moves": true,
+    "GET agrees with East": true,
+    "hint 200, legal direction (east, source fallback)": true,
+    "hint did not change state": true
+  },
+  "newSession": "a5f85e2fddff47ce9d4695c96e1435b9",
+  "hint": {
+    "hint": {
+      "action": {
+        "type": "move",
+        "direction": "east"
+      },
+      "explanation": "Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order."
+    },
+    "source": "fallback",
+    "requestId": "req-fca28a6dc7df"
+  }
+}

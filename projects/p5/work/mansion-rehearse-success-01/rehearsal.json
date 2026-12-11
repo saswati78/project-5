@@ -1,0 +1,33 @@
+{
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-rehearse-success-01",
+  "hintMode": "success",
+  "liveModel": false,
+  "httpTestsExit": 0,
+  "hintPassed": true,
+  "hintEvidence": {
+    "sessionId": "8a584acdd4e1471c97275a10b115320f",
+    "hint": {
+      "hint": {
+        "action": {
+          "type": "move",
+          "direction": "east"
+        },
+        "explanation": "Simulated model: east moves you closer to the treasure."
+      },
+      "source": "model",
+      "requestId": "req-ee90e0748264"
+    },
+    "stateAfterHint": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    }
+  },
+  "browserPassed": true,
+  "retainedAfterRestart": true
+}

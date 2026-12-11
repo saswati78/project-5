@@ -1,0 +1,44 @@
+stage tests: run.py test --source /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-01/source
+source: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-01/source
+build: dotnet build /tmp/w5b-_7xmnkpq/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-01/p-832b360c5e6f.partial/t/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-01/p-832b360c5e6f.partial/t/data/game.db
+hint server: simulated model mode 'success' on port 42307
+api: http://127.0.0.1:50725 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-01/p-832b360c5e6f.partial/t/data/game.db)
+tests: dotnet Tests/bin/Release/net10.0/Tests.dll
+Testing http://127.0.0.1:50725
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/a9656774af184af099e00815be8e44f4 returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/a9656774af184af099e00815be8e44f4 returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/a9656774af184af099e00815be8e44f4 returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/a9656774af184af099e00815be8e44f4 returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/a9656774af184af099e00815be8e44f4 returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+PASS HTTP integration tests (session a9656774af184af099e00815be8e44f4)
+tests exit 0
+PASS run.py test (workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-01/p-832b360c5e6f.partial/t)
+stage publish: dotnet publish Api/Api.csproj -c Release
+stage image: podman build -t localhost/academy-w5-api:known-good-832b360c5e6f
+PASS pipeline for source commit 832b360c5e6f56dba5a26f26cd842264273013df
+image:   localhost/academy-w5-api:known-good-832b360c5e6f
+imageId: a28e0b089f7ea88eba1c8719e6a0fa6e6f34a73d968f2e4a07d6a5cd3a635301
+result:  /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-01/pipeline-832b360c5e6f56dba5a26f26cd842264273013df/result.json

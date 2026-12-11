@@ -1,0 +1,62 @@
+{
+  "coreFieldValues": {
+    "collected": [],
+    "movesRemaining": 25,
+    "position": {
+      "x": 1,
+      "y": 4
+    },
+    "score": 0,
+    "status": "playing"
+  },
+  "coreFieldsEqual": true,
+  "getMansionBoard": 404,
+  "getMansionPage": 404,
+  "getSession": 200,
+  "identifiersEqual": true,
+  "mansionOnlyFieldsExpected": {
+    "doorOpen": false,
+    "ghostsEncountered": [],
+    "hasKey": false
+  },
+  "mansionOnlyFieldsOmitted": [
+    "hasKey",
+    "doorOpen",
+    "ghostsEncountered"
+  ],
+  "release": "known-good",
+  "returnedEnvelope": {
+    "boardId": "mansion-5x5",
+    "id": "6069cadf771e4a6ea050b71897fb8056",
+    "sessionId": "6069cadf771e4a6ea050b71897fb8056",
+    "state": {
+      "collected": [],
+      "movesRemaining": 25,
+      "position": {
+        "x": 1,
+        "y": 4
+      },
+      "score": 0,
+      "status": "playing"
+    }
+  },
+  "savedEnvelope": {
+    "boardId": "mansion-5x5",
+    "id": "6069cadf771e4a6ea050b71897fb8056",
+    "sessionId": "6069cadf771e4a6ea050b71897fb8056",
+    "state": {
+      "collected": [],
+      "doorOpen": false,
+      "ghostsEncountered": [],
+      "hasKey": false,
+      "movesRemaining": 25,
+      "position": {
+        "x": 1,
+        "y": 4
+      },
+      "score": 0,
+      "status": "playing"
+    }
+  },
+  "sessionId": "6069cadf771e4a6ea050b71897fb8056"
+}

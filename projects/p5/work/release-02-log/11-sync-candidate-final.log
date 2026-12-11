@@ -1,0 +1,14 @@
+init container: localhost/academy-w5-api:known-good-6ec2de92c9ca --migrate (volume academy-w5-rel-9e0a8921-data)
+  No pending migrations. Applied: 20261010222958_InitialSessions / Database: /data/game.db
+LOCAL RECONCILE (not Argo CD): Recreate on this machine
+configuration revision 49814b6e22a6ec5eb57fec3b561b0ba1e4ec641c; image localhost/academy-w5-api:p5-candidate-5c62ad2ad510
+runtime image ID 650af900261d4ae0fc04aacb55cd2dc60238e41c39d29f3f0f6a188e17f447f2; ready True; health release p5-candidate
+deployment record: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-02/deployments/deployment-004.json
+health release: p5-candidate
+  ok   prior session ffdc41aeff374a4fad426dcc0c13b5a6 equals the retained envelope
+  ok   create 201
+  ok   East 200, x=1, five moves
+  ok   GET agrees with East
+  ok   hint 200, legal direction (east, source fallback)
+  ok   hint did not change state
+PASS functional check through http://127.0.0.1:39521 (record /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/release-02/checks/check-004.json)

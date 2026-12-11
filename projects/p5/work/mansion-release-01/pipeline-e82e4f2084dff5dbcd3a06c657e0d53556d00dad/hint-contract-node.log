@@ -1,0 +1,167 @@
+$ npm test
+
+> academy-w5-hint-server@1.0.0 test
+> node --test test/contract.test.mjs
+
+TAP version 13
+# Subtest: accepts a well-formed request
+ok 1 - accepts a well-formed request
+  ---
+  duration_ms: 5.885736
+  type: 'test'
+  ...
+# Subtest: accepts an empty permitted list (finished game) and a null target
+ok 2 - accepts an empty permitted list (finished game) and a null target
+  ---
+  duration_ms: 0.396359
+  type: 'test'
+  ...
+# Subtest: rejects an unknown direction
+ok 3 - rejects an unknown direction
+  ---
+  duration_ms: 0.657851
+  type: 'test'
+  ...
+# Subtest: rejects an upper-case direction
+ok 4 - rejects an upper-case direction
+  ---
+  duration_ms: 0.232856
+  type: 'test'
+  ...
+# Subtest: rejects a duplicate direction
+ok 5 - rejects a duplicate direction
+  ---
+  duration_ms: 0.232438
+  type: 'test'
+  ...
+# Subtest: rejects a non-array permitted list
+ok 6 - rejects a non-array permitted list
+  ---
+  duration_ms: 0.235301
+  type: 'test'
+  ...
+# Subtest: rejects a missing permitted list
+ok 7 - rejects a missing permitted list
+  ---
+  duration_ms: 0.183617
+  type: 'test'
+  ...
+# Subtest: rejects a missing position
+ok 8 - rejects a missing position
+  ---
+  duration_ms: 0.211205
+  type: 'test'
+  ...
+# Subtest: rejects a non-integer position
+ok 9 - rejects a non-integer position
+  ---
+  duration_ms: 0.693541
+  type: 'test'
+  ...
+# Subtest: rejects a target without a label
+ok 10 - rejects a target without a label
+  ---
+  duration_ms: 1.164911
+  type: 'test'
+  ...
+# Subtest: rejects a target with a non-integer coordinate
+ok 11 - rejects a target with a non-integer coordinate
+  ---
+  duration_ms: 0.540305
+  type: 'test'
+  ...
+# Subtest: rejects the old board/state contract
+ok 12 - rejects the old board/state contract
+  ---
+  duration_ms: 0.224685
+  type: 'test'
+  ...
+# Subtest: rejects a non-object body
+ok 13 - rejects a non-object body
+  ---
+  duration_ms: 0.167973
+  type: 'test'
+  ...
+# Subtest: rejects no body
+ok 14 - rejects no body
+  ---
+  duration_ms: 0.199402
+  type: 'test'
+  ...
+# Subtest: success mode never returns a direction outside permittedDirections
+ok 15 - success mode never returns a direction outside permittedDirections
+  ---
+  duration_ms: 3.11339
+  type: 'test'
+  ...
+# Subtest: success mode prefers the permitted direction closest to the target
+ok 16 - success mode prefers the permitted direction closest to the target
+  ---
+  duration_ms: 0.49365
+  type: 'test'
+  ...
+# Subtest: a single permitted direction is the only possible answer
+ok 17 - a single permitted direction is the only possible answer
+  ---
+  duration_ms: 0.701992
+  type: 'test'
+  ...
+# Subtest: no permitted direction gives hint null with source fallback
+ok 18 - no permitted direction gives hint null with source fallback
+  ---
+  duration_ms: 0.684531
+  type: 'test'
+  ...
+# Subtest: HTTP success mode answers only with a permitted direction
+ok 19 - HTTP success mode answers only with a permitted direction
+  ---
+  duration_ms: 561.528723
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode answers only with a permitted direction
+ok 20 - HTTP validation mode answers only with a permitted direction
+  ---
+  duration_ms: 421.203167
+  type: 'test'
+  ...
+# Subtest: HTTP timeout mode answers only with a permitted direction
+ok 21 - HTTP timeout mode answers only with a permitted direction
+  ---
+  duration_ms: 821.083348
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+ok 22 - HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+  ---
+  duration_ms: 361.444897
+  type: 'test'
+  ...
+# Subtest: HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+ok 23 - HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+  ---
+  duration_ms: 367.982617
+  type: 'test'
+  ...
+# Subtest: server.mjs does not import or mention treasure-rules.mjs
+ok 24 - server.mjs does not import or mention treasure-rules.mjs
+  ---
+  duration_ms: 1.384008
+  type: 'test'
+  ...
+# Subtest: no hint-service file imports treasure-rules.mjs
+ok 25 - no hint-service file imports treasure-rules.mjs
+  ---
+  duration_ms: 1.407126
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3053.207367
+
+exit 0

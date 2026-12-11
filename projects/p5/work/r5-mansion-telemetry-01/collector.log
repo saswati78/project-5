@@ -1,0 +1,1 @@
+collector bridge on http://127.0.0.1:33619/v1/action-spans -> http://127.0.0.1:46867; file /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r5-mansion-telemetry-01/action-spans.jsonl

@@ -1,0 +1,8 @@
+build: dotnet build /tmp/w5b-yzm0nfso/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1011/browser-hint-unavailable/build.log)
+  ok   browser[hint-unavailable]: a hint failure shows HINT_UNAVAILABLE (HINT_UNAVAILABLE: The hint service is unavailable; game state is unchanged. (request req-800821237b6b))
+  ok   browser[hint-unavailable]: the hint failure message says the service is unavailable and state is unchanged
+  ok   browser[hint-unavailable]: no hint text is shown after a failure
+  ok   browser[hint-unavailable]: a hint failure leaves the displayed state unchanged
+  ok   browser[hint-unavailable]: a hint failure leaves the stored state unchanged
+PASS browser hint-unavailable (5 checks)
+PASS browser scenario hint-unavailable (exit 0); workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1011/browser-hint-unavailable

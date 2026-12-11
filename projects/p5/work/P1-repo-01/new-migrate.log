@@ -1,0 +1,5 @@
+$ dotnet /tmp/w5b-dif_ln4_/src/Api/bin/Release/net10.0/Api.dll --migrate
+No pending migrations. Applied: 20261010222958_InitialSessions
+Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/P1-repo-01/data/game.db
+
+exit 0

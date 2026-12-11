@@ -1,0 +1,44 @@
+$ dotnet build Academy.slnx -c Release
+  Determining projects to restore...
+  Restored /tmp/w5b-v0g60is5/src/Tests/Tests.csproj (in 207 ms).
+  Restored /tmp/w5b-v0g60is5/src/Tests.Mansion/Tests.Mansion.csproj (in 207 ms).
+  Restored /tmp/w5b-v0g60is5/src/Rules/Rules.csproj (in 207 ms).
+  Restored /tmp/w5b-v0g60is5/src/Api/Api.csproj (in 491 ms).
+  Restored /tmp/w5b-v0g60is5/src/Rules.Tests/Rules.Tests.csproj (in 501 ms).
+  Restored /tmp/w5b-v0g60is5/src/Rules.Mansion.Tests/Rules.Mansion.Tests.csproj (in 502 ms).
+  Tests -> /tmp/w5b-v0g60is5/src/Tests/bin/Release/net10.0/Tests.dll
+  Rules -> /tmp/w5b-v0g60is5/src/Rules/bin/Release/net10.0/Rules.dll
+  Tests.Mansion -> /tmp/w5b-v0g60is5/src/Tests.Mansion/bin/Release/net10.0/Tests.Mansion.dll
+  Rules.Tests -> /tmp/w5b-v0g60is5/src/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll
+  Rules.Mansion.Tests -> /tmp/w5b-v0g60is5/src/Rules.Mansion.Tests/bin/Release/net10.0/Rules.Mansion.Tests.dll
+  Api -> /tmp/w5b-v0g60is5/src/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.21
+
+exit 0
+$ dotnet build Academy.slnx -c Release
+  Determining projects to restore...
+  Restored /tmp/w5b-pkd92esn/src/Rules/Rules.csproj (in 224 ms).
+  Restored /tmp/w5b-pkd92esn/src/Tests.Mansion/Tests.Mansion.csproj (in 224 ms).
+  Restored /tmp/w5b-pkd92esn/src/Tests/Tests.csproj (in 224 ms).
+  Restored /tmp/w5b-pkd92esn/src/Api/Api.csproj (in 533 ms).
+  Restored /tmp/w5b-pkd92esn/src/Rules.Mansion.Tests/Rules.Mansion.Tests.csproj (in 543 ms).
+  Restored /tmp/w5b-pkd92esn/src/Rules.Tests/Rules.Tests.csproj (in 543 ms).
+  Tests -> /tmp/w5b-pkd92esn/src/Tests/bin/Release/net10.0/Tests.dll
+  Rules -> /tmp/w5b-pkd92esn/src/Rules/bin/Release/net10.0/Rules.dll
+  Tests.Mansion -> /tmp/w5b-pkd92esn/src/Tests.Mansion/bin/Release/net10.0/Tests.Mansion.dll
+  Rules.Tests -> /tmp/w5b-pkd92esn/src/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll
+  Rules.Mansion.Tests -> /tmp/w5b-pkd92esn/src/Rules.Mansion.Tests/bin/Release/net10.0/Rules.Mansion.Tests.dll
+  Api -> /tmp/w5b-pkd92esn/src/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.11
+
+exit 0

@@ -1,0 +1,15 @@
+{
+  "sessionId": "fe6433e7df784b2bacdbf36efe94338e",
+  "boardId": "reference",
+  "state": {
+    "position": {
+      "x": 1,
+      "y": 0
+    },
+    "movesRemaining": 5,
+    "score": 0,
+    "collected": [],
+    "status": "playing"
+  },
+  "id": "fe6433e7df784b2bacdbf36efe94338e"
+}

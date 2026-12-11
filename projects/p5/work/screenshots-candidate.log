@@ -1,0 +1,5 @@
+win message: You won! You reached the exit with score 10 and collected 1 treasure(s). Choose New game to play again.
+status: won score: 10
+enabled move buttons after win: 0
+after refresh, session ID restored: true status: won
+screenshots written to /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/screenshots-candidate

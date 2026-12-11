@@ -1,0 +1,5 @@
+49814b6 Select localhost/academy-w5-api:p5-candidate-5c62ad2ad510
+6266520 Select localhost/academy-w5-api:known-good-6ec2de92c9ca
+d48011c Select localhost/academy-w5-api:p5-candidate-5c62ad2ad510
+4bab830 Select localhost/academy-w5-api:known-good-6ec2de92c9ca
+51fa886 Initial configuration (no image selected)

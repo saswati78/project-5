@@ -1,0 +1,15 @@
+486d86a Label the P5 candidate release p5-candidate
+5b77dc5 Show completion, disable moves after the game ends, restore after refresh
+dff0c25 Treat malformed or contract-violating hint replies as HINT_UNAVAILABLE
+aed488b Supplied W5.10 complete integrated checkpoint (starting revision)
+--- 5b77dc5 Show completion, disable moves after the game ends, restore after refresh
+
+ Api/wwwroot/app.js     | 80 +++++++++++++++++++++++++++++++++++++++++++++++---
+ Api/wwwroot/index.html |  1 +
+ Api/wwwroot/styles.css | 11 +++++++
+ Tests/Program.cs       | 40 +++++++++++++++++++++++++
+ 4 files changed, 128 insertions(+), 4 deletions(-)
+--- 486d86a Label the P5 candidate release p5-candidate
+
+ Api/Program.cs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)

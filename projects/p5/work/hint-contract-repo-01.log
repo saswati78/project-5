@@ -1,0 +1,15 @@
+build: dotnet build /tmp/w5b-w0t1vqe5/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/hint-contract-repo-01/build.log)
+  ok   setup: session is at (3,1) without the key
+  ok   north (locked door, not permitted) -> 503
+  ok   north -> code HINT_UNAVAILABLE
+  ok   north: stored state unchanged
+  ok   east (wall at 4,1, not permitted) -> 503
+  ok   east: stored state unchanged
+  ok   south (permitted) -> 200
+  ok   south: hint direction is south
+  ok   south: a hint never moves the player
+  ok   request keys are exactly permittedDirections, position, target, stateVersion
+  ok   permittedDirections is exactly [south]
+  ok   position is (3,1)
+  ok   target is the key at (2,4)
+PASS mansion hint contract checks (13/13) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/hint-contract-repo-01

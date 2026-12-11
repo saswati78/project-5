@@ -1,0 +1,57 @@
+Testing http://127.0.0.1:39923
+  ok   create returns 201
+  ok   created state equals F01
+  ok   legal East returns 200
+  ok   East moves to x=1
+  ok   East leaves five moves
+  ok   GET /api/sessions/70cd342a4ace4607ad5866d9b18b5cfe returns 200
+  ok   subsequent GET equals the confirmed envelope
+  ok   South into the wall returns 409
+  ok   South into the wall: code ILLEGAL_ACTION
+  ok   South into the wall: non-empty requestId
+  ok   GET /api/sessions/70cd342a4ace4607ad5866d9b18b5cfe returns 200
+  ok   GET after the wall equals the confirmed envelope
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   GET /api/sessions/70cd342a4ace4607ad5866d9b18b5cfe returns 200
+  ok   GET after malformed JSON equals the confirmed envelope
+  ok   unknown direction 'up' returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/70cd342a4ace4607ad5866d9b18b5cfe returns 200
+  ok   GET after the unknown direction is unchanged
+  ok   win sequence: east returns 200
+  ok   win sequence: east returns 200
+  ok   win sequence: south returns 200
+  ok   win sequence: south returns 200
+  ok   win sequence ends with status won
+  ok   win sequence ends with score 10
+  ok   GET /api/sessions/3a087ed0d35e43dd8f745ebd480429d7 returns 200
+  ok   GET after the win equals the won envelope
+  ok   move after the win returns 409
+  ok   move after the win: code GAME_COMPLETE
+  ok   move after the win: non-empty requestId
+  ok   GET /api/sessions/3a087ed0d35e43dd8f745ebd480429d7 returns 200
+  ok   GET after the rejected move after the win is unchanged
+  ok   loss sequence: east returns 200
+  ok   loss sequence: west returns 200
+  ok   loss sequence: east returns 200
+  ok   loss sequence: west returns 200
+  ok   loss sequence: east returns 200
+  ok   loss sequence: west returns 200
+  ok   loss sequence ends with status lost
+  ok   loss sequence ends with zero moves
+  ok   move after the loss returns 409
+  ok   move after the loss: code GAME_COMPLETE
+  ok   move after the loss: non-empty requestId
+  ok   GET /api/sessions/5101399a59664dbd9ba1ab42a2bf4a4d returns 200
+  ok   GET after the rejected move after the loss is unchanged
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/70cd342a4ace4607ad5866d9b18b5cfe returns 200
+  ok   GET after SAVE_FAILED keeps every confirmed field
+PASS HTTP integration tests (session 70cd342a4ace4607ad5866d9b18b5cfe)
+
+exit 0

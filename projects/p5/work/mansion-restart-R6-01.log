@@ -1,0 +1,17 @@
+  ok   run 1: move east returns 200
+  ok   run 1: move west returns 200
+  ok   run 1: move north returns 200
+  ok   run 1: state before stop has the key, one ghost and 19 moves left
+  ok   run 1: the move response equals the stored envelope
+  ok   run 1: stopping serve (SIGTERM) closes the port
+  ok   run 1: the database row carries the mansion board id
+  ok   run 2: a new serve process was started
+  ok   restart: GET of the original session returns 200
+  ok   restart: the whole envelope equals the envelope before the stop
+  ok   restart: hasKey, doorOpen, ghostsEncountered and score are equal
+  ok   restart: a move on the restored session returns 200
+  ok   restart: that move costs one move from the restored count (19 -> 18)
+  ok   new game creates a different session
+  ok   new game leaves the original session at the post-move state
+  ok   stopping serve (SIGTERM) closes the port
+PASS mansion restart check (16/16) session 09225d9ea0bb4b9eb0e9060e6947c003 evidence /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-restart-R6-01

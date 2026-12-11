@@ -1,0 +1,6 @@
+  FAIL browser[reload]: after a browser refresh the session ID is restored
+  FAIL browser[reload]: after a browser refresh the last confirmed state is restored from the server
+  FAIL browser[reload]: the restored session accepts further moves
+FAIL browser reload (3 of 3 failed)
+
+exit 1

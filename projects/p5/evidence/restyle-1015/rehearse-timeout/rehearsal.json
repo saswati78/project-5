@@ -1,0 +1,33 @@
+{
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1015/rehearse-timeout",
+  "hintMode": "timeout",
+  "liveModel": false,
+  "httpTestsExit": 0,
+  "hintPassed": true,
+  "hintEvidence": {
+    "sessionId": "714b3ec84cca4291ac8b17c0a93df235",
+    "hint": {
+      "hint": {
+        "action": {
+          "type": "move",
+          "direction": "east"
+        },
+        "explanation": "Fallback (simulated model timed out): east is the first permitted direction in N, E, S, W order."
+      },
+      "source": "fallback",
+      "requestId": "req-f32ac57d6b7d"
+    },
+    "stateAfterHint": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    }
+  },
+  "browserPassed": true,
+  "retainedAfterRestart": true
+}

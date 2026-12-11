@@ -1,0 +1,36 @@
+# Deployed candidate at http://127.0.0.1:39521 (200, X-Lab-Release: p5-candidate)
+
+## POST /api/sessions {"boardId":"reference"} -> session f5fa55dec1f74fde92c5a05f11497e6f
+
+## 1. East (legal)
+{"sessionId":"f5fa55dec1f74fde92c5a05f11497e6f","boardId":"reference","state":{"position":{"x":1,"y":0},"movesRemaining":5,"score":0,"collected":[],"status":"playing"},"id":"f5fa55dec1f74fde92c5a05f11497e6f"}
+  HTTP 200
+
+## 2. South into the centre wall (rejected, ILLEGAL_ACTION)
+{"code":"ILLEGAL_ACTION","message":"Move rejected; confirmed state is unchanged.","requestId":"req-189d2c0e4818"}
+  HTTP 409
+
+## 3. Malformed JSON body
+{"code":"INVALID_REQUEST","message":"Expected { \u0022type\u0022: \u0022move\u0022, \u0022direction\u0022: \u0022north|east|south|west\u0022 }.","requestId":"req-f63873f13ea4"}
+  HTTP 400
+
+## 4. Unknown direction 'up' (INVALID_REQUEST)
+{"code":"INVALID_REQUEST","message":"Expected { \u0022type\u0022: \u0022move\u0022, \u0022direction\u0022: \u0022north|east|south|west\u0022 }.","requestId":"req-855d779e7556"}
+  HTTP 400
+
+## 5. Win sequence: East, South, South (completes E,E,S,S)
+{"sessionId":"f5fa55dec1f74fde92c5a05f11497e6f","boardId":"reference","state":{"position":{"x":2,"y":2},"movesRemaining":2,"score":10,"collected":["t1"],"status":"won"},"id":"f5fa55dec1f74fde92c5a05f11497e6f"}
+  HTTP 200
+
+## 6. Move after completion (GAME_COMPLETE)
+{"code":"GAME_COMPLETE","message":"Move rejected; confirmed state is unchanged.","requestId":"req-7ac14f2b7c14"}
+  HTTP 409
+
+## 7. Independent GET after the rejected move after completion (must equal the won envelope)
+{"sessionId":"f5fa55dec1f74fde92c5a05f11497e6f","boardId":"reference","state":{"position":{"x":2,"y":2},"movesRemaining":2,"score":10,"collected":["t1"],"status":"won"},"id":"f5fa55dec1f74fde92c5a05f11497e6f"}
+  HTTP 200
+
+## 8. Hint on the deployed (timeout-mode) service
+{"hint":null,"source":"fallback","requestId":"req-1e5802a5dd86"}
+  HTTP 200
+

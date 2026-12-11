@@ -1,0 +1,900 @@
+$ podman run --rm --entrypoint node -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/hint-server/test:/hint/test:ro localhost/academy-w5-hint:src-5d3e81b4af44 --test test/contract.test.mjs
+TAP version 13
+# Subtest: accepts a well-formed request
+ok 1 - accepts a well-formed request
+  ---
+  duration_ms: 2.6636
+  type: 'test'
+  ...
+# Subtest: accepts an empty permitted list (finished game) and a null target
+ok 2 - accepts an empty permitted list (finished game) and a null target
+  ---
+  duration_ms: 0.314852
+  type: 'test'
+  ...
+# Subtest: rejects an unknown direction
+ok 3 - rejects an unknown direction
+  ---
+  duration_ms: 0.262191
+  type: 'test'
+  ...
+# Subtest: rejects an upper-case direction
+ok 4 - rejects an upper-case direction
+  ---
+  duration_ms: 0.128162
+  type: 'test'
+  ...
+# Subtest: rejects a duplicate direction
+ok 5 - rejects a duplicate direction
+  ---
+  duration_ms: 0.140873
+  type: 'test'
+  ...
+# Subtest: rejects a non-array permitted list
+ok 6 - rejects a non-array permitted list
+  ---
+  duration_ms: 0.120968
+  type: 'test'
+  ...
+# Subtest: rejects a missing permitted list
+ok 7 - rejects a missing permitted list
+  ---
+  duration_ms: 0.114822
+  type: 'test'
+  ...
+# Subtest: rejects a missing position
+ok 8 - rejects a missing position
+  ---
+  duration_ms: 0.108396
+  type: 'test'
+  ...
+# Subtest: rejects a non-integer position
+ok 9 - rejects a non-integer position
+  ---
+  duration_ms: 0.389164
+  type: 'test'
+  ...
+# Subtest: rejects a target without a label
+ok 10 - rejects a target without a label
+  ---
+  duration_ms: 0.59611
+  type: 'test'
+  ...
+# Subtest: rejects a target with a non-integer coordinate
+ok 11 - rejects a target with a non-integer coordinate
+  ---
+  duration_ms: 0.233764
+  type: 'test'
+  ...
+# Subtest: rejects the old board/state contract
+ok 12 - rejects the old board/state contract
+  ---
+  duration_ms: 0.11985
+  type: 'test'
+  ...
+# Subtest: rejects a non-object body
+ok 13 - rejects a non-object body
+  ---
+  duration_ms: 0.098758
+  type: 'test'
+  ...
+# Subtest: rejects no body
+ok 14 - rejects no body
+  ---
+  duration_ms: 0.095685
+  type: 'test'
+  ...
+# Subtest: success mode never returns a direction outside permittedDirections
+ok 15 - success mode never returns a direction outside permittedDirections
+  ---
+  duration_ms: 1.275472
+  type: 'test'
+  ...
+# Subtest: success mode prefers the permitted direction closest to the target
+ok 16 - success mode prefers the permitted direction closest to the target
+  ---
+  duration_ms: 0.266311
+  type: 'test'
+  ...
+# Subtest: a single permitted direction is the only possible answer
+ok 17 - a single permitted direction is the only possible answer
+  ---
+  duration_ms: 0.251504
+  type: 'test'
+  ...
+# Subtest: no permitted direction gives hint null with source fallback
+ok 18 - no permitted direction gives hint null with source fallback
+  ---
+  duration_ms: 0.23104
+  type: 'test'
+  ...
+# Subtest: HTTP success mode answers only with a permitted direction
+ok 19 - HTTP success mode answers only with a permitted direction
+  ---
+  duration_ms: 205.829993
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode answers only with a permitted direction
+ok 20 - HTTP validation mode answers only with a permitted direction
+  ---
+  duration_ms: 138.311361
+  type: 'test'
+  ...
+# Subtest: HTTP timeout mode answers only with a permitted direction
+ok 21 - HTTP timeout mode answers only with a permitted direction
+  ---
+  duration_ms: 548.006524
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+ok 22 - HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+  ---
+  duration_ms: 189.995411
+  type: 'test'
+  ...
+# Subtest: HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+ok 23 - HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+  ---
+  duration_ms: 192.231713
+  type: 'test'
+  ...
+# Subtest: server.mjs does not import or mention treasure-rules.mjs
+ok 24 - server.mjs does not import or mention treasure-rules.mjs
+  ---
+  duration_ms: 1.633487
+  type: 'test'
+  ...
+# Subtest: no hint-service file imports treasure-rules.mjs
+ok 25 - no hint-service file imports treasure-rules.mjs
+  ---
+  duration_ms: 1.545345
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1489.84765
+
+exit 0
+$ podman pod create --name academy-w5-rel-e248d86f -p 56781:8080
+dbe50effd1ca64245643e5f6e1b8103bbf4d8b70279a137e04749963c4bf81fe
+
+exit 0
+$ podman run --rm --pod academy-w5-rel-e248d86f -v academy-w5-rel-e248d86f-data:/data localhost/academy-w5-api:mansion-candidate-1f88838db95b --migrate
+Applied migrations: 20261010222958_InitialSessions
+Database: /data/game.db
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-hint -e HINT_MODE=timeout -e HINT_PORT=5056 localhost/academy-w5-hint:src-5d3e81b4af44
+552b45021bd3b245086b0b908e00fe8b172bfe09c894ebf19dc4b8a92d309094
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-api -v academy-w5-rel-e248d86f-data:/data -e HINT_URL=http://127.0.0.1:5056 -e LAB_ENV=workshop-blue localhost/academy-w5-api:mansion-candidate-1f88838db95b
+2928cdc6efcebefbcdd3c68acc1917e0421ac8ca73232f84fffa3f2054fd68b7
+
+exit 0
+$ podman run --rm --entrypoint node -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/hint-server/test:/hint/test:ro localhost/academy-w5-hint:src-5d3e81b4af44 --test test/contract.test.mjs
+TAP version 13
+# Subtest: accepts a well-formed request
+ok 1 - accepts a well-formed request
+  ---
+  duration_ms: 2.583141
+  type: 'test'
+  ...
+# Subtest: accepts an empty permitted list (finished game) and a null target
+ok 2 - accepts an empty permitted list (finished game) and a null target
+  ---
+  duration_ms: 0.447694
+  type: 'test'
+  ...
+# Subtest: rejects an unknown direction
+ok 3 - rejects an unknown direction
+  ---
+  duration_ms: 0.397336
+  type: 'test'
+  ...
+# Subtest: rejects an upper-case direction
+ok 4 - rejects an upper-case direction
+  ---
+  duration_ms: 0.155051
+  type: 'test'
+  ...
+# Subtest: rejects a duplicate direction
+ok 5 - rejects a duplicate direction
+  ---
+  duration_ms: 0.212113
+  type: 'test'
+  ...
+# Subtest: rejects a non-array permitted list
+ok 6 - rejects a non-array permitted list
+  ---
+  duration_ms: 0.201846
+  type: 'test'
+  ...
+# Subtest: rejects a missing permitted list
+ok 7 - rejects a missing permitted list
+  ---
+  duration_ms: 0.141362
+  type: 'test'
+  ...
+# Subtest: rejects a missing position
+ok 8 - rejects a missing position
+  ---
+  duration_ms: 0.146181
+  type: 'test'
+  ...
+# Subtest: rejects a non-integer position
+ok 9 - rejects a non-integer position
+  ---
+  duration_ms: 1.192848
+  type: 'test'
+  ...
+# Subtest: rejects a target without a label
+ok 10 - rejects a target without a label
+  ---
+  duration_ms: 1.73427
+  type: 'test'
+  ...
+# Subtest: rejects a target with a non-integer coordinate
+ok 11 - rejects a target with a non-integer coordinate
+  ---
+  duration_ms: 0.581931
+  type: 'test'
+  ...
+# Subtest: rejects the old board/state contract
+ok 12 - rejects the old board/state contract
+  ---
+  duration_ms: 0.275251
+  type: 'test'
+  ...
+# Subtest: rejects a non-object body
+ok 13 - rejects a non-object body
+  ---
+  duration_ms: 0.188017
+  type: 'test'
+  ...
+# Subtest: rejects no body
+ok 14 - rejects no body
+  ---
+  duration_ms: 0.208412
+  type: 'test'
+  ...
+# Subtest: success mode never returns a direction outside permittedDirections
+ok 15 - success mode never returns a direction outside permittedDirections
+  ---
+  duration_ms: 2.418591
+  type: 'test'
+  ...
+# Subtest: success mode prefers the permitted direction closest to the target
+ok 16 - success mode prefers the permitted direction closest to the target
+  ---
+  duration_ms: 0.795511
+  type: 'test'
+  ...
+# Subtest: a single permitted direction is the only possible answer
+ok 17 - a single permitted direction is the only possible answer
+  ---
+  duration_ms: 0.685508
+  type: 'test'
+  ...
+# Subtest: no permitted direction gives hint null with source fallback
+ok 18 - no permitted direction gives hint null with source fallback
+  ---
+  duration_ms: 0.770647
+  type: 'test'
+  ...
+# Subtest: HTTP success mode answers only with a permitted direction
+ok 19 - HTTP success mode answers only with a permitted direction
+  ---
+  duration_ms: 211.079457
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode answers only with a permitted direction
+ok 20 - HTTP validation mode answers only with a permitted direction
+  ---
+  duration_ms: 199.926379
+  type: 'test'
+  ...
+# Subtest: HTTP timeout mode answers only with a permitted direction
+ok 21 - HTTP timeout mode answers only with a permitted direction
+  ---
+  duration_ms: 587.413724
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+ok 22 - HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+  ---
+  duration_ms: 185.232682
+  type: 'test'
+  ...
+# Subtest: HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+ok 23 - HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+  ---
+  duration_ms: 187.419604
+  type: 'test'
+  ...
+# Subtest: server.mjs does not import or mention treasure-rules.mjs
+ok 24 - server.mjs does not import or mention treasure-rules.mjs
+  ---
+  duration_ms: 2.649981
+  type: 'test'
+  ...
+# Subtest: no hint-service file imports treasure-rules.mjs
+ok 25 - no hint-service file imports treasure-rules.mjs
+  ---
+  duration_ms: 1.086965
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1590.892077
+
+exit 0
+$ podman pod create --name academy-w5-rel-e248d86f -p 56781:8080
+759ecc3d227b8ac701e8a907f0f60c300e1d7d32d576370fc1e71c4740a4de7e
+
+exit 0
+$ podman run --rm --pod academy-w5-rel-e248d86f -v academy-w5-rel-e248d86f-data:/data localhost/academy-w5-api:mansion-candidate-1f88838db95b --migrate
+No pending migrations. Applied: 20261010222958_InitialSessions
+Database: /data/game.db
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-hint -e HINT_MODE=timeout -e HINT_PORT=5056 localhost/academy-w5-hint:src-5d3e81b4af44
+603f3076b41eb850f65456a36b8784706547fd31222e72dfa0a2e51f38921d6a
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-api -v academy-w5-rel-e248d86f-data:/data -e HINT_URL=http://127.0.0.1:5056 -e LAB_ENV=workshop-blue localhost/academy-w5-api:mansion-candidate-1f88838db95b
+4fdf746947355987710a99b35356ba9a124dfd90c039399d84cc1ea4d8841e33
+
+exit 0
+$ podman run --rm --entrypoint node -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/hint-server/test:/hint/test:ro localhost/academy-w5-hint:src-5d3e81b4af44 --test test/contract.test.mjs
+TAP version 13
+# Subtest: accepts a well-formed request
+ok 1 - accepts a well-formed request
+  ---
+  duration_ms: 2.489621
+  type: 'test'
+  ...
+# Subtest: accepts an empty permitted list (finished game) and a null target
+ok 2 - accepts an empty permitted list (finished game) and a null target
+  ---
+  duration_ms: 0.374567
+  type: 'test'
+  ...
+# Subtest: rejects an unknown direction
+ok 3 - rejects an unknown direction
+  ---
+  duration_ms: 0.282165
+  type: 'test'
+  ...
+# Subtest: rejects an upper-case direction
+ok 4 - rejects an upper-case direction
+  ---
+  duration_ms: 0.146251
+  type: 'test'
+  ...
+# Subtest: rejects a duplicate direction
+ok 5 - rejects a duplicate direction
+  ---
+  duration_ms: 0.147019
+  type: 'test'
+  ...
+# Subtest: rejects a non-array permitted list
+ok 6 - rejects a non-array permitted list
+  ---
+  duration_ms: 0.135216
+  type: 'test'
+  ...
+# Subtest: rejects a missing permitted list
+ok 7 - rejects a missing permitted list
+  ---
+  duration_ms: 0.117755
+  type: 'test'
+  ...
+# Subtest: rejects a missing position
+ok 8 - rejects a missing position
+  ---
+  duration_ms: 0.152397
+  type: 'test'
+  ...
+# Subtest: rejects a non-integer position
+ok 9 - rejects a non-integer position
+  ---
+  duration_ms: 0.392098
+  type: 'test'
+  ...
+# Subtest: rejects a target without a label
+ok 10 - rejects a target without a label
+  ---
+  duration_ms: 0.611754
+  type: 'test'
+  ...
+# Subtest: rejects a target with a non-integer coordinate
+ok 11 - rejects a target with a non-integer coordinate
+  ---
+  duration_ms: 0.20478
+  type: 'test'
+  ...
+# Subtest: rejects the old board/state contract
+ok 12 - rejects the old board/state contract
+  ---
+  duration_ms: 0.106581
+  type: 'test'
+  ...
+# Subtest: rejects a non-object body
+ok 13 - rejects a non-object body
+  ---
+  duration_ms: 0.103019
+  type: 'test'
+  ...
+# Subtest: rejects no body
+ok 14 - rejects no body
+  ---
+  duration_ms: 0.140315
+  type: 'test'
+  ...
+# Subtest: success mode never returns a direction outside permittedDirections
+ok 15 - success mode never returns a direction outside permittedDirections
+  ---
+  duration_ms: 1.290209
+  type: 'test'
+  ...
+# Subtest: success mode prefers the permitted direction closest to the target
+ok 16 - success mode prefers the permitted direction closest to the target
+  ---
+  duration_ms: 0.284331
+  type: 'test'
+  ...
+# Subtest: a single permitted direction is the only possible answer
+ok 17 - a single permitted direction is the only possible answer
+  ---
+  duration_ms: 0.286705
+  type: 'test'
+  ...
+# Subtest: no permitted direction gives hint null with source fallback
+ok 18 - no permitted direction gives hint null with source fallback
+  ---
+  duration_ms: 0.257162
+  type: 'test'
+  ...
+# Subtest: HTTP success mode answers only with a permitted direction
+ok 19 - HTTP success mode answers only with a permitted direction
+  ---
+  duration_ms: 195.331761
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode answers only with a permitted direction
+ok 20 - HTTP validation mode answers only with a permitted direction
+  ---
+  duration_ms: 193.38866
+  type: 'test'
+  ...
+# Subtest: HTTP timeout mode answers only with a permitted direction
+ok 21 - HTTP timeout mode answers only with a permitted direction
+  ---
+  duration_ms: 590.723161
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+ok 22 - HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+  ---
+  duration_ms: 181.819947
+  type: 'test'
+  ...
+# Subtest: HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+ok 23 - HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+  ---
+  duration_ms: 189.341543
+  type: 'test'
+  ...
+# Subtest: server.mjs does not import or mention treasure-rules.mjs
+ok 24 - server.mjs does not import or mention treasure-rules.mjs
+  ---
+  duration_ms: 2.691467
+  type: 'test'
+  ...
+# Subtest: no hint-service file imports treasure-rules.mjs
+ok 25 - no hint-service file imports treasure-rules.mjs
+  ---
+  duration_ms: 1.709476
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1550.653747
+
+exit 0
+$ podman pod create --name academy-w5-rel-e248d86f -p 56781:8080
+c0245d1cc3bde3f06e4c90864e1b1727d2b4e919669018540cca641c9a70477e
+
+exit 0
+$ podman run --rm --pod academy-w5-rel-e248d86f -v academy-w5-rel-e248d86f-data:/data localhost/academy-w5-api:mansion-candidate-1f88838db95b --migrate
+No pending migrations. Applied: 20261010222958_InitialSessions
+Database: /data/game.db
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-hint -e HINT_MODE=timeout -e HINT_PORT=5056 localhost/academy-w5-hint:src-5d3e81b4af44
+f197fed3042c147ee515b2a9e06e2dbba0ad385639ef4ac4ab0da61698e93113
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-api -v academy-w5-rel-e248d86f-data:/data -e HINT_URL=http://127.0.0.1:5056 -e LAB_ENV=workshop-blue localhost/academy-w5-api:mansion-candidate-1f88838db95b
+b4e230e8b6aad2ba5564a8b3d13b8b08e466231659bc8ae3642dd9543c6bd7b9
+
+exit 0
+$ podman run --rm --entrypoint node -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/hint-server/test:/hint/test:ro localhost/academy-w5-hint:src-5d3e81b4af44 --test test/contract.test.mjs
+TAP version 13
+# Subtest: accepts a well-formed request
+ok 1 - accepts a well-formed request
+  ---
+  duration_ms: 2.706833
+  type: 'test'
+  ...
+# Subtest: accepts an empty permitted list (finished game) and a null target
+ok 2 - accepts an empty permitted list (finished game) and a null target
+  ---
+  duration_ms: 0.403343
+  type: 'test'
+  ...
+# Subtest: rejects an unknown direction
+ok 3 - rejects an unknown direction
+  ---
+  duration_ms: 0.350123
+  type: 'test'
+  ...
+# Subtest: rejects an upper-case direction
+ok 4 - rejects an upper-case direction
+  ---
+  duration_ms: 0.139197
+  type: 'test'
+  ...
+# Subtest: rejects a duplicate direction
+ok 5 - rejects a duplicate direction
+  ---
+  duration_ms: 0.179497
+  type: 'test'
+  ...
+# Subtest: rejects a non-array permitted list
+ok 6 - rejects a non-array permitted list
+  ---
+  duration_ms: 0.141292
+  type: 'test'
+  ...
+# Subtest: rejects a missing permitted list
+ok 7 - rejects a missing permitted list
+  ---
+  duration_ms: 0.134168
+  type: 'test'
+  ...
+# Subtest: rejects a missing position
+ok 8 - rejects a missing position
+  ---
+  duration_ms: 0.122504
+  type: 'test'
+  ...
+# Subtest: rejects a non-integer position
+ok 9 - rejects a non-integer position
+  ---
+  duration_ms: 0.444061
+  type: 'test'
+  ...
+# Subtest: rejects a target without a label
+ok 10 - rejects a target without a label
+  ---
+  duration_ms: 0.703947
+  type: 'test'
+  ...
+# Subtest: rejects a target with a non-integer coordinate
+ok 11 - rejects a target with a non-integer coordinate
+  ---
+  duration_ms: 0.223567
+  type: 'test'
+  ...
+# Subtest: rejects the old board/state contract
+ok 12 - rejects the old board/state contract
+  ---
+  duration_ms: 0.114961
+  type: 'test'
+  ...
+# Subtest: rejects a non-object body
+ok 13 - rejects a non-object body
+  ---
+  duration_ms: 0.089609
+  type: 'test'
+  ...
+# Subtest: rejects no body
+ok 14 - rejects no body
+  ---
+  duration_ms: 0.085837
+  type: 'test'
+  ...
+# Subtest: success mode never returns a direction outside permittedDirections
+ok 15 - success mode never returns a direction outside permittedDirections
+  ---
+  duration_ms: 1.526347
+  type: 'test'
+  ...
+# Subtest: success mode prefers the permitted direction closest to the target
+ok 16 - success mode prefers the permitted direction closest to the target
+  ---
+  duration_ms: 0.323861
+  type: 'test'
+  ...
+# Subtest: a single permitted direction is the only possible answer
+ok 17 - a single permitted direction is the only possible answer
+  ---
+  duration_ms: 0.332452
+  type: 'test'
+  ...
+# Subtest: no permitted direction gives hint null with source fallback
+ok 18 - no permitted direction gives hint null with source fallback
+  ---
+  duration_ms: 0.273784
+  type: 'test'
+  ...
+# Subtest: HTTP success mode answers only with a permitted direction
+ok 19 - HTTP success mode answers only with a permitted direction
+  ---
+  duration_ms: 199.214539
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode answers only with a permitted direction
+ok 20 - HTTP validation mode answers only with a permitted direction
+  ---
+  duration_ms: 196.400638
+  type: 'test'
+  ...
+# Subtest: HTTP timeout mode answers only with a permitted direction
+ok 21 - HTTP timeout mode answers only with a permitted direction
+  ---
+  duration_ms: 589.766314
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+ok 22 - HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+  ---
+  duration_ms: 187.851583
+  type: 'test'
+  ...
+# Subtest: HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+ok 23 - HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+  ---
+  duration_ms: 197.49326
+  type: 'test'
+  ...
+# Subtest: server.mjs does not import or mention treasure-rules.mjs
+ok 24 - server.mjs does not import or mention treasure-rules.mjs
+  ---
+  duration_ms: 1.046387
+  type: 'test'
+  ...
+# Subtest: no hint-service file imports treasure-rules.mjs
+ok 25 - no hint-service file imports treasure-rules.mjs
+  ---
+  duration_ms: 0.891685
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1580.475283
+
+exit 0
+$ podman pod create --name academy-w5-rel-e248d86f -p 56781:8080
+e759de505a7602e06ab5c63d767a0ac74f79bf748e00a695e0df5824e1cbd468
+
+exit 0
+$ podman run --rm --pod academy-w5-rel-e248d86f -v academy-w5-rel-e248d86f-data:/data localhost/academy-w5-api:mansion-candidate-1f88838db95b --migrate
+No pending migrations. Applied: 20261010222958_InitialSessions
+Database: /data/game.db
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-hint -e HINT_MODE=timeout -e HINT_PORT=5056 localhost/academy-w5-hint:src-5d3e81b4af44
+8f0ac75c53b6ed2d0227e0db2bdf30026ea8c1c3bdeb18b73250e8aec9955203
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-api -v academy-w5-rel-e248d86f-data:/data -e HINT_URL=http://127.0.0.1:5056 -e LAB_ENV=workshop-blue localhost/academy-w5-api:mansion-candidate-1f88838db95b
+72572252683a886e51c28a53ef38059da48502e57e5f97f30f0fc46f27914d54
+
+exit 0
+$ podman run --rm --entrypoint node -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/hint-server/test:/hint/test:ro localhost/academy-w5-hint:src-5d3e81b4af44 --test test/contract.test.mjs
+TAP version 13
+# Subtest: accepts a well-formed request
+ok 1 - accepts a well-formed request
+  ---
+  duration_ms: 2.90463
+  type: 'test'
+  ...
+# Subtest: accepts an empty permitted list (finished game) and a null target
+ok 2 - accepts an empty permitted list (finished game) and a null target
+  ---
+  duration_ms: 0.340624
+  type: 'test'
+  ...
+# Subtest: rejects an unknown direction
+ok 3 - rejects an unknown direction
+  ---
+  duration_ms: 0.300604
+  type: 'test'
+  ...
+# Subtest: rejects an upper-case direction
+ok 4 - rejects an upper-case direction
+  ---
+  duration_ms: 0.203173
+  type: 'test'
+  ...
+# Subtest: rejects a duplicate direction
+ok 5 - rejects a duplicate direction
+  ---
+  duration_ms: 0.14716
+  type: 'test'
+  ...
+# Subtest: rejects a non-array permitted list
+ok 6 - rejects a non-array permitted list
+  ---
+  duration_ms: 0.12418
+  type: 'test'
+  ...
+# Subtest: rejects a missing permitted list
+ok 7 - rejects a missing permitted list
+  ---
+  duration_ms: 0.129488
+  type: 'test'
+  ...
+# Subtest: rejects a missing position
+ok 8 - rejects a missing position
+  ---
+  duration_ms: 0.127812
+  type: 'test'
+  ...
+# Subtest: rejects a non-integer position
+ok 9 - rejects a non-integer position
+  ---
+  duration_ms: 0.40509
+  type: 'test'
+  ...
+# Subtest: rejects a target without a label
+ok 10 - rejects a target without a label
+  ---
+  duration_ms: 0.637876
+  type: 'test'
+  ...
+# Subtest: rejects a target with a non-integer coordinate
+ok 11 - rejects a target with a non-integer coordinate
+  ---
+  duration_ms: 0.214697
+  type: 'test'
+  ...
+# Subtest: rejects the old board/state contract
+ok 12 - rejects the old board/state contract
+  ---
+  duration_ms: 0.112447
+  type: 'test'
+  ...
+# Subtest: rejects a non-object body
+ok 13 - rejects a non-object body
+  ---
+  duration_ms: 0.106441
+  type: 'test'
+  ...
+# Subtest: rejects no body
+ok 14 - rejects no body
+  ---
+  duration_ms: 0.117266
+  type: 'test'
+  ...
+# Subtest: success mode never returns a direction outside permittedDirections
+ok 15 - success mode never returns a direction outside permittedDirections
+  ---
+  duration_ms: 1.433178
+  type: 'test'
+  ...
+# Subtest: success mode prefers the permitted direction closest to the target
+ok 16 - success mode prefers the permitted direction closest to the target
+  ---
+  duration_ms: 0.341602
+  type: 'test'
+  ...
+# Subtest: a single permitted direction is the only possible answer
+ok 17 - a single permitted direction is the only possible answer
+  ---
+  duration_ms: 0.420246
+  type: 'test'
+  ...
+# Subtest: no permitted direction gives hint null with source fallback
+ok 18 - no permitted direction gives hint null with source fallback
+  ---
+  duration_ms: 0.505453
+  type: 'test'
+  ...
+# Subtest: HTTP success mode answers only with a permitted direction
+ok 19 - HTTP success mode answers only with a permitted direction
+  ---
+  duration_ms: 213.115896
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode answers only with a permitted direction
+ok 20 - HTTP validation mode answers only with a permitted direction
+  ---
+  duration_ms: 200.442331
+  type: 'test'
+  ...
+# Subtest: HTTP timeout mode answers only with a permitted direction
+ok 21 - HTTP timeout mode answers only with a permitted direction
+  ---
+  duration_ms: 598.376127
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+ok 22 - HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+  ---
+  duration_ms: 189.358112
+  type: 'test'
+  ...
+# Subtest: HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+ok 23 - HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+  ---
+  duration_ms: 199.69096
+  type: 'test'
+  ...
+# Subtest: server.mjs does not import or mention treasure-rules.mjs
+ok 24 - server.mjs does not import or mention treasure-rules.mjs
+  ---
+  duration_ms: 0.818839
+  type: 'test'
+  ...
+# Subtest: no hint-service file imports treasure-rules.mjs
+ok 25 - no hint-service file imports treasure-rules.mjs
+  ---
+  duration_ms: 0.848103
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1622.930545
+
+exit 0
+$ podman pod create --name academy-w5-rel-e248d86f -p 56781:8080
+5e3f4004ee47140696f7bb4fe79ef36f69f33d1e3e90692b51ac66fc3bebd156
+
+exit 0
+$ podman run --rm --pod academy-w5-rel-e248d86f -v academy-w5-rel-e248d86f-data:/data localhost/academy-w5-api:mansion-candidate-1f88838db95b --migrate
+No pending migrations. Applied: 20261010222958_InitialSessions
+Database: /data/game.db
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-hint -e HINT_MODE=timeout -e HINT_PORT=5056 localhost/academy-w5-hint:src-5d3e81b4af44
+2871e082f94cbcf6f0ee83009ddc20dceabae4e40bd001bb88c2da093c13232c
+
+exit 0
+$ podman run -d --pod academy-w5-rel-e248d86f --name academy-w5-rel-e248d86f-api -v academy-w5-rel-e248d86f-data:/data -e HINT_URL=http://127.0.0.1:5056 -e LAB_ENV=workshop-blue localhost/academy-w5-api:mansion-candidate-e82e4f2084df
+54d5898c26ed2fab8630285223f9dcb9af71701d74edb62f191522a2a8e27f14
+
+exit 0

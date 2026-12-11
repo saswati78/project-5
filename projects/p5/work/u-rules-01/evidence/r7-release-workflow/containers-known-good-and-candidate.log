@@ -1,0 +1,225 @@
+$ podman pod create --name academy-w5-rel-4470ecff -p 41905:8080
+9acd910f800d98e588f94cdcb3de9c923613485d28abe39460f4d7aa68b2f644
+
+exit 0
+$ podman run --rm --pod academy-w5-rel-4470ecff -v academy-w5-rel-4470ecff-data:/data localhost/academy-w5-api:known-good-6ec2de92c9ca --migrate
+{"Timestamp":"2026-12-11T06:36:36.584Z","EventId":20102,"LogLevel":"Error","Category":"Microsoft.EntityFrameworkCore.Database.Command","Message":"Failed executing DbCommand (15ms) [Parameters=[], CommandType=\u0027Text\u0027, CommandTimeout=\u002730\u0027]\nSELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","State":{"elapsed":"15","parameters":"","commandType":"Text","commandTimeout":30,"newLine":"\n","commandText":"SELECT COUNT(*) FROM \u0022sqlite_master\u0022 WHERE \u0022name\u0022 = \u0027__EFMigrationsHistory\u0027 AND \u0022type\u0022 = \u0027table\u0027;","{OriginalFormat}":"Failed executing DbCommand ({elapsed}ms) [Parameters=[{parameters}], CommandType=\u0027{commandType}\u0027, CommandTimeout=\u0027{commandTimeout}\u0027]{newLine}{commandText}"}}
+Unhandled exception. Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 8: 'attempt to write a readonly database'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteCommand.PrepareAndEnumerateStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteCommand.GetStatements()+MoveNext()
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteScalar()
+   at System.Data.Common.DbCommand.ExecuteScalarAsync(CancellationToken cancellationToken)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteScalarAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteScalarAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteScalarAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.HistoryRepository.ExistsAsync(CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.HistoryRepository.GetAppliedMigrationsAsync(CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetAppliedMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetPendingMigrationsAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)
+   at Academy.Api.Plumbing.MigrateAsync(WebApplication app) in /tmp/w5b-sz56u20d/src/Api/Plumbing.cs:line 127
+   at Program.<Main>$(String[] args) in /tmp/w5b-sz56u20d/src/Api/Program.cs:line 27
+   at Program.<Main>(String[] args)
+
+exit 139
+$ podman pod create --name academy-w5-rel-4470ecff -p 41905:8080
+b089f0a1301253f9a5993565b8d03f118361dd460c93ce1e705999565ee04be0
+
+exit 0
+$ podman run --rm --pod academy-w5-rel-4470ecff -v academy-w5-rel-4470ecff-data:/data localhost/academy-w5-api:known-good-6ec2de92c9ca --migrate
+No pending migrations. Applied: 20261010222958_InitialSessions
+Database: /data/game.db
+
+exit 0
+$ podman run -d --pod academy-w5-rel-4470ecff --name academy-w5-rel-4470ecff-hint -e HINT_MODE=timeout -e HINT_PORT=5056 localhost/academy-w5-hint:src-ae6aafef9a1e
+22777a7a7bd758377cbf747d055be9dd0b7e2f40d315260e89cdfefb71b23f39
+
+exit 0
+$ podman run -d --pod academy-w5-rel-4470ecff --name academy-w5-rel-4470ecff-api -v academy-w5-rel-4470ecff-data:/data -e HINT_URL=http://127.0.0.1:5056 -e LAB_ENV=workshop-blue localhost/academy-w5-api:known-good-6ec2de92c9ca
+7f65c227632fc8de0fd7fff216f049e9b3a998b8961d5fdc5eac8fc716d4ca75
+
+exit 0
+$ podman run --rm --entrypoint node -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-release-01/source/hint-server/test:/hint/test:ro localhost/academy-w5-hint:src-5d3e81b4af44 --test test/contract.test.mjs
+TAP version 13
+# Subtest: accepts a well-formed request
+ok 1 - accepts a well-formed request
+  ---
+  duration_ms: 6.415286
+  type: 'test'
+  ...
+# Subtest: accepts an empty permitted list (finished game) and a null target
+ok 2 - accepts an empty permitted list (finished game) and a null target
+  ---
+  duration_ms: 0.657292
+  type: 'test'
+  ...
+# Subtest: rejects an unknown direction
+ok 3 - rejects an unknown direction
+  ---
+  duration_ms: 0.504825
+  type: 'test'
+  ...
+# Subtest: rejects an upper-case direction
+ok 4 - rejects an upper-case direction
+  ---
+  duration_ms: 0.260934
+  type: 'test'
+  ...
+# Subtest: rejects a duplicate direction
+ok 5 - rejects a duplicate direction
+  ---
+  duration_ms: 0.240539
+  type: 'test'
+  ...
+# Subtest: rejects a non-array permitted list
+ok 6 - rejects a non-array permitted list
+  ---
+  duration_ms: 0.269734
+  type: 'test'
+  ...
+# Subtest: rejects a missing permitted list
+ok 7 - rejects a missing permitted list
+  ---
+  duration_ms: 0.207364
+  type: 'test'
+  ...
+# Subtest: rejects a missing position
+ok 8 - rejects a missing position
+  ---
+  duration_ms: 0.217072
+  type: 'test'
+  ...
+# Subtest: rejects a non-integer position
+ok 9 - rejects a non-integer position
+  ---
+  duration_ms: 0.809201
+  type: 'test'
+  ...
+# Subtest: rejects a target without a label
+ok 10 - rejects a target without a label
+  ---
+  duration_ms: 1.21394
+  type: 'test'
+  ...
+# Subtest: rejects a target with a non-integer coordinate
+ok 11 - rejects a target with a non-integer coordinate
+  ---
+  duration_ms: 0.470043
+  type: 'test'
+  ...
+# Subtest: rejects the old board/state contract
+ok 12 - rejects the old board/state contract
+  ---
+  duration_ms: 0.221403
+  type: 'test'
+  ...
+# Subtest: rejects a non-object body
+ok 13 - rejects a non-object body
+  ---
+  duration_ms: 0.159242
+  type: 'test'
+  ...
+# Subtest: rejects no body
+ok 14 - rejects no body
+  ---
+  duration_ms: 0.152118
+  type: 'test'
+  ...
+# Subtest: success mode never returns a direction outside permittedDirections
+ok 15 - success mode never returns a direction outside permittedDirections
+  ---
+  duration_ms: 2.330939
+  type: 'test'
+  ...
+# Subtest: success mode prefers the permitted direction closest to the target
+ok 16 - success mode prefers the permitted direction closest to the target
+  ---
+  duration_ms: 0.592199
+  type: 'test'
+  ...
+# Subtest: a single permitted direction is the only possible answer
+ok 17 - a single permitted direction is the only possible answer
+  ---
+  duration_ms: 0.628726
+  type: 'test'
+  ...
+# Subtest: no permitted direction gives hint null with source fallback
+ok 18 - no permitted direction gives hint null with source fallback
+  ---
+  duration_ms: 0.575157
+  type: 'test'
+  ...
+# Subtest: HTTP success mode answers only with a permitted direction
+ok 19 - HTTP success mode answers only with a permitted direction
+  ---
+  duration_ms: 240.400679
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode answers only with a permitted direction
+ok 20 - HTTP validation mode answers only with a permitted direction
+  ---
+  duration_ms: 200.108411
+  type: 'test'
+  ...
+# Subtest: HTTP timeout mode answers only with a permitted direction
+ok 21 - HTTP timeout mode answers only with a permitted direction
+  ---
+  duration_ms: 592.789248
+  type: 'test'
+  ...
+# Subtest: HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+ok 22 - HTTP validation mode: the impossible direction "up" is replaced by the first permitted direction
+  ---
+  duration_ms: 184.589583
+  type: 'test'
+  ...
+# Subtest: HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+ok 23 - HTTP rejects an unpermitted or unknown direction in the request with 400 INVALID_REQUEST
+  ---
+  duration_ms: 199.66002
+  type: 'test'
+  ...
+# Subtest: server.mjs does not import or mention treasure-rules.mjs
+ok 24 - server.mjs does not import or mention treasure-rules.mjs
+  ---
+  duration_ms: 1.813892
+  type: 'test'
+  ...
+# Subtest: no hint-service file imports treasure-rules.mjs
+ok 25 - no hint-service file imports treasure-rules.mjs
+  ---
+  duration_ms: 2.785547
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1676.178613
+
+exit 0
+$ podman pod create --name academy-w5-rel-4470ecff -p 41905:8080
+cd124cf1ec9d87e889d5ec300b12efb84f33aebf25519010848bdf4aa6217e94
+
+exit 0
+$ podman run --rm --pod academy-w5-rel-4470ecff -v academy-w5-rel-4470ecff-data:/data localhost/academy-w5-api:known-good-6ec2de92c9ca --migrate
+No pending migrations. Applied: 20261010222958_InitialSessions
+Database: /data/game.db
+
+exit 0
+$ podman run -d --pod academy-w5-rel-4470ecff --name academy-w5-rel-4470ecff-hint -e HINT_MODE=timeout -e HINT_PORT=5056 localhost/academy-w5-hint:src-5d3e81b4af44
+f29d5c15750a9442a406575dccd8bf54c6637ef1891ec61b2c1b08fd562e99f0
+
+exit 0
+$ podman run -d --pod academy-w5-rel-4470ecff --name academy-w5-rel-4470ecff-api -v academy-w5-rel-4470ecff-data:/data -e HINT_URL=http://127.0.0.1:5056 -e LAB_ENV=workshop-blue localhost/academy-w5-api:mansion-candidate-51f76acedf04
+3b7f9eabe3af38efcfe251ca2cc9437c49b66e25a95bd77ce36956bc033a647b
+
+exit 0

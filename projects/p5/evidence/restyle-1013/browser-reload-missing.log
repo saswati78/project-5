@@ -1,0 +1,7 @@
+build: dotnet build /tmp/w5b-d11uflx8/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1013/browser-reload-missing/build.log)
+  ok   browser[reload-missing]: a missing remembered session shows a clear NOT_FOUND message (NOT_FOUND: Your last game could not be found. Choose New game to start again.)
+  ok   browser[reload-missing]: the stale session ID is forgotten
+  ok   browser[reload-missing]: no state is shown for the missing session
+  ok   browser[reload-missing]: New game still works after the missing session, and the error is cleared
+PASS browser reload-missing (4 checks)
+PASS browser scenario reload-missing (exit 0); workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1013/browser-reload-missing

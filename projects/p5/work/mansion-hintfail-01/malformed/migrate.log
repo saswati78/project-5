@@ -1,0 +1,5 @@
+$ dotnet /tmp/w5b-0fjq8kuk/src/Api/bin/Release/net10.0/Api.dll --migrate
+Applied migrations: 20261010222958_InitialSessions
+Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-hintfail-01/malformed/data/game.db
+
+exit 0

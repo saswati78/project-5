@@ -1,0 +1,49 @@
+{
+  "sessionId": "d473f4d4a7b44b178b75093c9ac7b36c",
+  "writtenByMain": {
+    "sessionId": "d473f4d4a7b44b178b75093c9ac7b36c",
+    "boardId": "reference",
+    "state": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    },
+    "id": "d473f4d4a7b44b178b75093c9ac7b36c"
+  },
+  "readByCurrent": {
+    "sessionId": "d473f4d4a7b44b178b75093c9ac7b36c",
+    "boardId": "reference",
+    "state": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    },
+    "id": "d473f4d4a7b44b178b75093c9ac7b36c"
+  },
+  "afterWest": {
+    "sessionId": "d473f4d4a7b44b178b75093c9ac7b36c",
+    "boardId": "reference",
+    "state": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "movesRemaining": 4,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    },
+    "id": "d473f4d4a7b44b178b75093c9ac7b36c"
+  },
+  "storedStateJson": "{\"position\":{\"x\":0,\"y\":0},\"movesRemaining\":4,\"score\":0,\"collected\":[],\"status\":\"playing\"}"
+}

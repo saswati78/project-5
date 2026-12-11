@@ -1,0 +1,7 @@
+{
+  "created": "2026-12-11T06:02:12+00:00",
+  "imageMode": "podman",
+  "localPort": 59765,
+  "name": "academy-w5-rel-71ca6844",
+  "sourceBranch": "main"
+}

@@ -1,0 +1,6 @@
+build: dotnet build /tmp/w5b-anx8jj00/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1015/browser-layout/build.log)
+  FAIL browser[layout]: no horizontal scrolling at 360px wide (overflow 93px)
+  FAIL browser[layout]: the board fits inside a 360px viewport ({"x":-15.4375,"y":90.59375,"width":340,"height":340})
+  FAIL browser[layout]: the move controls fit inside a 360px viewport
+FAIL browser layout (3 of 3 failed)
+FAIL browser scenario layout (exit 1); workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1015/browser-layout

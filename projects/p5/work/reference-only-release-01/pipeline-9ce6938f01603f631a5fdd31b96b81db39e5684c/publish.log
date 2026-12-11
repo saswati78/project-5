@@ -1,0 +1,9 @@
+$ dotnet publish /tmp/w5b-0h279xa_/src/Api/Api.csproj -c Release -o /tmp/w5b-eprt8ib5/context/publish
+  Determining projects to restore...
+  Restored /tmp/w5b-0h279xa_/src/Rules/Rules.csproj (in 167 ms).
+  Restored /tmp/w5b-0h279xa_/src/Api/Api.csproj (in 405 ms).
+  Rules -> /tmp/w5b-0h279xa_/src/Rules/bin/Release/net10.0/Rules.dll
+  Api -> /tmp/w5b-0h279xa_/src/Api/bin/Release/net10.0/Api.dll
+  Api -> /tmp/w5b-eprt8ib5/context/publish/
+
+exit 0

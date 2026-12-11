@@ -1,0 +1,12 @@
+$ dotnet test /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/Rules.Tests/Rules.Tests.csproj
+  Determining projects to restore...
+  Restored /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/Rules/Rules.csproj (in 142 ms).
+  Restored /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/Rules.Tests/Rules.Tests.csproj (in 1.6 sec).
+  Rules -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/Rules/bin/Debug/net10.0/Rules.dll
+  Rules.Tests -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll
+Test run for /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source/Rules.Tests/bin/Debug/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    14, Skipped:     0, Total:    14, Duration: 159 ms - Rules.Tests.dll (net10.0)
+
+exit 0

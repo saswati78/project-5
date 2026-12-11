@@ -1,0 +1,22 @@
+  PASS B1  New game: 5x5 board, detective at (0,4), 26 moves
+  PASS B2  Movement: each direction updates position and moves left
+  PASS B3  Blocked moves: walls, board edges and the locked door cost no moves
+  PASS B4  Clue and key pickups update score, status and the board
+  PASS B5  Ghost A: penalty applied once, revisit costs one move only
+  PASS B6  Official route: win with score 34, 4 moves left
+  PASS B7  Loss: running out of moves shows the failure panel and disables controls
+  PASS B8  Controls disabled after a win; the stored state cannot change from the page
+  PASS B9  Hint: the server suggests a permitted direction, shown clearly; the game does not change
+  PASS B9b  Hint: fallback shown; unavailable and empty replies handled; the game stays unchanged
+  PASS B9c  Hint is disabled after a win or a loss; the server gives no hint for a finished game
+  PASS B9d  Hints never suggest an illegal direction: each suggested move is accepted by the server
+  PASS B10  Session restores after a page refresh; unknown saved session is forgotten
+  PASS B12  Narrow layout (360 px): no horizontal scroll, board square and inside the screen
+  PASS B13  No hidden information: every tile is visible and labelled
+  PASS B14  Ghosts visible before any encounter; legend shows the penalty values
+  PASS B15  Fail next save: the failure is shown, the state is unchanged, the checkbox resets
+  PASS B11  Reference page still loads and plays; no mansion tiles on it
+
+PASS 18  FAIL 0  (total 18)
+
+exit 0

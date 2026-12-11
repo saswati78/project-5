@@ -1,0 +1,54 @@
+  ok   browser: New game shows (0,0)
+  ok   browser: East renders (1,0), five moves, score 0
+  ok   browser: South shows ILLEGAL_ACTION with a request ID (ILLEGAL_ACTION: Move rejected; confirmed state is unchanged. (request req-3367075b7553))
+  ok   browser: display unchanged after the rejected South
+  ok   browser: independent GET unchanged after the rejected South
+  ok   browser: hint source model (Hint (model): east - Simulated model: east moves you closer to the treasure.)
+  ok   browser: hint did not move the player
+  ok   browser: East, South, South: won with score 10 at (2,2)
+  ok   browser: subsequent GET agrees: won, score 10
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#load-session')[22m
+[2m    - locator resolved to <button type="button" class="ghost" id="load-session">Load session</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at click (/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/assets/integrated-release/browser/rehearse.mjs:24:50)
+    at /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/assets/integrated-release/browser/rehearse.mjs:56:9 {
+  log: [
+    "  - waiting for locator('#load-session')",
+    '    - locator resolved to <button type="button" class="ghost" id="load-session">Load session</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.1

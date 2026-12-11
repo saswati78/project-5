@@ -1,0 +1,10 @@
+source: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/source
+build: dotnet build /tmp/w5b-1efjk79s/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/p-e82e4f2084df.partial/restart-R6/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/p-e82e4f2084df.partial/restart-R6/data/game.db
+hint server: simulated model mode 'success' on port 48733
+api: http://127.0.0.1:58687 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/p-e82e4f2084df.partial/restart-R6/data/game.db)
+Created new database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-release-01/p-e82e4f2084df.partial/restart-R6/data/game.db
+Open http://127.0.0.1:58687/ in the browser (hint mode success; TRAINING_FAILURES=1).
+Serving. Stop with Ctrl+C, then repeat the same command to reload a retained session.
+
+Stopping (Ctrl+C) ...

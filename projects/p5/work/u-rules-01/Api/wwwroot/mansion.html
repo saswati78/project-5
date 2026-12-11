@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haunted Mansion Mystery</title>
+  <link rel="stylesheet" href="mansion.css">
+</head>
+<body>
+  <!-- Sprites are inline SVG symbols (no image files). Each tile also has a text label for screen readers. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="s-detective" viewBox="0 0 16 16">
+        <rect x="4" y="1" width="8" height="2" fill="#2b2233"/>
+        <rect x="5" y="3" width="6" height="4" fill="#f0d6b0"/>
+        <rect x="3" y="7" width="10" height="7" fill="#7a5c2e"/>
+        <rect x="3" y="7" width="10" height="2" fill="#4a3720"/>
+        <rect x="5" y="14" width="2" height="2" fill="#2b2233"/>
+        <rect x="9" y="14" width="2" height="2" fill="#2b2233"/>
+      </symbol>
+      <symbol id="s-clue" viewBox="0 0 16 16">
+        <rect x="3" y="2" width="10" height="12" fill="#efe2b8" stroke="#5a4a2a" stroke-width="1"/>
+        <rect x="5" y="5" width="6" height="1" fill="#5a4a2a"/>
+        <rect x="5" y="8" width="6" height="1" fill="#5a4a2a"/>
+        <rect x="5" y="11" width="4" height="1" fill="#5a4a2a"/>
+      </symbol>
+      <symbol id="s-key" viewBox="0 0 16 16">
+        <circle cx="5" cy="8" r="3" fill="none" stroke="#e0b93c" stroke-width="2"/>
+        <rect x="8" y="7" width="6" height="2" fill="#e0b93c"/>
+        <rect x="12" y="9" width="2" height="3" fill="#e0b93c"/>
+      </symbol>
+      <symbol id="s-ghost" viewBox="0 0 16 16">
+        <path d="M3 14 V7 a5 5 0 0 1 10 0 V14 l-2 -2 -2 2 -2 -2 -2 2 z" fill="#dfe9ff" opacity="0.9"/>
+        <rect x="5.5" y="6" width="2" height="2" fill="#1b2140"/>
+        <rect x="8.5" y="6" width="2" height="2" fill="#1b2140"/>
+      </symbol>
+      <symbol id="s-door-locked" viewBox="0 0 16 16">
+        <rect x="3" y="1" width="10" height="14" fill="#5b3a1e"/>
+        <rect x="4" y="2" width="8" height="12" fill="none" stroke="#2e1d0c" stroke-width="1"/>
+        <rect x="7" y="7" width="2" height="3" fill="#e0b93c"/>
+      </symbol>
+      <symbol id="s-door-open" viewBox="0 0 16 16">
+        <rect x="3" y="1" width="10" height="14" fill="none" stroke="#8a6a3a" stroke-width="1"/>
+        <rect x="4" y="2" width="8" height="12" fill="#14101a"/>
+      </symbol>
+      <symbol id="s-exit" viewBox="0 0 16 16">
+        <rect x="2" y="3" width="12" height="10" fill="#2f7d4f"/>
+        <polygon points="6,6 11,8 6,10" fill="#c8f5d6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="card mansion">
+    <header class="top">
+      <h1>Haunted Mansion Mystery</h1>
+      <button id="new-game" type="button" class="primary">New game</button>
+    </header>
+
+    <p id="loading" class="loading" role="status">Loading the mansion&hellip;</p>
+
+    <div class="stage">
+      <div id="board" class="board" role="group" aria-label="Mansion board, 5 by 5"></div>
+
+      <aside class="panel">
+        <dl class="stats">
+          <div><dt>Detective</dt><dd data-field="position">-</dd></div>
+          <div><dt>Moves left</dt><dd data-field="movesRemaining">-</dd></div>
+          <div><dt>Score</dt><dd data-field="score">-</dd></div>
+          <div><dt>Clues</dt><dd data-field="clues">-</dd></div>
+          <div><dt>Key</dt><dd data-field="key">-</dd></div>
+          <div><dt>Door</dt><dd data-field="door">-</dd></div>
+          <div><dt>Ghosts met</dt><dd data-field="ghosts">-</dd></div>
+        </dl>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <p id="outcome" class="outcome" role="status" hidden></p>
+        <p id="error" class="error" role="alert" hidden></p>
+        <p id="busy" class="busy" hidden>Working&hellip;</p>
+
+        <nav class="pad" aria-label="Movement controls">
+          <span class="spacer"></span>
+          <button data-direction="north" type="button" class="dir n" aria-label="Move north">&#8593; North</button>
+          <span class="spacer"></span>
+          <button data-direction="west" type="button" class="dir w" aria-label="Move west">&#8592; West</button>
+          <span class="spacer center"></span>
+          <button data-direction="east" type="button" class="dir e" aria-label="Move east">East &#8594;</button>
+          <span class="spacer"></span>
+          <button data-direction="south" type="button" class="dir s" aria-label="Move south">&#8595; South</button>
+          <span class="spacer"></span>
+        </nav>
+
+        <button id="hint" type="button" class="ghost">Get a hint</button>
+        <p id="hint-result" class="hint" role="status" hidden></p>
+
+        <ul class="legend" aria-label="Legend">
+          <li><svg class="icon" aria-hidden="true"><use href="#s-clue"/></svg> Clue: 10 points each. Find all three.</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#s-key"/></svg> Key: 5 points. Opens the locked door.</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#s-ghost"/></svg> Ghost: first entry costs 2 moves and 5 score.</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#s-exit"/></svg> Exit: leave only with all clues and the key.</li>
+        </ul>
+
+        <details class="more">
+          <summary>Testing</summary>
+          <label class="fail"><input id="fail-next" type="checkbox"> Fail next save (needs TRAINING_FAILURES=1)</label>
+        </details>
+      </aside>
+    </div>
+
+    <footer class="session">
+      <label>Session
+        <input id="session-id" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="load-session" type="button">Load</button>
+      <span class="muted">Paste an ID to resume a game.</span>
+    </footer>
+  </main>
+  <script type="module" src="mansion.js"></script>
+</body>
+</html>

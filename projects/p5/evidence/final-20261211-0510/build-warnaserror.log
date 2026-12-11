@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source/Rules/bin/Release/net10.0/Rules.dll
+  Tests -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source/Tests/bin/Release/net10.0/Tests.dll
+  Rules.Tests -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll
+  Api -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.61

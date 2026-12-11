@@ -1,0 +1,36 @@
+$ dotnet build Academy.slnx -c Release
+  Determining projects to restore...
+  Restored /tmp/w5b-040o6bap/src/Tests/Tests.csproj (in 222 ms).
+  Restored /tmp/w5b-040o6bap/src/Rules/Rules.csproj (in 222 ms).
+  Restored /tmp/w5b-040o6bap/src/Rules.Tests/Rules.Tests.csproj (in 539 ms).
+  Restored /tmp/w5b-040o6bap/src/Api/Api.csproj (in 540 ms).
+  Rules -> /tmp/w5b-040o6bap/src/Rules/bin/Release/net10.0/Rules.dll
+  Tests -> /tmp/w5b-040o6bap/src/Tests/bin/Release/net10.0/Tests.dll
+  Rules.Tests -> /tmp/w5b-040o6bap/src/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll
+  Api -> /tmp/w5b-040o6bap/src/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.76
+
+exit 0
+$ dotnet build Academy.slnx -c Release
+  Determining projects to restore...
+  Restored /tmp/w5b-myvn_8zr/src/Rules/Rules.csproj (in 178 ms).
+  Restored /tmp/w5b-myvn_8zr/src/Tests/Tests.csproj (in 179 ms).
+  Restored /tmp/w5b-myvn_8zr/src/Rules.Tests/Rules.Tests.csproj (in 427 ms).
+  Restored /tmp/w5b-myvn_8zr/src/Api/Api.csproj (in 428 ms).
+  Rules -> /tmp/w5b-myvn_8zr/src/Rules/bin/Release/net10.0/Rules.dll
+  Tests -> /tmp/w5b-myvn_8zr/src/Tests/bin/Release/net10.0/Tests.dll
+  Rules.Tests -> /tmp/w5b-myvn_8zr/src/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll
+  Api -> /tmp/w5b-myvn_8zr/src/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.42
+
+exit 0

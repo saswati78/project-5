@@ -1,0 +1,161 @@
+{
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/reference-restart-01",
+  "port": 5071,
+  "sessionId": "69962604309a47bb889be3dc34c82fe0",
+  "before": {
+    "sessionId": "69962604309a47bb889be3dc34c82fe0",
+    "boardId": "reference",
+    "state": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    },
+    "id": "69962604309a47bb889be3dc34c82fe0"
+  },
+  "createdStatus": 201,
+  "dbRowAfterRun1": {
+    "tables": [
+      "Sessions",
+      "__EFMigrationsHistory",
+      "__EFMigrationsLock"
+    ],
+    "table": "Sessions",
+    "columns": [
+      "SessionId",
+      "BoardId",
+      "StateJson"
+    ],
+    "rowCount": 1,
+    "rowForSession": {
+      "SessionId": "69962604309a47bb889be3dc34c82fe0",
+      "BoardId": "reference",
+      "StateJson": "{\"position\":{\"x\":1,\"y\":0},\"movesRemaining\":5,\"score\":0,\"collected\":[],\"status\":\"playing\"}"
+    }
+  },
+  "afterRestartStatus": 200,
+  "after": {
+    "sessionId": "69962604309a47bb889be3dc34c82fe0",
+    "boardId": "reference",
+    "state": {
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "movesRemaining": 5,
+      "score": 0,
+      "collected": [],
+      "status": "playing"
+    },
+    "id": "69962604309a47bb889be3dc34c82fe0"
+  },
+  "fieldComparison": {
+    "sessionId": {
+      "before": "69962604309a47bb889be3dc34c82fe0",
+      "after": "69962604309a47bb889be3dc34c82fe0",
+      "equal": true
+    },
+    "boardId": {
+      "before": "reference",
+      "after": "reference",
+      "equal": true
+    },
+    "state": {
+      "before": {
+        "position": {
+          "x": 1,
+          "y": 0
+        },
+        "movesRemaining": 5,
+        "score": 0,
+        "collected": [],
+        "status": "playing"
+      },
+      "after": {
+        "position": {
+          "x": 1,
+          "y": 0
+        },
+        "movesRemaining": 5,
+        "score": 0,
+        "collected": [],
+        "status": "playing"
+      },
+      "equal": true
+    },
+    "state.position": {
+      "before": {
+        "x": 1,
+        "y": 0
+      },
+      "after": {
+        "x": 1,
+        "y": 0
+      },
+      "equal": true
+    },
+    "state.movesRemaining": {
+      "before": 5,
+      "after": 5,
+      "equal": true
+    },
+    "state.score": {
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    "state.collected": {
+      "before": [],
+      "after": [],
+      "equal": true
+    },
+    "state.status": {
+      "before": "playing",
+      "after": "playing",
+      "equal": true
+    }
+  },
+  "newGameSessionId": "90ab2d6ed60c450eaadf2d5b1a86da77",
+  "dbRowAfterRun2": {
+    "tables": [
+      "Sessions",
+      "__EFMigrationsHistory",
+      "__EFMigrationsLock"
+    ],
+    "table": "Sessions",
+    "columns": [
+      "SessionId",
+      "BoardId",
+      "StateJson"
+    ],
+    "rowCount": 2,
+    "rowForSession": {
+      "SessionId": "69962604309a47bb889be3dc34c82fe0",
+      "BoardId": "reference",
+      "StateJson": "{\"position\":{\"x\":1,\"y\":0},\"movesRemaining\":5,\"score\":0,\"collected\":[],\"status\":\"playing\"}"
+    }
+  },
+  "serveRun2Lines": [
+    "migrate: No pending migrations. Applied: 20261010222958_InitialSessions / Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/reference-restart-01/data/game.db",
+    "api: http://127.0.0.1:5071 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/reference-restart-01/data/game.db)",
+    "Reusing retained database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/reference-restart-01/data/game.db"
+  ],
+  "checks": {
+    "run 1: East returned the envelope that GET shows": true,
+    "run 1: stopping serve closes the port": true,
+    "restart: GET of the original session ID returns 200": true,
+    "restart: every field equals the state before the stop": true,
+    "restart: whole envelope equal": true,
+    "restart: database file still exists (retained)": true,
+    "New game creates a different session ID": true,
+    "New game leaves the original session unchanged": true,
+    "database holds both sessions after New game": true,
+    "stopping run 2 closes the port": true,
+    "run 2 reused the retained database": true
+  },
+  "passed": true
+}

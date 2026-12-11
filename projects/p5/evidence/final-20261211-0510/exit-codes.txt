@@ -1,0 +1,11 @@
+dotnet build -warnaserror exit=0
+dotnet test Rules.Tests exit=0
+run.py test exit=0
+hint_failure_check.py exit=0
+browser completion exit=0
+browser reload exit=0
+browser hint-unavailable exit=0
+browser layout exit=0
+run.py rehearse --hint-mode success exit=0
+run.py rehearse --hint-mode validation exit=0
+run.py rehearse --hint-mode timeout exit=0

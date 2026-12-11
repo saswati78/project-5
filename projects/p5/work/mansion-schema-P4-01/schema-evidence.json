@@ -1,0 +1,86 @@
+{
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-schema-P4-01",
+  "source": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source",
+  "head": "0a72094577754e5ebb77fc4ac264b87e7f57c8eb",
+  "base": "main",
+  "baseCommit": "eb484cc487995a0373efced51ce4bd1db49812ce",
+  "migrationBlobs": {
+    "head": {
+      "Api/Migrations/20261010222958_InitialSessions.Designer.cs": "7f7256a2bb5d0e264e149c86cbcb564b6c47e146",
+      "Api/Migrations/20261010222958_InitialSessions.cs": "86b5a82147efd468a6b3a09a7c89e91bff20dd8c",
+      "Api/Migrations/GameDbModelSnapshot.cs": "c6ac6b72538793635b2ede39a7bc9e5aa6bc31b6"
+    },
+    "base": {
+      "Api/Migrations/20261010222958_InitialSessions.Designer.cs": "7f7256a2bb5d0e264e149c86cbcb564b6c47e146",
+      "Api/Migrations/20261010222958_InitialSessions.cs": "86b5a82147efd468a6b3a09a7c89e91bff20dd8c",
+      "Api/Migrations/GameDbModelSnapshot.cs": "c6ac6b72538793635b2ede39a7bc9e5aa6bc31b6"
+    }
+  },
+  "migrationDiffVsBase": "",
+  "tables": [
+    "Sessions",
+    "__EFMigrationsHistory",
+    "__EFMigrationsLock"
+  ],
+  "sessionsColumns": {
+    "SessionId": {
+      "type": "TEXT",
+      "notNull": true,
+      "primaryKey": true
+    },
+    "BoardId": {
+      "type": "TEXT",
+      "notNull": true,
+      "primaryKey": false
+    },
+    "StateJson": {
+      "type": "TEXT",
+      "notNull": true,
+      "primaryKey": false
+    }
+  },
+  "migrationHistory": [
+    "20261010222958_InitialSessions"
+  ],
+  "rows": [
+    {
+      "sessionId": "c167b4dd7ab741e286e6012513ff81d0",
+      "boardId": "reference",
+      "stateKeys": [],
+      "rawHasKeyKeyPresent": false
+    },
+    {
+      "sessionId": "cef4a918ab9e425db9e5ad7b888566d1",
+      "boardId": "mansion-5x5",
+      "stateKeys": [],
+      "rawHasKeyKeyPresent": true
+    }
+  ],
+  "createdSessions": {
+    "reference": {
+      "sessionId": "c167b4dd7ab741e286e6012513ff81d0",
+      "moveEastStatus": 200
+    },
+    "mansion-5x5": {
+      "sessionId": "cef4a918ab9e425db9e5ad7b888566d1",
+      "moveEastStatus": 200
+    }
+  },
+  "checks": {
+    "migrations: same files on HEAD and base": true,
+    "migrations: blob hashes identical to base (no new or changed migration)": true,
+    "migrations: git diff vs base is empty": true,
+    "reference: a move east is accepted through the API (HTTP 200)": true,
+    "mansion-5x5: a move east is accepted through the API (HTTP 200)": true,
+    "tables: Sessions and __EFMigrationsHistory only": false,
+    "Sessions columns are exactly SessionId, BoardId, StateJson (TEXT, NOT NULL)": true,
+    "SessionId is the primary key": true,
+    "migration history is exactly InitialSessions": true,
+    "two rows, one per board": true,
+    "reference row stores its session with no mansion-only key (hasKey absent)": true,
+    "mansion row stores hasKey in StateJson (the Mansion fields use the same column)": true,
+    "reference: stored row sessionId matches the API session": true,
+    "mansion-5x5: stored row sessionId matches the API session": true
+  },
+  "passed": false
+}

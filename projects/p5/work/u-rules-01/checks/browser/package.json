@@ -1,0 +1,13 @@
+{
+  "name": "p5-haunted-mansion-browser-checks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright browser checks (B1-B14) for the Haunted Mansion page. Run against a local API.",
+  "scripts": {
+    "test": "node mansion.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0"
+  }
+}

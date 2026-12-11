@@ -1,0 +1,18 @@
+$ dotnet build Academy.slnx -c Release
+  Determining projects to restore...
+  Restored /tmp/w5b-who5o71k/src/Tests/Tests.csproj (in 153 ms).
+  Restored /tmp/w5b-who5o71k/src/Rules/Rules.csproj (in 153 ms).
+  Restored /tmp/w5b-who5o71k/src/Rules.Tests/Rules.Tests.csproj (in 414 ms).
+  Restored /tmp/w5b-who5o71k/src/Api/Api.csproj (in 413 ms).
+  Rules -> /tmp/w5b-who5o71k/src/Rules/bin/Release/net10.0/Rules.dll
+  Tests -> /tmp/w5b-who5o71k/src/Tests/bin/Release/net10.0/Tests.dll
+  Rules.Tests -> /tmp/w5b-who5o71k/src/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll
+  Api -> /tmp/w5b-who5o71k/src/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.50
+
+exit 0

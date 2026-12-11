@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "sourceCommit": "25bec095e6c763ddd99059692c3763817dcb9f16",
+  "releaseLabel": "p5-candidate",
+  "started": "2026-12-10T23:35:08+00:00",
+  "httpTests": {
+    "exit": 0,
+    "workspace": "t/ (inside this pipeline record folder)"
+  },
+  "image": "localhost/academy-w5-api:p5-candidate-25bec095e6c7",
+  "imageId": "0408a98edd4fca055cd1f976056bb880fea86f3fb15c3060b39fae673c6847d7",
+  "imageKind": "podman",
+  "finished": "2026-12-10T23:35:24+00:00"
+}

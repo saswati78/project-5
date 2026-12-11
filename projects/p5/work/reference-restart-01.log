@@ -1,0 +1,12 @@
+  ok   run 1: East returned the envelope that GET shows
+  ok   run 1: stopping serve closes the port
+  ok   restart: GET of the original session ID returns 200
+  ok   restart: every field equals the state before the stop
+  ok   restart: whole envelope equal
+  ok   restart: database file still exists (retained)
+  ok   New game creates a different session ID
+  ok   New game leaves the original session unchanged
+  ok   database holds both sessions after New game
+  ok   stopping run 2 closes the port
+  ok   run 2 reused the retained database
+PASS stop/restart check, session 69962604309a47bb889be3dc34c82fe0; evidence /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/reference-restart-01/restart-evidence.json

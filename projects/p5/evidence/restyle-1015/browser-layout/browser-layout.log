@@ -1,0 +1,6 @@
+  FAIL browser[layout]: no horizontal scrolling at 360px wide (overflow 93px)
+  FAIL browser[layout]: the board fits inside a 360px viewport ({"x":-15.4375,"y":90.59375,"width":340,"height":340})
+  FAIL browser[layout]: the move controls fit inside a 360px viewport
+FAIL browser layout (3 of 3 failed)
+
+exit 1

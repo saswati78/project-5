@@ -1,0 +1,281 @@
+/* Haunted Mansion page styles. Separate from styles.css so the reference page is unchanged. */
+:root {
+  --ink: #e9e4f2;
+  --muted: #a79fb8;
+  --night: #120e1c;
+  --panel: #1d1830;
+  --panel-edge: #342b52;
+  --floor: #2a2340;
+  --floor-alt: #252036;
+  --wall: #0b0912;
+  --wall-edge: #3b3257;
+  --accent: #d9a441;
+  --ghost: #9fb8ff;
+  --exit: #5fd08a;
+  --danger: #ff8a8a;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%, #2b1f4a 0, transparent 45%),
+    radial-gradient(circle at 85% 90%, #1b2c3a 0, transparent 40%),
+    var(--night);
+  padding: 16px;
+}
+
+.card {
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 30px #000a;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  text-shadow: 0 0 12px #d9a44166;
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: #2a2246;
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+button.primary {
+  background: var(--accent);
+  color: #1d1408;
+  border-color: var(--accent);
+  font-weight: bold;
+}
+
+.loading, .busy, .muted { color: var(--muted); font-style: italic; }
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+/* 5×5 board. aspect-ratio keeps tiles square at every width. */
+.board {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  /* Equal rows: an all-wall row has no content, so without this it would collapse and the tiles would be uneven. */
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  padding: 8px;
+  background: #0a0712;
+  border: 2px solid var(--wall-edge);
+  border-radius: 10px;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--floor), var(--floor-alt));
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tile.wall {
+  background: repeating-linear-gradient(45deg, var(--wall) 0 8px, #15101f 8px 16px);
+  box-shadow: inset 0 0 0 2px var(--wall-edge);
+}
+
+.tile.start { box-shadow: inset 0 0 0 2px #5a4f86; }
+
+.sprite {
+  width: 78%;
+  height: 78%;
+  display: block;
+}
+
+.tile .sprite:not(.player) { position: relative; }
+.tile .sprite.player {
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  filter: drop-shadow(0 0 4px #000);
+}
+
+.tile.taken .sprite:not(.player) { opacity: 0.25; }
+.tile.met .sprite { opacity: 0.55; }
+
+.sprite.ghost { animation: drift 3.2s ease-in-out infinite; }
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile .sprite { animation: none !important; }
+}
+
+.panel { min-width: 0; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.stats div {
+  background: #151126;
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.stats dt { font-size: 0.8rem; color: var(--muted); }
+.stats dd { margin: 2px 0 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+
+.message {
+  min-height: 2.6em;
+  margin: 12px 0 4px;
+  color: var(--ink);
+}
+
+.outcome {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: #2b2010;
+  color: #ffe2a6;
+}
+
+.outcome[data-status="won"] { border-color: var(--exit); background: #10291b; color: #bff3d2; }
+.outcome[data-status="lost"] { border-color: var(--danger); background: #2e1014; color: #ffc4c4; }
+
+.error {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--danger);
+  background: #2e1014;
+  color: #ffc4c4;
+}
+
+#hint { width: 100%; margin-top: 10px; }
+
+.hint {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #5a4f86;
+  background: #171230;
+  color: var(--ink);
+}
+
+.hint-direction { display: block; color: var(--ghost); font-size: 1.05rem; }
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.pad .dir { width: 100%; }
+.pad .spacer { display: block; }
+.pad .n { grid-column: 2; grid-row: 1; }
+.pad .w { grid-column: 1; grid-row: 2; }
+.pad .e { grid-column: 3; grid-row: 2; }
+.pad .s { grid-column: 2; grid-row: 3; }
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.legend li { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.legend .icon { width: 22px; height: 22px; flex: none; }
+
+details.more {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.fail { display: block; margin-top: 8px; }
+
+.session {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--panel-edge);
+}
+
+.session label { display: flex; gap: 8px; align-items: center; }
+
+.session input {
+  font: inherit;
+  color: var(--ink);
+  background: #151126;
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+  padding: 8px;
+  min-width: 0;
+  width: min(320px, 70vw);
+}
+
+/* Narrow screens (mobile): stack the board above the panel, keep the board square and fully visible. */
+@media (max-width: 720px) {
+  body { padding: 10px; }
+  .card { padding: 14px; }
+  .stage { grid-template-columns: 1fr; }
+  .board { max-width: 480px; margin: 0 auto; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 360px) {
+  .stats { grid-template-columns: 1fr; }
+  .board { gap: 3px; padding: 6px; }
+}
+
+/* No horizontal scrolling at any width. */
+html, body { overflow-x: hidden; }

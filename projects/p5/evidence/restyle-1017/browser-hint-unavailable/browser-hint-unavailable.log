@@ -1,0 +1,8 @@
+  ok   browser[hint-unavailable]: a hint failure shows HINT_UNAVAILABLE (HINT_UNAVAILABLE: The hint service is unavailable; game state is unchanged. (request req-5f0b71615d96))
+  ok   browser[hint-unavailable]: the hint failure message says the service is unavailable and state is unchanged
+  ok   browser[hint-unavailable]: no hint text is shown after a failure
+  ok   browser[hint-unavailable]: a hint failure leaves the displayed state unchanged
+  ok   browser[hint-unavailable]: a hint failure leaves the stored state unchanged
+PASS browser hint-unavailable (5 checks)
+
+exit 0

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academy treasure hunt</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <header class="top">
+      <h1>Treasure hunt</h1>
+      <button id="new-game" type="button" class="primary">New game</button>
+    </header>
+
+    <div class="stage">
+      <div id="board" class="board" role="grid" aria-label="Board"></div>
+
+      <aside class="panel">
+        <dl class="stats">
+          <div><dt>Position</dt><dd data-field="position">-</dd></div>
+          <div><dt>Moves left</dt><dd data-field="movesRemaining">-</dd></div>
+          <div><dt>Score</dt><dd data-field="score">-</dd></div>
+          <div><dt>Status</dt><dd data-field="status">-</dd></div>
+        </dl>
+
+        <p id="completion" class="completion" role="status" hidden></p>
+
+        <nav class="pad" aria-label="Moves">
+          <span class="spacer"></span>
+          <button data-direction="north" type="button" class="dir n">&#8593; North</button>
+          <span class="spacer"></span>
+          <button data-direction="west" type="button" class="dir w">&#8592; West</button>
+          <span class="spacer center"></span>
+          <button data-direction="east" type="button" class="dir e">East &#8594;</button>
+          <span class="spacer"></span>
+          <button data-direction="south" type="button" class="dir s">&#8595; South</button>
+          <span class="spacer"></span>
+        </nav>
+
+        <button id="hint" type="button" class="ghost">Get a hint</button>
+        <p id="hint-result" class="hint" hidden></p>
+
+        <p id="busy" class="busy" hidden>Working&hellip;</p>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <details class="more">
+          <summary>Details</summary>
+          <dl class="stats small">
+            <div><dt>Collected</dt><dd data-field="collected">-</dd></div>
+          </dl>
+        </details>
+
+        <details class="more">
+          <summary>Testing</summary>
+          <label class="fail"><input id="fail-next" type="checkbox"> Fail next save (needs TRAINING_FAILURES=1)</label>
+        </details>
+      </aside>
+    </div>
+
+    <footer class="session">
+      <label>Session
+        <input id="session-id" autocomplete="off" spellcheck="false" aria-describedby="session-hint">
+      </label>
+      <button id="load-session" type="button">Load</button>
+      <span id="session-hint" class="muted">Paste an ID to resume a game.</span>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+configuration commit d48011ca9c4ac5d1b6f754fe3ebaf3437785ae25 selects localhost/academy-w5-api:p5-candidate-5c62ad2ad510 (source commit 5c62ad2ad5107a6a586f73aa0058b647a9075198)
+Selection alone does not deploy it: run release.py sync.

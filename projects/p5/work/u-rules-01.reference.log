@@ -1,0 +1,5 @@
+  Rules.Tests -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/u-rules-01/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll
+Test run for /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/u-rules-01/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    14, Skipped:     0, Total:    14, Duration: 167 ms - Rules.Tests.dll (net10.0)

@@ -1,0 +1,119 @@
+{
+  "checks": {
+    "run 1: move east returns 200": true,
+    "run 1: move west returns 200": true,
+    "run 1: move north returns 200": true,
+    "run 1: state before stop has the key, one ghost and 19 moves left": true,
+    "run 1: the move response equals the stored envelope": true,
+    "run 1: stopping serve (SIGTERM) closes the port": true,
+    "run 1: the database row carries the mansion board id": true,
+    "run 2: a new serve process was started": true,
+    "restart: GET of the original session returns 200": true,
+    "restart: the whole envelope equals the envelope before the stop": true,
+    "restart: hasKey, doorOpen, ghostsEncountered and score are equal": true,
+    "restart: a move on the restored session returns 200": true,
+    "restart: that move costs one move from the restored count (19 -> 18)": true,
+    "new game creates a different session": true,
+    "new game leaves the original session at the post-move state": true,
+    "stopping serve (SIGTERM) closes the port": true
+  },
+  "evidence": {
+    "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-release-01/p-51f76acedf04.partial/restart-R6",
+    "port": 45471,
+    "route": [
+      "east",
+      "east",
+      "west",
+      "north",
+      "east"
+    ],
+    "sessionId": "6ca79bd59ca34c3087389cd8cd402b3a",
+    "before": {
+      "sessionId": "6ca79bd59ca34c3087389cd8cd402b3a",
+      "boardId": "mansion-5x5",
+      "state": {
+        "position": {
+          "x": 2,
+          "y": 3
+        },
+        "movesRemaining": 19,
+        "score": 0,
+        "collected": [
+          "key"
+        ],
+        "status": "playing",
+        "hasKey": true,
+        "doorOpen": false,
+        "ghostsEncountered": [
+          "ghost-a"
+        ]
+      },
+      "id": "6ca79bd59ca34c3087389cd8cd402b3a"
+    },
+    "dbRowAfterRun1": {
+      "tables": [
+        "Sessions",
+        "__EFMigrationsHistory",
+        "__EFMigrationsLock"
+      ],
+      "table": "Sessions",
+      "columns": [
+        "SessionId",
+        "BoardId",
+        "StateJson"
+      ],
+      "rowCount": 1,
+      "rowForSession": {
+        "SessionId": "6ca79bd59ca34c3087389cd8cd402b3a",
+        "BoardId": "mansion-5x5",
+        "StateJson": "{\"position\":{\"x\":2,\"y\":3},\"movesRemaining\":19,\"score\":0,\"collected\":[\"key\"],\"status\":\"playing\",\"hasKey\":true,\"doorOpen\":false,\"ghostsEncountered\":[\"ghost-a\"]}"
+      }
+    },
+    "afterRestartStatus": 200,
+    "after": {
+      "sessionId": "6ca79bd59ca34c3087389cd8cd402b3a",
+      "boardId": "mansion-5x5",
+      "state": {
+        "position": {
+          "x": 2,
+          "y": 3
+        },
+        "movesRemaining": 19,
+        "score": 0,
+        "collected": [
+          "key"
+        ],
+        "status": "playing",
+        "hasKey": true,
+        "doorOpen": false,
+        "ghostsEncountered": [
+          "ghost-a"
+        ]
+      },
+      "id": "6ca79bd59ca34c3087389cd8cd402b3a"
+    },
+    "afterMove": {
+      "sessionId": "6ca79bd59ca34c3087389cd8cd402b3a",
+      "boardId": "mansion-5x5",
+      "state": {
+        "position": {
+          "x": 1,
+          "y": 3
+        },
+        "movesRemaining": 18,
+        "score": 0,
+        "collected": [
+          "key"
+        ],
+        "status": "playing",
+        "hasKey": true,
+        "doorOpen": false,
+        "ghostsEncountered": [
+          "ghost-a"
+        ]
+      },
+      "id": "6ca79bd59ca34c3087389cd8cd402b3a"
+    },
+    "newGameSessionId": "81a25430e60248aebd1a42dface485e0"
+  }
+}

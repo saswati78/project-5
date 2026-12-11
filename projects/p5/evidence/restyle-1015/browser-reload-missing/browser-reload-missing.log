@@ -1,0 +1,7 @@
+  ok   browser[reload-missing]: a missing remembered session shows a clear NOT_FOUND message (NOT_FOUND: Your last game could not be found. Choose New game to start again.)
+  ok   browser[reload-missing]: the stale session ID is forgotten
+  ok   browser[reload-missing]: no state is shown for the missing session
+  ok   browser[reload-missing]: New game still works after the missing session, and the error is cleared
+PASS browser reload-missing (4 checks)
+
+exit 0

@@ -1,0 +1,11 @@
+  knownGoodImageIdAsRecorded: True
+  oldGetSession: 200
+  strictEqual: False
+  coreFieldsEqual: True
+  mansionOnlyFieldsMissing: ['hasKey', 'doorOpen', 'ghostsEncountered']
+  oldGetMansionBoard: 404
+  oldGetMansionPage: 404
+  candidateGetSession: 200
+  candidateStrictEqual: True
+  oldContainerRemoved: True
+PASS mansion rollback check; summary /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-mansion-rollback-01/rollback-mansion.json

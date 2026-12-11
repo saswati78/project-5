@@ -1,0 +1,13 @@
+source: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source
+build: dotnet build /tmp/w5b-tqorup_7/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r2-mansion-validation-01/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r2-mansion-validation-01/data/game.db
+hint server: simulated model mode 'validation' on port 55147
+api: http://127.0.0.1:45051 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r2-mansion-validation-01/data/game.db)
+api: http://127.0.0.1:45051 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r2-mansion-validation-01/data/game.db)
+  ok   mansion HTTP suite exit 0
+  ok   hint source as expected for the mode
+  ok   hint direction permitted at start
+  ok   hint did not change state
+  ok   browser checks exit 0
+  ok   stored envelope equal after restart
+PASS mansion rehearsal, hint mode validation; summary /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r2-mansion-validation-01/rehearsal-mansion.json

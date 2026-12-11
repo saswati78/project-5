@@ -1,0 +1,344 @@
+$ dotnet run --project /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-release-01/source/Tests.Mansion/Tests.Mansion.csproj
+Testing http://127.0.0.1:33239
+
+H1: POST /api/sessions mansion-5x5 returns 201 with the initial state (U1)
+  ok   create mansion session returns 201
+  ok   envelope boardId is mansion-5x5
+  ok   position is (0,4)
+  ok   movesRemaining is 26
+  ok   score is 0
+  ok   status is playing
+  ok   hasKey is false
+  ok   doorOpen is false
+  ok   collected is empty
+  ok   ghostsEncountered is empty
+  ok   sessionId is present
+
+H2: GET /api/boards/mansion-5x5 returns the approved board (API §2)
+  ok   board returns 200
+  ok   id is mansion-5x5
+  ok   5 by 5
+  ok   start is (0,4)
+  ok   exit is (4,0)
+  ok   seven walls, including (4,1)
+  ok   three clues worth 10
+  ok   key worth 5
+  ok   one locked door
+  ok   two ghosts, each penalty 2 moves and 5 score
+  ok   initialMoves is 26
+  ok   winBonusPerMove is 1
+
+H3: full winning route through HTTP ends won, score 34, 4 moves left (U22)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move W returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move S returns 200
+  ok   move S returns 200
+  ok   move E returns 200
+  ok   move S returns 200
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   position is (4,0)
+  ok   movesRemaining is 4
+  ok   score is 34
+  ok   status is won
+
+H4: GET after the win equals the won envelope
+  ok   H3 produced a won session
+  ok   GET /api/sessions/4e6c7511fb884291886fff3778686964 returns 200
+  ok   GET equals the won envelope
+
+H5: move into a wall returns 409 ILLEGAL_ACTION and stores nothing (U5)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   wall move returns 409
+  ok   wall move: code ILLEGAL_ACTION
+  ok   wall move: non-empty requestId
+  ok   GET /api/sessions/6ac86a2dfe4941e0b5eaa38fa95617fa returns 200
+  ok   GET after the wall move is unchanged
+
+H6: move into the locked door without the key returns 409 DOOR_LOCKED (U6)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   door move returns 409
+  ok   door move without key: code DOOR_LOCKED
+  ok   door move without key: non-empty requestId
+  ok   GET /api/sessions/e4e74694e6da4050a4ca25cab6d7594f returns 200
+  ok   GET after the door rejection is unchanged
+
+H7: exit with fewer than three clues returns 409 EXIT_LOCKED (U10)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   door is open before the exit attempt
+  ok   exit move returns 409
+  ok   exit with fewer than three clues: code EXIT_LOCKED
+  ok   exit with fewer than three clues: non-empty requestId
+  ok   GET /api/sessions/187a15e83bcc43f995f2a5a988e378f7 returns 200
+  ok   GET after the exit rejection is unchanged
+
+H8: malformed JSON, wrong type and unknown direction return 400 INVALID_REQUEST
+  ok   create mansion session returns 201
+  ok   malformed JSON returns 400
+  ok   malformed JSON: code INVALID_REQUEST
+  ok   malformed JSON: non-empty requestId
+  ok   wrong type returns 400
+  ok   wrong type: code INVALID_REQUEST
+  ok   wrong type: non-empty requestId
+  ok   unknown direction returns 400
+  ok   unknown direction: code INVALID_REQUEST
+  ok   unknown direction: non-empty requestId
+  ok   GET /api/sessions/621479dc232c48d5983281a05dfd8d77 returns 200
+  ok   GET after all invalid requests equals the start
+
+H9: a move after the win returns 409 GAME_COMPLETE and stores nothing (U14)
+  ok   H3 produced a won session
+  ok   move after win returns 409
+  ok   move after win: code GAME_COMPLETE
+  ok   move after win: non-empty requestId
+  ok   GET /api/sessions/4e6c7511fb884291886fff3778686964 returns 200
+  ok   GET after the rejected move equals the won envelope
+
+H10: twenty-six moves without reaching the exit end lost; the next move returns GAME_COMPLETE (U13, U14)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   position is (0,4)
+  ok   movesRemaining is 0
+  ok   score is 0
+  ok   status is lost
+  ok   move after loss returns 409
+  ok   move after loss: code GAME_COMPLETE
+  ok   move after loss: non-empty requestId
+  ok   GET /api/sessions/1f6c0cd70ae1419bb73b24e31efcd6da returns 200
+  ok   GET after the loss equals the lost envelope
+
+H11: Ghost A: first entry costs 3 moves and 5 score; revisit costs 1 move and no penalty (U15, U16)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   position is (1,3)
+  ok   movesRemaining is 24
+  ok   score is 0
+  ok   status is playing
+  ok   move E returns 200
+  ok   position is (2,3)
+  ok   movesRemaining is 21
+  ok   score is -5
+  ok   status is playing
+  ok   ghost-a recorded after the first entry
+  ok   move W returns 200
+  ok   position is (1,3)
+  ok   movesRemaining is 20
+  ok   score is -5
+  ok   status is playing
+  ok   move E returns 200
+  ok   position is (2,3)
+  ok   movesRemaining is 19
+  ok   score is -5
+  ok   status is playing
+  ok   ghost-a still recorded once
+
+H12: Ghost B: first entry costs 3 moves and 5 score once (U17)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   position is (4,3)
+  ok   movesRemaining is 19
+  ok   score is 5
+  ok   status is playing
+  ok   move N returns 200
+  ok   position is (4,2)
+  ok   movesRemaining is 16
+  ok   score is 0
+  ok   status is playing
+  ok   ghost-b recorded on the first entry
+
+H13: winning route that never enters Ghost B wins with score 34 and only ghost-a recorded (U20)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move W returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move S returns 200
+  ok   move S returns 200
+  ok   move E returns 200
+  ok   move S returns 200
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   position is (4,0)
+  ok   movesRemaining is 4
+  ok   score is 34
+  ok   status is won
+  ok   only ghost-a recorded
+
+H14: save failure on a mansion move returns 500 SAVE_FAILED and keeps the last confirmed state (P5)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   after-write failure returns 500
+  ok   after-write failure: code SAVE_FAILED
+  ok   after-write failure: non-empty requestId
+  ok   GET /api/sessions/9cc525137f7049d5a605359e92671714 returns 200
+  ok   GET equals the last confirmed envelope
+
+H15: unknown board id returns 404 NOT_FOUND on create and on board read
+  ok   create with unknown board returns 404
+  ok   unknown board on create: code NOT_FOUND
+  ok   unknown board on create: non-empty requestId
+  ok   board read with unknown id returns 404
+  ok   unknown board on read: code NOT_FOUND
+  ok   unknown board on read: non-empty requestId
+
+H16: session load returns the identical envelope from a fresh connection (restart itself is R6)
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   GET /api/sessions/8fea19c1d5fa49c7a74b788e3db24ee1 returns 200
+  ok   fresh-connection GET equals the saved envelope
+
+J7: hint after a finished mansion game is null with source fallback, and changes nothing
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move W returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move S returns 200
+  ok   move S returns 200
+  ok   move E returns 200
+  ok   move S returns 200
+  ok   move E returns 200
+  ok   move E returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move N returns 200
+  ok   move E returns 200
+  ok   game is won before the hint request
+  ok   hint after the win returns 200
+  ok   hint after the win is null
+  ok   source after the win is fallback
+  ok   GET /api/sessions/e10085a30715455da6fc183e28e1a1f3 returns 200
+  ok   the won state is unchanged by the hint
+  ok   create mansion session returns 201
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   move E returns 200
+  ok   move W returns 200
+  ok   game is lost before the hint request
+  ok   hint after the loss returns 200
+  ok   hint after the loss is null with source fallback
+  ok   GET /api/sessions/63b94e40d6ff466c9de9060cb218e08a returns 200
+  ok   the lost state is unchanged by the hint
+
+==== Haunted Mansion HTTP tests H1-H16 ====
+H1   PASS  
+H2   PASS  
+H3   PASS  
+H4   PASS  
+H5   PASS  
+H6   PASS  
+H7   PASS  
+H8   PASS  
+H9   PASS  
+H10  PASS  
+H11  PASS  
+H12  PASS  
+H13  PASS  
+H14  PASS  
+H15  PASS  
+H16  PASS  
+J7   PASS  
+
+PASS 17  FAIL 0  SKIP 0  (total 17)
+
+exit 0

@@ -1,0 +1,10 @@
+{
+  "image": "localhost/academy-w5-hint:src-5d3e81b4af44",
+  "sourceSha256": "5d3e81b4af442aa71c4384e9cb19fd7c5df9bd00e7f03352f1f2b8c1d075a211",
+  "how": "reused (label matches the source hash)",
+  "contractTests": [
+    "# tests 25",
+    "# pass 25",
+    "# fail 0"
+  ]
+}

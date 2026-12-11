@@ -1,0 +1,3 @@
+Hint server (simulated model mode: success) on http://127.0.0.1:48305
+{"ts":"2026-12-11T05:31:21.111Z","requestId":"req-58a2c12e9e9b","mode":"success","source":"model","direction":"north","stateVersion":4}
+Hint server (simulated model mode: success) on http://127.0.0.1:37011

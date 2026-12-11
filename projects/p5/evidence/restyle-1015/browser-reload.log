@@ -1,0 +1,6 @@
+build: dotnet build /tmp/w5b-sxable4s/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1015/browser-reload/build.log)
+  ok   browser[reload]: after a browser refresh the session ID is restored
+  ok   browser[reload]: after a browser refresh the last confirmed state is restored from the server
+  ok   browser[reload]: the restored session accepts further moves
+PASS browser reload (3 checks)
+PASS browser scenario reload (exit 0); workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/evidence/restyle-1015/browser-reload

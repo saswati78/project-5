@@ -1,0 +1,11 @@
+build: dotnet build /tmp/w5b-lzndd0j8/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/attempt-02-after/browser-completion/build.log)
+  ok   browser[completion]: East, East, South, South wins with score 10
+  ok   browser[completion]: a completion message is visible after the win
+  ok   browser[completion]: the completion message says the player won with score 10 (You won! You reached the exit with score 10 and collected 1 treasure(s). Choose New game to play again.)
+  ok   browser[completion]: all four move controls are disabled after the win (enabled: 0)
+  ok   browser[completion]: a move after completion returns 409 GAME_COMPLETE (got 409 GAME_COMPLETE)
+  ok   browser[completion]: the rejected completed-game request carries a requestId
+  ok   browser[completion]: stored state is unchanged by the rejected action
+  ok   browser[completion]: the page still shows the confirmed won state
+PASS browser completion (8 checks)
+PASS browser scenario completion (exit 0); workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/attempt-02-after/browser-completion

@@ -1,0 +1,6 @@
+  ok   browser[layout]: no horizontal scrolling at 360px wide (overflow 0px)
+  ok   browser[layout]: the board fits inside a 360px viewport ({"x":25,"y":90.59375,"width":310,"height":310})
+  ok   browser[layout]: the move controls fit inside a 360px viewport
+PASS browser layout (3 checks)
+
+exit 0

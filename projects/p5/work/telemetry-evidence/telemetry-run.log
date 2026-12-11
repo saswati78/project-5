@@ -1,0 +1,22 @@
+source: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source
+build: dotnet build /tmp/w5b-8vsqzv4v/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/telemetry-01/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/telemetry-01/data/game.db
+hint server: simulated model mode 'success' on port 48375
+api: http://127.0.0.1:59089 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/telemetry-01/data/game.db)
+accepted action: 200; injected failure: 500 SAVE_FAILED
+requestId of the failed action: req-0c1b4ee670ad
+GET after failure: {"position": {"x": 1, "y": 0}, "movesRemaining": 5, "score": 0, "collected": [], "status": "playing"}
+  ok   record with this requestId reached the data source
+  ok   status 500
+  ok   outcome rejected
+  ok   traceId present
+  ok   stored state unchanged (F02)
+evidence: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/telemetry-01/api.log, /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/telemetry-01/action-spans.jsonl, /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/telemetry-01/grafana-query.json (grafana-datasource)
+PASS request-filtered data-source check
+Grafana: http://127.0.0.1:52911/d/academy-w5-hints?var-request_id=req-0c1b4ee670ad&from=now-15m&to=now
+  (dashboard 'Hint request evidence'; type a Request ID in the textbox, last 15 minutes)
+Browser: http://127.0.0.1:59089/ (start, East, tick Fail next save, East; correlate that request ID)
+Running. Record the view, then stop with Ctrl+C.
+
+Stopping (Ctrl+C) ...
+removed own containers (pod academy-w5-tel-4c0e393e)

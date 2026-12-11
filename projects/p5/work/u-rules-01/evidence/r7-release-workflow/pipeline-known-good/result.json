@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "sourceCommit": "6ec2de92c9ca243aca30cc764a2cf44a2669748e",
+  "releaseLabel": "known-good",
+  "started": "2026-12-10T23:36:01+00:00",
+  "httpTests": {
+    "exit": 0,
+    "workspace": "t/ (inside this pipeline record folder)"
+  },
+  "image": "localhost/academy-w5-api:known-good-6ec2de92c9ca",
+  "imageId": "ab663964d0d588cc52db0b656a3c77235c326733d37f676215d8f133e751d5b5",
+  "imageKind": "podman",
+  "finished": "2026-12-10T23:36:16+00:00"
+}

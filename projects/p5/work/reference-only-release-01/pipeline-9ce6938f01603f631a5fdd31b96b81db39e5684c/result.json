@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "sourceCommit": "9ce6938f01603f631a5fdd31b96b81db39e5684c",
+  "releaseLabel": "p5-candidate",
+  "started": "2026-12-11T06:02:14+00:00",
+  "stages": {
+    "rules-reference": {
+      "exit": 0,
+      "log": "rules-reference.log"
+    },
+    "reference-http": {
+      "exit": 0,
+      "log": "t/"
+    },
+    "mansion-stages": {
+      "exit": 0,
+      "skipped": "reference-only source (no Tests.Mansion)"
+    }
+  },
+  "image": "localhost/academy-w5-api:p5-candidate-9ce6938f0160",
+  "imageId": "249a4e27d839726c7fac2918167ff20d563d87ce2ba656c27ad8c8dd332f74e5",
+  "imageKind": "podman",
+  "finished": "2026-12-11T06:02:34+00:00"
+}

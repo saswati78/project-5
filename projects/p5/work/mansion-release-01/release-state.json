@@ -1,0 +1,7 @@
+{
+  "created": "2026-12-11T05:56:15+00:00",
+  "imageMode": "podman",
+  "localPort": 56781,
+  "name": "academy-w5-rel-e248d86f",
+  "sourceBranch": "haunted-mansion"
+}

@@ -1,0 +1,26 @@
+$ podman build -t localhost/academy-w5-api:p5-candidate-9ce6938f0160 --label org.opencontainers.image.revision=9ce6938f01603f631a5fdd31b96b81db39e5684c -f /tmp/w5b-eprt8ib5/context/Containerfile /tmp/w5b-eprt8ib5/context
+STEP 1/10: FROM mcr.microsoft.com/dotnet/aspnet:10.0.2
+STEP 2/10: WORKDIR /app
+--> Using cache d0bc1626e9675a23b7b0334082ddd300e39d776c7a9c1fad2b1952fd746cb6c7
+--> d0bc1626e967
+STEP 3/10: COPY publish/ ./
+--> 3431c23bb248
+STEP 4/10: ENV ASPNETCORE_URLS=http://0.0.0.0:8080     STORE=sqlite     GAME_DB=/data/game.db
+--> ada29b49f593
+STEP 5/10: EXPOSE 8080
+--> bd5f42ae7ba8
+STEP 6/10: USER root
+--> 3dd82310a7fd
+STEP 7/10: RUN mkdir -p /data && chown $APP_UID:$APP_UID /data
+--> 8ae4c576e679
+STEP 8/10: USER $APP_UID
+--> 0916eb7dedc2
+STEP 9/10: ENTRYPOINT ["dotnet", "Api.dll"]
+--> ad7bb5136e98
+STEP 10/10: LABEL "org.opencontainers.image.revision"="9ce6938f01603f631a5fdd31b96b81db39e5684c"
+COMMIT localhost/academy-w5-api:p5-candidate-9ce6938f0160
+--> 249a4e27d839
+Successfully tagged localhost/academy-w5-api:p5-candidate-9ce6938f0160
+249a4e27d839726c7fac2918167ff20d563d87ce2ba656c27ad8c8dd332f74e5
+
+exit 0

@@ -1,0 +1,22 @@
+$ dotnet build Academy.slnx -c Release
+  Determining projects to restore...
+  Restored /tmp/w5b-4c44i1jl/src/Tests/Tests.csproj (in 168 ms).
+  Restored /tmp/w5b-4c44i1jl/src/Rules/Rules.csproj (in 168 ms).
+  Restored /tmp/w5b-4c44i1jl/src/Tests.Mansion/Tests.Mansion.csproj (in 168 ms).
+  Restored /tmp/w5b-4c44i1jl/src/Api/Api.csproj (in 407 ms).
+  Restored /tmp/w5b-4c44i1jl/src/Rules.Tests/Rules.Tests.csproj (in 411 ms).
+  Restored /tmp/w5b-4c44i1jl/src/Rules.Mansion.Tests/Rules.Mansion.Tests.csproj (in 411 ms).
+  Rules -> /tmp/w5b-4c44i1jl/src/Rules/bin/Release/net10.0/Rules.dll
+  Tests -> /tmp/w5b-4c44i1jl/src/Tests/bin/Release/net10.0/Tests.dll
+  Tests.Mansion -> /tmp/w5b-4c44i1jl/src/Tests.Mansion/bin/Release/net10.0/Tests.Mansion.dll
+  Rules.Tests -> /tmp/w5b-4c44i1jl/src/Rules.Tests/bin/Release/net10.0/Rules.Tests.dll
+  Rules.Mansion.Tests -> /tmp/w5b-4c44i1jl/src/Rules.Mansion.Tests/bin/Release/net10.0/Rules.Mansion.Tests.dll
+  Api -> /tmp/w5b-4c44i1jl/src/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.91
+
+exit 0

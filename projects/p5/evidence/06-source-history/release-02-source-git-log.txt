@@ -1,0 +1,2 @@
+5c62ad2 P5 candidate: completion, reload restore, hint envelope validation, candidate label
+6ec2de9 Known-good integrated checkpoint

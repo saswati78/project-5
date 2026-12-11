@@ -1,0 +1,194 @@
+{
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-hint-failure-J4J5-01",
+  "source": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source",
+  "sourceCommit": "0a72094577754e5ebb77fc4ac264b87e7f57c8eb",
+  "j4": {
+    "hint": {
+      "httpStatus": 503,
+      "body": {
+        "code": "HINT_UNAVAILABLE",
+        "message": "The hint service is unavailable; game state is unchanged.",
+        "requestId": "req-12255d781f9c"
+      }
+    },
+    "moveEast": {
+      "httpStatus": 200
+    },
+    "browser": {
+      "exit": 0,
+      "summary": [
+        "PASS mansion hint service down in the browser (9/9)"
+      ]
+    }
+  },
+  "j5": [
+    {
+      "case": "not JSON",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "JSON array instead of an object",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "JSON string instead of an object",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "source is not model or fallback",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "source missing",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "hint is a string, not an object",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "hint without action",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "action type is not move",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "direction is a compass word not in permittedDirections (north: wall)",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "direction is not a compass direction (up)",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "explanation empty",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "explanation longer than 160 characters",
+      "serviceStatus": 200,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "hint service answers HTTP 500",
+      "serviceStatus": 500,
+      "httpStatus": 503,
+      "code": "HINT_UNAVAILABLE",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "control: valid model hint east -> 200",
+      "serviceStatus": 200,
+      "httpStatus": 200,
+      "direction": "east",
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    },
+    {
+      "case": "control: valid fallback with no hint -> 200",
+      "serviceStatus": 200,
+      "httpStatus": 200,
+      "direction": null,
+      "serviceRequests": 1,
+      "stateUnchanged": true
+    }
+  ],
+  "j5ApiWarnings": {
+    "malformed": 6,
+    "violatedContract": 18,
+    "unavailable": 0,
+    "returnedStatus": 2
+  },
+  "checks": {
+    "J4 setup: nothing listens on the hint port (service stopped)": true,
+    "J4 hint with the service stopped -> 503": true,
+    "J4 error code HINT_UNAVAILABLE": true,
+    "J4 error carries a requestId": true,
+    "J4 stored state unchanged by the failed hint": true,
+    "J4 game still accepts a move east while the hint service is down": true,
+    "J4 the move charged one move": true,
+    "J4 browser: page shows the unavailable message, state unchanged, move accepted (exit 0)": true,
+    "J5 setup: session at start (0,4), permitted only east": true,
+    "J5 not JSON: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 not JSON: stored state unchanged": true,
+    "J5 JSON array instead of an object: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 JSON array instead of an object: stored state unchanged": true,
+    "J5 JSON string instead of an object: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 JSON string instead of an object: stored state unchanged": true,
+    "J5 source is not model or fallback: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 source is not model or fallback: stored state unchanged": true,
+    "J5 source missing: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 source missing: stored state unchanged": true,
+    "J5 hint is a string, not an object: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 hint is a string, not an object: stored state unchanged": true,
+    "J5 hint without action: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 hint without action: stored state unchanged": true,
+    "J5 action type is not move: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 action type is not move: stored state unchanged": true,
+    "J5 direction is a compass word not in permittedDirections (north: wall): service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 direction is a compass word not in permittedDirections (north: wall): stored state unchanged": true,
+    "J5 direction is not a compass direction (up): service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 direction is not a compass direction (up): stored state unchanged": true,
+    "J5 explanation empty: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 explanation empty: stored state unchanged": true,
+    "J5 explanation longer than 160 characters: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 explanation longer than 160 characters: stored state unchanged": true,
+    "J5 hint service answers HTTP 500: service reached, 503 HINT_UNAVAILABLE": true,
+    "J5 hint service answers HTTP 500: stored state unchanged": true,
+    "control: valid model hint east -> 200": true,
+    "control: valid model hint east -> 200: stored state unchanged": true,
+    "control: valid fallback with no hint -> 200": true,
+    "control: valid fallback with no hint -> 200: stored state unchanged": true
+  },
+  "passed": true
+}

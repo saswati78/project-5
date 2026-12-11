@@ -1,81 +1,115 @@
 # Haunted Mansion release evidence: R2, R5, R7
 
-Written for: the project owner and reviewer. Source commit for R2, R5 and R7: `22935de` on `haunted-mansion`
-(evidence files were committed after it; they do not change the build).
+Written for: the project owner and reviewer.
+Branch `haunted-mansion`. R2 used source `22935de`; R5 used source `22935de` (API run from source, see below);
+R7 used source `9001b6e` for the restored candidate. Evidence commits after these do not change the app.
 
 ## Results
 
 | Req | Result | Key values |
 |---|---|---|
-| R2 Mansion rehearsal, success / validation / timeout | PASS, PASS, PASS | Mansion HTTP 17/17 each mode; browser 18/18 each mode; hint source `model` / `fallback` / `fallback` as expected; hint state unchanged; restart keeps the stored envelope |
+| R2 Mansion rehearsal (success / validation / timeout) | PASS, PASS, PASS (approved) | Mansion HTTP 17/17 each mode; browser 18/18 each mode; hint source `model` / `fallback` / `fallback` as expected; hint state unchanged; restart keeps the stored envelope |
 | R1 reference rehearsal (regression, supplied `run.py rehearse`, unchanged) | PASS in all three modes | HTTP 53 ok each mode; browser 10 ok each mode; restart equal |
-| R5 Mansion telemetry | PASS (11 of 11 checks) | accepted `r5-acc-492228554238` HTTP 200, Grafana status 200 outcome `accepted`; failed `r5-fail-660497b797c9` HTTP 500 `SAVE_FAILED`, Grafana status 500 outcome `rejected`, traceId `33e247afd90c55ebc80061131423174b`; stored state after failure = last confirmed state |
-| R7 Mansion rollback to known-good | PASS on the core criterion; strict envelope equality FAILS (see limitation) | known-good image ID verified; GET session 200; core fields and identifiers equal; `hasKey`, `doorOpen`, `ghostsEncountered` dropped by the old image; old image returns 404 for `/api/boards/mansion-5x5` and `/mansion.html` |
-| Candidate sync (new image for R2/R5) | PASS, exit 0 | both release checks PASS; retained reference and Mansion sessions equal their saved envelopes |
+| R5 Mansion telemetry (approved) | PASS, 11 of 11 checks | run against the API **from source** with the collector attached, **not inside the candidate release container** (see R5 note) |
+| R7 Mansion rollback, release workflow (isolated workspace) | PASS on the approved criteria | known-good `select` + `sync` PASS; old image GET returns the session (core fields and identifiers equal); three Mansion-only fields omitted and documented; candidate restored with `select` + `sync` PASS; candidate GET returns the **complete** session, strict equal |
 
-Supporting suites run on the same code: rules 14/14 (reference) and 25/25 (Mansion); hint-server contract 25/25;
-mansion browser checks 18/18 in each R2 mode.
+Supporting suites on the same code: rules 14/14 (reference) and 25/25 (Mansion); hint-server contract 25/25.
 
-## Exact commands and exits
+## R5 note (source run, not the candidate container)
 
-- `python3 checks/mansion_rehearse.py --hint-mode {success,validation,timeout} --workspace .../work/r2-mansion-<mode>-01` → exit 0 each.
-- `python3 <package>/run.py rehearse --source <source> --workspace .../work/r1-reference-<mode>-01 --hint-mode <mode>` → exit 0 each.
-- `python3 release/p5_release.py pipeline --workspace .../work/mansion-release-01` → exit 0, result passed.
-- `python3 release/p5_release.py select --workspace .../work/mansion-release-01 --image localhost/academy-w5-api:mansion-candidate-e82e4f2084df` → exit 0.
-- `python3 release/p5_release.py sync --workspace .../work/mansion-release-01` → exit 0.
-- `python3 checks/mansion_telemetry.py --workspace .../work/r5-mansion-telemetry-01` → exit 0.
-- `python3 checks/mansion_rollback_check.py --workspace .../work/r7-mansion-rollback-01 --session-id 6069cadf771e4a6ea050b71897fb8056 --saved-envelope .../work/mansion-release-01/retained-session-mansion.json` → exit 0.
+The R5 telemetry check ran the Mansion API **built from the source** (commit `22935de`), with
+`COLLECTOR_URL` set so actions reach the collector and Loki/Grafana. It did **not** run inside the candidate release
+container. The candidate release pod does not have collector wiring, so its actions are not exported. The check
+therefore shows the telemetry path for this commit's code, not the candidate container's telemetry.
+
+## R7 detail: release workflow in an isolated workspace
+
+Isolated workspace: `work/r7-release-01` (new, not the candidate workspace). Its pod `academy-w5-rel-4470ecff`
+on `127.0.0.1:41905`. Retained data was copied into a **separate volume** `academy-w5-rel-4470ecff-data`
+(`podman volume export` of the retained volume, then `podman volume import` into the new volume). The original
+volume `academy-w5-rel-e248d86f-data` was only read by `podman volume export`.
+
+Steps, in order:
+
+1. `init --from <repo> --branch main` (reference-only source). Copied the passing known-good record
+   `release-02/pipeline-6ec2de92c9ca…/result.json` (`passed: true`, image `localhost/academy-w5-api:known-good-6ec2de92c9ca`)
+   into the workspace so `select` accepts it. Copied the retained `retained-session*.json` envelopes.
+2. `select --image localhost/academy-w5-api:known-good-6ec2de92c9ca` → exit 0. Configuration commit `493eb421…`.
+3. `sync` → **exit 0**. Runtime image ID `ab663964d0d588cc52db0b656a3c77235c326733d37f676215d8f133e751d5b5`
+   (matches the recorded known-good ID). Health release `known-good`. Reference check PASS (includes "prior session
+   bb719fa0… equals the retained envelope"). No Mansion check ran (reference-only source), so no Mansion request
+   went to the old image from the sync.
+4. **GET-only check of the old image** (`evidence/r7-release-workflow/r7-old-image-get.json`):
+   - `GET /api/sessions/6069cadf771e4a6ea050b71897fb8056` → **200**.
+   - Identifiers (`sessionId`, `boardId`, `id`) equal the saved envelope.
+   - Core fields equal the saved envelope: `position` (1,4), `movesRemaining` 25, `score` 0, `collected` [], `status` playing.
+   - **Omitted by the old image (documented):** `hasKey`, `doorOpen`, `ghostsEncountered`. Its state type does not know them.
+   - `GET /api/boards/mansion-5x5` → 404. `GET /mansion.html` → 404.
+   - No Mansion action and no Mansion hint request was sent to the old image.
+5. Source replaced with the `haunted-mansion` tree (`9001b6e`, workspace copy `51f76ac`), committed in the workspace.
+   `pipeline` → PASS. Candidate image `localhost/academy-w5-api:mansion-candidate-51f76acedf04`,
+   image ID `f1c002ee8c16593e364dd59c458534e31403acaa36da547bf45dd9ea11adc5d0`.
+6. `select --image localhost/academy-w5-api:mansion-candidate-51f76acedf04` → exit 0; `sync` → **exit 0**.
+   Both checks PASS: reference (`retained-session.json`) and Mansion (`retained-session-mansion.json`).
+7. **Candidate GET** (`evidence/r7-release-workflow/r7-candidate-restored-get.json`): `X-Lab-Release: mansion-candidate`.
+   The returned envelope equals the saved envelope **strictly**, including `hasKey: false`, `doorOpen: false`,
+   `ghostsEncountered: []`.
+
+### R7 procedure issue found and fixed (recorded)
+
+- The first `sync` on the known-good image failed: `SQLite Error 8: 'attempt to write a readonly database'`.
+  Cause: `podman volume import` created the volume's root directory as `root:root`, so the `app` user (uid 1654)
+  could not create SQLite's journal file. The original volume's root is `app:app 755`.
+- Fix (isolated copy only): `chown 1654:1654 /data` on the new volume, as root, inside a container. The original
+  volume was not changed.
+- The failed attempt left a partial pod with the workspace's own name. It was removed before the rerun.
+- The procedure now needs this `chown` step after any volume import. Recorded here, not in the supplied tools.
+
+### Earlier container-level run (supplementary, superseded for R7)
+
+`evidence/r7-mansion-rollback/` holds an earlier run that started the known-good image directly as a container on a
+copy of the data. It gave the same GET result. It is kept for history only. The R7 result above comes from the
+release workflow.
 
 ## Images and identities
 
-- Candidate image: `localhost/academy-w5-api:mansion-candidate-e82e4f2084df`, image ID
-  `6788b9cabd1e955d7e118df62e459cb0a1b134d603f4b9b942219424e82d96dd`, source commit `e82e4f2084dff5dbcd3a06c657e0d53556d00dad`
-  (copy of `22935de`), configuration revision `7a627169abc597027cef5a25e46a216db6e62f1b`.
-- Previous candidate (pre-R5): `localhost/academy-w5-api:mansion-candidate-1f88838db95b`, ID
-  `9d54fe569204be98f040e5e6a7c70bfb50d3f4c0f9082a14f0e6dfe00be5307a` (kept, not deleted).
-- Known-good (rollback) image: `localhost/academy-w5-api:known-good-6ec2de92c9ca`, ID
-  `ab663964d0d588cc52db0b656a3c77235c326733d37f676215d8f133e751d5b5`. Matches `PROJECT-STATUS.md`.
-- Hint image used by the candidate: `localhost/academy-w5-hint:src-5d3e81b4af44` (label matched; contract 25/25).
+- Candidate on the live pod `academy-w5-rel-e248d86f` (port 56781): `localhost/academy-w5-api:mansion-candidate-e82e4f2084df`,
+  image ID `6788b9cabd1e955d7e118df62e459cb0a1b134d603f4b9b942219424e82d96dd`, source `e82e4f2`
+  (copy of `22935de`), configuration `7a627169…`. Left running. Health 200, `mansion-candidate`.
+- Restored candidate in the isolated workspace (port 41905): `localhost/academy-w5-api:mansion-candidate-51f76acedf04`,
+  image ID `f1c002ee8c16593e364dd59c458534e31403acaa36da547bf45dd9ea11adc5d0`.
+- Known-good: `localhost/academy-w5-api:known-good-6ec2de92c9ca`, image ID `ab663964d0d588cc52db0b656a3c77235c326733d37f676215d8f133e751d5b5`.
+  Not altered.
+- Previous candidate `localhost/academy-w5-api:mansion-candidate-1f88838db95b` (ID `9d54fe…07a`) kept, not deleted.
 
-## Pod and data
+## Pods and data not touched
 
-- Candidate pod `academy-w5-rel-e248d86f` on `127.0.0.1:56781` is running the new candidate image. Health 200,
-  `X-Lab-Release: mansion-candidate`. Its retained volume `academy-w5-rel-e248d86f-data` was reused, not reset.
-- Retained data snapshot before the sync: `work/mansion-retained-snapshot-r5/data-volume.tar`,
-  SHA-256 `d47ca090d162712ad130381270235f86704853cd9f251a887f8aa5a93e458a34`.
-- R7 database copy (separate): `work/r7-mansion-rollback-01/data/` (game.db, -wal, -shm), exported from the volume
-  with `podman volume export` (tar SHA-256 `2dd6bdbf0b3218ef30f9ccaeac1dd134eda3ce5221f977bbe0c1ff6ad512151e`).
-  The same tar hash appeared for an earlier manual export, so the volume did not change between the two exports.
-- The known-good container ran only on the copy and was removed (`oldContainerRemoved: true`).
+- Live Mansion candidate pod `academy-w5-rel-e248d86f` (56781) and its retained volume: not restarted or modified by R7.
+- Reference-only pod `academy-w5-rel-71ca6844` (59765): running, `p5-candidate`, unchanged.
+- Other sessions' pods `academy-w5-tel-f11a0e9c-*` and `academy-w5-rel-9e0a8921-*`: not touched.
+- R5's own Loki/Grafana pod `academy-w5-tel-4c695661` was removed after the run.
+- The R7 isolated pod `academy-w5-rel-4470ecff` (41905) is **still running** for review. Say if you want it stopped.
 
-## Pods and processes not touched
+## Limitations
 
-- Reference-only pod `academy-w5-rel-71ca6844` (port 59765): running, not changed.
-- Telemetry pod `academy-w5-tel-f11a0e9c-*` and pod `academy-w5-rel-9e0a8921-*` (port 39521): owned by other sessions; not changed.
-- R5 started its own Loki and Grafana pod (`academy-w5-tel-4c695661`) and removed it at the end.
+1. **Old image omits three Mansion fields.** Documented, not hidden. Under the old image the Mansion session is
+   readable (GET 200), but `hasKey`, `doorOpen` and `ghostsEncountered` are missing. Mansion actions and hints are
+   unsupported under that image, and the Mansion board and page return 404.
+2. **R5 ran from source, not the candidate container** (see the R5 note above).
+3. **The isolated R7 known-good phase used a reference-only source**, so the sync did not run the Mansion check. This
+   was deliberate: the Mansion check would send Mansion requests to the old image.
+4. **The live candidate on 56781 was not rolled back.** The rollback ran in the isolated workspace, which has its own
+   copy of the data.
+5. **R2 browser checks ran in headless Chromium only**, at 1280 px and 360 px.
 
-## Limitations (please read)
-
-1. **R7 strict comparison fails.** The known-good image returns the Mansion session with HTTP 200, and the core
-   fields (position, movesRemaining, score, collected, status) and identifiers match the saved envelope. It drops
-   `hasKey`, `doorOpen` and `ghostsEncountered`, because its state type does not know them. Under the approved
-   definition ("can still retrieve the stored Mansion session through GET") this is met, but the strict envelope
-   comparison is not. Needs your decision on whether this counts as a pass.
-2. **R7 was a container rollback on a copy.** The candidate pod was not rolled back with `select` and `sync`, because
-   that would replace the live candidate's data path. The pod-level rollback mechanism was shown for the reference
-   game earlier (`PROJECT-STATUS.md` line 81). The candidate itself was never stopped; it was re-checked with GET and
-   matched the saved envelope.
-3. **R5 ran the Mansion source from the same commit, not the candidate container.** The release pod has no
-   `COLLECTOR_URL`, so its actions are not exported to the collector. The telemetry check therefore starts the same
-   commit's API with the collector wired in. Image and pod identity are recorded separately above.
-4. **R2 browser checks ran in headless Chromium only**, at 1280 px and 360 px.
-5. **Hint "human usefulness" judgements** (the three human judgements in the brief) are not part of R2 and are not
-   recorded here.
-
-## Evidence paths (in this repository, `evidence/`)
+## Evidence paths (in `evidence/`)
 
 - `r2-mansion/{success,validation,timeout}/`: `rehearsal-mansion.json`, `tests-mansion.log`, `browser-mansion.log`.
 - `r1-reference/{success,validation,timeout}/`: `rehearsal.json`, `tests.log`, `browser.log`.
 - `r5-mansion-telemetry/`: `telemetry-mansion.json`, `grafana-queries.json`, `action-spans.jsonl`, `api.log`, `run.log`.
-- `r7-mansion-rollback/`: `rollback-mansion.json`, `run.log`.
+- `r7-release-workflow/`: `r7-old-image-get.json`, `r7-candidate-restored-get.json`, `release-state.json`,
+  `retained-session*.json`, `r7-release-01.sync-known-good.log`, `r7-release-01.sync-candidate.log`,
+  `r7-release-01.pipeline-candidate.log`, `containers-known-good-and-candidate.log`, `checks/`, `deployments/`,
+  `pipeline-known-good/result.json`, `pipeline-candidate/result.json`.
+- `r7-mansion-rollback/` (superseded, supplementary): `rollback-mansion.json`, `run.log`.
 - `candidate-e82e4f2084df/`: `pipeline-result.json`, `pipeline.log`, `sync.log`, `deployment.json`, `check-005.json`, `mansion-check-005.json`.

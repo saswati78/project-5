@@ -1,0 +1,22 @@
+{
+  "release": "mansion-candidate",
+  "returnedEnvelope": {
+    "boardId": "mansion-5x5",
+    "id": "6069cadf771e4a6ea050b71897fb8056",
+    "sessionId": "6069cadf771e4a6ea050b71897fb8056",
+    "state": {
+      "collected": [],
+      "doorOpen": false,
+      "ghostsEncountered": [],
+      "hasKey": false,
+      "movesRemaining": 25,
+      "position": {
+        "x": 1,
+        "y": 4
+      },
+      "score": 0,
+      "status": "playing"
+    }
+  },
+  "strictEqual": true
+}

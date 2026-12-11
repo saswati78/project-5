@@ -1,0 +1,15 @@
+hint image: localhost/academy-w5-hint:src-ae6aafef9a1e (reused (label matches the source hash)); contract tests in the image: no hint contract tests in this source (nothing to run)
+init container: localhost/academy-w5-api:known-good-6ec2de92c9ca --migrate (volume academy-w5-rel-4470ecff-data)
+  No pending migrations. Applied: 20261010222958_InitialSessions / Database: /data/game.db
+LOCAL RECONCILE (not Argo CD): Recreate on this machine
+configuration revision 493eb421898f999e8acd058da37a46aa391ac13c; image localhost/academy-w5-api:known-good-6ec2de92c9ca
+runtime image ID ab663964d0d588cc52db0b656a3c77235c326733d37f676215d8f133e751d5b5; ready True; health release known-good
+deployment record: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-release-01/deployments/deployment-001.json
+health release: known-good
+  ok   prior session bb719fa05cba4441b69425c6c673b9a8 equals the retained envelope
+  ok   create 201
+  ok   East 200, x=1, five moves
+  ok   GET agrees with East
+  ok   hint 200, legal direction (east, source fallback)
+  ok   hint did not change state
+PASS functional check through http://127.0.0.1:41905 (record /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-release-01/checks/check-001.json)

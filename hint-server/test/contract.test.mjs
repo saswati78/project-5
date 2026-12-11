@@ -7,7 +7,10 @@ import { createServer } from 'node:net';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { advise, parseRequest } from '../server.mjs';
+// The in-process tests below exercise success mode whatever the environment says (the hint image sets
+// HINT_MODE=timeout). The mode is read when server.mjs loads, so it is set first and the module is imported after.
+process.env.HINT_MODE = 'success';
+const { advise, parseRequest } = await import('../server.mjs');
 
 const here = dirname(fileURLToPath(import.meta.url));
 const hintDir = join(here, '..');

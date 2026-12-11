@@ -290,6 +290,32 @@ await Run("H16", "session load returns the identical envelope from a fresh conne
     Check(JsonNode.DeepEquals(saved, await GetSessionAsync(fresh, id)), "fresh-connection GET equals the saved envelope");
 });
 
+// ---- J7 ------------------------------------------------------------------------------------------
+// A hint after the game has finished: no move is permitted, so the C# server sends an empty list and
+// the hint service must answer hint null with source fallback. The stored state must not change.
+await Run("J7", "hint after a finished mansion game is null with source fallback, and changes nothing", async () =>
+{
+    var (won, _) = await NewMansion();
+    var wonEnvelope = await Play(won, "E E W N N W N N E W S S E S E E N N N E");
+    Check(wonEnvelope["state"]!["status"]!.GetValue<string>() == "won", "game is won before the hint request");
+    var wonHint = await client.PostAsJsonAsync($"/api/sessions/{won}/hint", new { });
+    Check((int)wonHint.StatusCode == 200, "hint after the win returns 200");
+    var wonBody = await ReadJsonAsync(wonHint);
+    Check(wonBody["hint"] is null, "hint after the win is null");
+    Check(wonBody["source"]!.GetValue<string>() == "fallback", "source after the win is fallback");
+    Check(JsonNode.DeepEquals(wonEnvelope, await GetSessionAsync(client, won)), "the won state is unchanged by the hint");
+
+    var (lost, _) = await NewMansion();
+    var lostEnvelope = await Play(lost, string.Concat(Enumerable.Repeat("E W ", 13)));
+    Check(lostEnvelope["state"]!["status"]!.GetValue<string>() == "lost", "game is lost before the hint request");
+    var lostHint = await client.PostAsJsonAsync($"/api/sessions/{lost}/hint", new { });
+    Check((int)lostHint.StatusCode == 200, "hint after the loss returns 200");
+    var lostBody = await ReadJsonAsync(lostHint);
+    Check(lostBody["hint"] is null && lostBody["source"]!.GetValue<string>() == "fallback",
+        "hint after the loss is null with source fallback");
+    Check(JsonNode.DeepEquals(lostEnvelope, await GetSessionAsync(client, lost)), "the lost state is unchanged by the hint");
+});
+
 // ---- Summary -------------------------------------------------------------------------------------
 Console.WriteLine("\n==== Haunted Mansion HTTP tests H1-H16 ====");
 foreach (var r in results)

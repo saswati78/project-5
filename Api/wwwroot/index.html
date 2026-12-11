@@ -52,19 +52,19 @@
         </details>
 
         <details class="more">
-          <summary>Session</summary>
-          <label class="field">Session ID
-            <input id="session-id" autocomplete="off" spellcheck="false">
-          </label>
-          <button id="load-session" type="button" class="ghost">Load session</button>
-        </details>
-
-        <details class="more">
           <summary>Testing</summary>
           <label class="fail"><input id="fail-next" type="checkbox"> Fail next save (needs TRAINING_FAILURES=1)</label>
         </details>
       </aside>
     </div>
+
+    <footer class="session">
+      <label>Session
+        <input id="session-id" autocomplete="off" spellcheck="false" aria-describedby="session-hint">
+      </label>
+      <button id="load-session" type="button">Load</button>
+      <span id="session-hint" class="muted">Paste an ID to resume a game.</span>
+    </footer>
   </main>
   <script type="module" src="app.js"></script>
 </body>

@@ -346,6 +346,28 @@ public class MansionRulesTests
     }
 
     [Fact]
+    public void U25_GhostPenaltyThatExhaustsMovesLosesWithZeroRemainingNeverNegative()
+    {
+        // Approved edge case (option a): the penalty applies even when it takes the budget to zero or below.
+        // At (1,3) with 2 moves, Ghost A costs 1 + 2 = 3. Remaining moves clamp to 0 and the game is lost.
+        var state = new MansionState(
+            new Position(1, 3), 2, 0, Array.Empty<string>(), "playing",
+            HasKey: false, DoorOpen: false, GhostsEncountered: Array.Empty<string>());
+        var result = Step(Board, state, 'E');
+        Assert.True(result.Accepted);
+        Assert.Equal(0, result.State.MovesRemaining);
+        Assert.Equal("lost", result.State.Status);
+        Assert.Equal(-5, result.State.Score);
+        Assert.Equal(new[] { "ghost-a" }, result.State.GhostsEncountered);
+
+        // No play continues after a loss.
+        var after = Step(Board, result.State, 'W');
+        Assert.False(after.Accepted);
+        Assert.Equal("GAME_COMPLETE", after.Reason);
+        Assert.Equal(result.State, after.State);
+    }
+
+    [Fact]
     public void U24_JournalDirectionsAreLegalFromStoredState()
     {
         // Start: only east is legal (north is a wall; west and south leave the board).

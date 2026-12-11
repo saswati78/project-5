@@ -7,7 +7,7 @@ Written for: the project owner, to approve before any code changes. Status: **DR
 | # | Question | Answer |
 |---|---|---|
 | 1 | P5 conflict: branch `haunted-mansion` off `main`, or facilitator adapter? | **Open** |
-| 2 | Move permitted-move logic into C# (hint server stops duplicating rules)? | **Open** (this draft assumes yes) |
+| 2 | Move permitted-move logic into C# (hint server stops duplicating rules)? | **Approved.** C# is the single source of truth for permitted moves and rules |
 | 3 | Sprites: pixel-art images or drawn by me? | **Drawn with CSS and SVG** (no image files) |
 
 ## Map (5×5, x = column 0–4 left to right, y = row 0–4 top to bottom)
@@ -15,7 +15,7 @@ Written for: the project owner, to approve before any code changes. Status: **DR
 ```
         x=0      x=1      x=2      x=3      x=4
 y=0   floor    CLUE 1   WALL     DOOR     EXIT
-y=1   floor    WALL     WALL     floor    floor
+y=1   floor    WALL     WALL     floor    WALL
 y=2   CLUE 2   floor    WALL     floor    GHOST B
 y=3   WALL     floor    GHOST A  CLUE 3   floor
 y=4   START    floor    KEY      WALL     floor
@@ -26,7 +26,7 @@ y=4   START    floor    KEY      WALL     floor
 | Detective (start) | (0,4) | |
 | Clues (3) | (1,0), (0,2), (3,3) | Each worth 10 points |
 | Mansion key | (2,4) | Worth 5 points |
-| Walls | (1,1), (2,0), (2,1), (2,2), (0,3), (3,4) | Block movement |
+| Walls | (1,1), (2,0), (2,1), (2,2), (0,3), (3,4), (4,1) | Block movement. (4,1) added so the exit is only reachable through the door |
 | Locked door | (3,0) | Needs the key |
 | Ghost A | (2,3) | On the only link between the west and east sides |
 | Ghost B | (4,2) | Optional hazard, not on any required route |

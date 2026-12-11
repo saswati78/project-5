@@ -114,7 +114,8 @@ Expected failure: page does not render 5×5, no journal, no victory screen.
 | B10 | Reload restore (mansion) | session restored after refresh |
 | B11 | Reference board unchanged | existing `completion`, `reload`, `hint-unavailable`, `layout` scenarios still pass |
 | B12 | Narrow layout (360 px) | no horizontal scroll; board fits |
-| B13 | Hidden information | no information beyond the rules (map fully visible by design; check labels do not reveal ghost penalties before encounter if we decide to hide them) |
+| B13 | Hidden information | none: the whole map is visible by design |
+| B14 | Ghosts visible before any encounter | both ghosts drawn at (2,3) and (4,2) on a new game; legend shows the penalty values |
 
 ## 6. Release, telemetry and restart (P5 integration)
 
@@ -137,8 +138,9 @@ Expected failure: page does not render 5×5, no journal, no victory screen.
 5. Write B1–B13 (fail), then frontend.
 6. Run R1–R7 and record evidence on the branch.
 
-## 8. Decisions needed before Phase 3 is closed
+## 8. Approved decisions (recorded)
 
-1. Approve the wall at (4,1) (map change) and the explicit key rule in the win condition.
-2. Approve decision 2: the server computes permitted moves and the hint service stops duplicating them.
-3. Confirm whether ghost penalties should be visible before encounter (affects B13). Default: visible.
+- A: wall at (4,1) approved. Test U11 and H7 check the exit cannot be reached without the key.
+- B: the door needs the key. Entering without it is rejected with no move consumed (U6, H6, B3).
+- C: C# is the single source of truth. Hint tests J1–J7 check the hint service only chooses from the server's permitted list. Tests on the old `treasure-rules.mjs` are removed for the mansion board, and the `reference` hint tests stay.
+- D: ghost locations are visible from the start. Added test B14: before any encounter, all ghosts are drawn on the 5×5 grid, with labels for both.

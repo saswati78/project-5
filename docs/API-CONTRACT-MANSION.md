@@ -12,7 +12,7 @@ The `reference` (treasure hunt) contract on `main` is unchanged and remains the 
 | Session envelope | `sessionId`, `boardId`, `state`, `id` | Same. `state` gains fields | Yes (additive) |
 | `GameState` | position, movesRemaining, score, collected, status | adds `hasKey`, `doorOpen`, `ghostsEncountered` | Yes (additive, defaults on read) |
 | Action errors | 400, 404, 409 `ILLEGAL_ACTION` / `GAME_COMPLETE`, 500 `SAVE_FAILED` | adds 409 `DOOR_LOCKED`, 409 `EXIT_LOCKED` | Yes (new codes only) |
-| Hint | forwards board and state; hint server computes permitted moves | server computes permitted directions and sends them (decision 2, see §8) | Response shape unchanged |
+| Hint | forwards board and state; hint server computes permitted moves | hint service requests permitted moves from the C# server; it does not compute rules itself (approved) | Response shape unchanged |
 | Storage | `Sessions(SessionId, BoardId, StateJson)` | same table; `StateJson` holds the new fields | No schema change |
 
 No breaking change is planned. Every existing `reference` response keeps its current fields and values.
@@ -125,8 +125,17 @@ Score = 10 × clues + 5 × key − 5 × ghosts encountered (once per ghost) + re
 
 Winning route (20 steps, 22 moves used, score 34) is recorded in `docs/PLANNING.md`.
 
-## 8. Open items that affect this contract
+## 8. Approved decisions (recorded)
 
-1. **Map fix (needs your approval):** add a wall at (4,1). Without it, the exit can be reached without the key (checked by script). The rules-level key check is added regardless.
-2. **Decision 2 (still open):** this draft assumes the server computes permitted directions and sends them to the hint service, so the duplicate rules in `hint-server/treasure-rules.mjs` are removed for this board.
-3. **Compatibility test:** `reference` sessions created before this change must still load with the new fields defaulted. Covered in the test plan.
+| # | Decision | Effect on this contract |
+|---|---|---|
+| A | Wall at (4,1), approved | Exit is reachable only through the door (see the board in §2) |
+| B | The key must be collected before the locked door. Entering the door without the key is rejected with `DOOR_LOCKED` and **no move is consumed** | §4 table |
+| C | C# is the single source of truth for permitted moves and rules | The hint service no longer keeps `treasure-rules.mjs` for this board. It requests the permitted directions from the C# server. §5 describes the request |
+| D | Ghost locations are visible from the start | The board in §2 lists ghosts; the page draws them before any encounter. Penalty values appear in the on-screen legend (see note below) |
+
+Note for D: "locations visible" is the approved requirement. The penalty values are also shown in the legend as plain information. If you want the penalty hidden until the first encounter, tell me and I'll change the legend text.
+
+Interpretation for C (please confirm): the phrase "the hint service must request permitted moves from the server" is implemented as the C# server computing the permitted directions for the stored state and sending them with the hint request. The hint service may only choose from that list and must reject anything else. It does not compute movement rules.
+
+Compatibility: `reference` sessions created before this change must still load with the new fields defaulted (test P1 in the test plan).

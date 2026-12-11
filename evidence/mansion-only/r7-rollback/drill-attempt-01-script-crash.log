@@ -1,0 +1,5 @@
+2026-12-11T22:17:23 === stage 1 v1-initial: select and sync localhost/academy-w5-api:mansion-candidate-802b199d42c8
+2026-12-11T22:17:23 RUN select --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01 --image localhost/academy-w5-api:mansion-candidate-802b199d42c8
+2026-12-11T22:17:23 EXIT 0 (output in 1-v1-initial.select.log)
+2026-12-11T22:17:23 RUN sync --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01
+2026-12-11T22:17:31 EXIT 0 (output in 1-v1-initial.sync.log)

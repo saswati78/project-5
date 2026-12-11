@@ -1,0 +1,2 @@
+configuration commit 492584a01e7d0b201d73e90bc554d3fb00fdb8ea selects localhost/academy-w5-api:mansion-candidate-802b199d42c8 (source commit 802b199d42c8c46d4579624a1c41720dd4886313)
+Selection alone does not deploy it: run release.py sync.

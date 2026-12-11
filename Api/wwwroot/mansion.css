@@ -94,6 +94,8 @@ button.primary {
   gap: 4px;
   width: 100%;
   aspect-ratio: 1 / 1;
+  /* Equal rows: an all-wall row has no content, so without this it would collapse and the tiles would be uneven. */
+  grid-template-rows: repeat(5, minmax(0, 1fr));
   padding: 8px;
   background: #0a0712;
   border: 2px solid var(--wall-edge);

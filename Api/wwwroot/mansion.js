@@ -144,7 +144,8 @@ function renderBoard(s) {
   const grid = $('#board');
   grid.replaceChildren();
   if (!board) return;
-  grid.style.gridTemplateColumns = `repeat(${board.width}, 1fr)`;
+  grid.style.gridTemplateColumns = `repeat(${board.width}, minmax(0, 1fr))`;
+  grid.style.gridTemplateRows = `repeat(${board.height}, minmax(0, 1fr))`;
   for (let y = 0; y < board.height; y += 1) {
     for (let x = 0; x < board.width; x += 1) {
       const tile = describeTile(x, y, s);

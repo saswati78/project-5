@@ -258,6 +258,110 @@ test('B8', 'Controls disabled after a win; the stored state cannot change from t
   check(server.status === 'won' && server.movesRemaining === 4, 'stored state still won with 4 moves');
 });
 
+/** Clicks Get a hint and waits for the API reply. Returns the HTTP status and parsed body. */
+async function askHint(page) {
+  const [response] = await Promise.all([
+    page.waitForResponse((r) => r.url().includes('/hint') && r.request().method() === 'POST'),
+    page.click('#hint'),
+  ]);
+  await page.waitForFunction(() => document.querySelector('#busy').hidden);
+  return { status: response.status(), body: await response.json().catch(() => null) };
+}
+
+test('B9', 'Hint: the server suggests a permitted direction, shown clearly; the game does not change', async (page, check) => {
+  await openMansion(page);
+  await newGame(page);
+  const before = await snapshot(page);
+  const beforeServer = await stored(page);
+  const { status, body } = await askHint(page);
+  check(status === 200 && body && body.hint && ['model', 'fallback'].includes(body.source),
+    `hint returned HTTP ${status} with a hint and source ${body?.source}`);
+  // At the start, the only permitted direction is east (north is a wall, west and south are the edge).
+  check(body?.hint?.action?.direction === 'east', `suggested direction is east, the only permitted move (got ${body?.hint?.action?.direction})`);
+  const box = page.locator('#hint-result');
+  check(await box.isVisible(), 'hint panel visible');
+  check((await box.locator('.hint-direction').textContent()) === 'Try east', 'direction shown as "Try east"');
+  check((await box.getAttribute('data-source')) === body?.source, `source shown on the panel (${body?.source})`);
+  check(JSON.stringify(await snapshot(page)) === JSON.stringify(before), 'displayed game state unchanged by the hint');
+  check(JSON.stringify(await stored(page)) === JSON.stringify(beforeServer), 'stored game state unchanged by the hint');
+  await move(page, 'east');
+  check((await page.locator('#hint-result').isHidden()), 'hint panel cleared after a move (advice is for the old position)');
+});
+
+test('B9b', 'Hint: fallback shown; unavailable and empty replies handled; the game stays unchanged', async (page, check) => {
+  await openMansion(page);
+  await newGame(page);
+  const before = await snapshot(page);
+  const json = (status, data) => ({ status, contentType: 'application/json', body: JSON.stringify(data) });
+
+  await page.route('**/api/sessions/*/hint', (r) => r.fulfill(json(200, {
+    hint: { action: { type: 'move', direction: 'east' }, explanation: 'Fallback (simulated model timed out).' },
+    source: 'fallback', requestId: 'test-b9b' })));
+  let result = await askHint(page);
+  check(result.status === 200 && (await page.locator('.hint-direction').textContent()) === 'Try east', 'fallback hint displayed');
+  check((await page.getAttribute('#hint-result', 'data-source')) === 'fallback', 'fallback source shown');
+  await page.unroute('**/api/sessions/*/hint');
+
+  await page.route('**/api/sessions/*/hint', (r) => r.fulfill(json(503, {
+    code: 'HINT_UNAVAILABLE', message: 'The hint service is unavailable; game state is unchanged.', requestId: 'test-b9b' })));
+  result = await askHint(page);
+  const error = await page.textContent('#error');
+  check(result.status === 503 && error.includes('HINT_UNAVAILABLE') && error.includes('unavailable'), `503 shown as unavailable ("${error}")`);
+  check(await page.locator('#hint-result').isHidden(), 'no stale hint shown when the service is unavailable');
+  await page.unroute('**/api/sessions/*/hint');
+
+  await page.route('**/api/sessions/*/hint', (r) => r.fulfill(json(200, { hint: null, source: 'fallback', requestId: 'test-b9b' })));
+  result = await askHint(page);
+  check((await page.textContent('#hint-result')).includes('No hint'), 'empty hint shown as "No hint"');
+  await page.unroute('**/api/sessions/*/hint');
+
+  const after = await snapshot(page);
+  check(after.position === before.position && after.moves === before.moves && after.score === before.score && after.tiles === before.tiles,
+    'game state unchanged by every hint reply, including failures');
+  const server = await stored(page);
+  check(server.position.x === 0 && server.position.y === 4 && server.movesRemaining === 26, 'stored state unchanged');
+});
+
+test('B9c', 'Hint is disabled after a win or a loss; the server gives no hint for a finished game', async (page, check) => {
+  await openMansion(page);
+  await newGame(page);
+  for (const dir of OFFICIAL_ROUTE) await move(page, dir);
+  check(await page.isDisabled('#hint'), 'hint button disabled after win');
+  const direct = await page.evaluate(async () => {
+    const id = document.querySelector('#session-id').value;
+    const r = await fetch(`/api/sessions/${encodeURIComponent(id)}/hint`, { method: 'POST' });
+    return { status: r.status, body: await r.json() };
+  });
+  check(direct.status === 200 && direct.body.hint === null && direct.body.source === 'fallback',
+    `server gives hint null after win (HTTP ${direct.status}, source ${direct.body.source})`);
+
+  await newGame(page);
+  const pattern = ['east', 'west'];
+  for (let i = 0; i < 26; i += 1) await move(page, pattern[i % 2]);
+  check(await page.getAttribute('#outcome', 'data-status') === 'lost', 'loss reached');
+  check(await page.isDisabled('#hint'), 'hint button disabled after loss');
+});
+
+test('B9d', 'Hints never suggest an illegal direction: each suggested move is accepted by the server', async (page, check) => {
+  await openMansion(page);
+  await newGame(page);
+  let played = 0;
+  const rejected = [];
+  while (played < 14 && !(await page.isDisabled('#hint'))) {
+    const { status, body } = await askHint(page);
+    if (status !== 200 || !body?.hint) { rejected.push(`step ${played + 1}: hint request HTTP ${status}, hint ${JSON.stringify(body?.hint ?? null)}`); break; }
+    const direction = body.hint.action.direction;
+    const moved = await move(page, direction);
+    if (moved !== 200) rejected.push(`step ${played + 1}: hinted ${direction} was rejected with HTTP ${moved}`);
+    played += 1;
+    if (rejected.length) break;
+  }
+  check(rejected.length === 0, `every hinted move accepted${rejected.length ? ` (${rejected.join('; ')})` : ''}`);
+  check(played >= 5, `played at least 5 hinted moves (played ${played})`);
+  const server = await stored(page);
+  check(server.movesRemaining < 26, 'the hinted moves were applied by the server');
+});
+
 test('B10', 'Session restores after a page refresh; unknown saved session is forgotten', async (page, check) => {
   await openMansion(page);
   await newGame(page);

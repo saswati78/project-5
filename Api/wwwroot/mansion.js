@@ -17,6 +17,7 @@ const ERROR_TEXT = {
   NOT_FOUND: 'That game could not be found.',
   INVALID_REQUEST: 'The server did not accept that request.',
   NO_SESSION: 'Choose New game or Load first.',
+  HINT_UNAVAILABLE: 'The hint service is unavailable. The game is unchanged.',
 };
 
 let board = null;      // board document from GET /api/boards/mansion-5x5
@@ -40,9 +41,52 @@ function applyControls() {
     const isMove = button.hasAttribute('data-direction');
     if (isMove) {
       button.disabled = busy || !ready || !hasSession || finished;
+    } else if (button.id === 'hint') {
+      // Hints are advice for an unfinished game only. The server also returns no hint once the game is over.
+      button.disabled = busy || !ready || !hasSession || finished;
     } else {
       button.disabled = busy || !ready;
     }
+  }
+}
+
+function clearHint() {
+  const box = $('#hint-result');
+  box.hidden = true;
+  box.replaceChildren();
+  delete box.dataset.source;
+}
+
+/** Shows the server's advice as text. The page never checks whether the direction is legal. */
+function showHint(advice) {
+  const box = $('#hint-result');
+  box.hidden = false;
+  box.dataset.source = advice.source;
+  box.replaceChildren();
+  if (!advice.hint) {
+    box.append(`No hint: there is no permitted move from here (${advice.source}).`);
+    return;
+  }
+  const direction = document.createElement('strong');
+  direction.className = 'hint-direction';
+  direction.textContent = `Try ${advice.hint.action.direction}`;
+  const note = document.createElement('span');
+  note.textContent = ` ${advice.hint.explanation}`;
+  box.append(direction, note);
+}
+
+/** Asks the server for advice. Advice never changes the game, so the confirmed state is not replaced. */
+async function askHint() {
+  if (!confirmed) { showError({ code: 'NO_SESSION' }); return; }
+  setBusy(true);
+  showError(null);
+  clearHint();
+  try {
+    showHint(await request(`/api/sessions/${encodeURIComponent(confirmed.sessionId)}/hint`, {}));
+  } catch (error) {
+    showError(error);
+  } finally {
+    setBusy(false);
   }
 }
 
@@ -220,6 +264,7 @@ function describeChange(before, after, direction) {
 async function perform(work, describe) {
   setBusy(true);
   showError(null);
+  clearHint(); // advice about the previous position no longer applies
   const before = confirmed;
   try {
     confirmed = await work();
@@ -276,6 +321,7 @@ async function restoreLastSession() {
 }
 
 $('#new-game').addEventListener('click', () => createGame());
+$('#hint').addEventListener('click', () => askHint());
 
 $('#load-session').addEventListener('click', () => {
   const id = $('#session-id').value.trim();

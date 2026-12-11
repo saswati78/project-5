@@ -195,6 +195,19 @@ button.primary {
   color: #ffc4c4;
 }
 
+#hint { width: 100%; margin-top: 10px; }
+
+.hint {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #5a4f86;
+  background: #171230;
+  color: var(--ink);
+}
+
+.hint-direction { display: block; color: var(--ghost); font-size: 1.05rem; }
+
 .pad {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -56,8 +56,11 @@ public static class SessionMapping
         };
     }
 
-    public static Session FromRow(SessionRow row) =>
-        new(row.SessionId, row.BoardId,
-            JsonSerializer.Deserialize<GameState>(row.StateJson, Json)
-                ?? throw new InvalidOperationException($"Session {row.SessionId} has empty state."));
+    /// <summary>The board decides the state type: reference rows read as GameState, mansion rows as MansionState.</summary>
+    public static Session FromRow(SessionRow row)
+    {
+        var engine = Boards.Get(row.BoardId)
+            ?? throw new InvalidOperationException($"Session {row.SessionId} uses unknown board {row.BoardId}.");
+        return new Session(row.SessionId, row.BoardId, engine.ParseState(row.StateJson));
+    }
 }

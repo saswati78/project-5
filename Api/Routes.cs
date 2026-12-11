@@ -16,22 +16,21 @@ public static class Routes
     }
 
     public static IResult GetBoard(string id, HttpContext context) =>
-        id == ReferenceBoard.Id
-            ? Results.Json(ReferenceBoard.Value, SessionMapping.Json)
+        Boards.Get(id) is { } engine
+            ? Results.Json(engine.BoardDocument(), SessionMapping.Json)
             : Error(context, 404, "NOT_FOUND", "Board not found");
 
-    /// <summary>POST /api/sessions { "boardId": "reference" } -> 201 + Location + envelope.</summary>
-    public static async Task<IResult> Create(HttpContext context, IGameRules rules, ISessionStore store)
+    /// <summary>POST /api/sessions { "boardId": "reference" | "mansion-5x5" } -> 201 + Location + envelope.</summary>
+    public static async Task<IResult> Create(HttpContext context, ISessionStore store)
     {
         // Supplied board validation.
         var body = await RequestParser.ReadObjectAsync(context);
         if (body is null) return Error(context, 400, "INVALID_REQUEST", "Body must be a JSON object.");
         if (!RequestParser.TryGetString(body.Value, "boardId", out var boardId))
             return Error(context, 400, "INVALID_REQUEST", "boardId must be a string.");
-        if (boardId != ReferenceBoard.Id) return Error(context, 404, "NOT_FOUND", "Board not found");
+        if (Boards.Get(boardId) is not { } engine) return Error(context, 404, "NOT_FOUND", "Board not found");
 
-        var session = new Session(Guid.NewGuid().ToString("N"), boardId,
-            rules.Start(ReferenceBoard.Value));
+        var session = new Session(Guid.NewGuid().ToString("N"), boardId, engine.Start());
 
         await store.SaveAsync(session);
         return Results.Created($"/api/sessions/{session.SessionId}", session);
@@ -48,7 +47,7 @@ public static class Routes
 
     /// <summary>POST /api/sessions/{id}/actions { "type": "move", "direction": "east" }.</summary>
     public static async Task<IResult> Act(
-        string id, HttpContext context, IGameRules rules, ISessionStore store, TrainingFailures failures)
+        string id, HttpContext context, ISessionStore store, TrainingFailures failures)
     {
         // Supplied input-shape validation: string type "move" and a known direction.
         var body = await RequestParser.ReadObjectAsync(context);
@@ -67,7 +66,9 @@ public static class Routes
         // Supplied training-failure flag (TRAINING_FAILURES=1 and X-Training-Failure: after-write).
         var failAfterWrite = failures.Requested(context);
 
-        var result = rules.Apply(ReferenceBoard.Value, session.State, new MoveAction(type, direction));
+        var engine = Boards.Get(session.BoardId)
+            ?? throw new InvalidOperationException($"Session {session.SessionId} uses unknown board {session.BoardId}.");
+        var result = engine.Apply(session.State, new MoveAction(type, direction));
 
         if (!result.Accepted) return Error(context, 409, result.Reason!, "Move rejected; confirmed state is unchanged.");
 
@@ -77,17 +78,19 @@ public static class Routes
     }
 
     /// <summary>
-    /// POST /api/sessions/{id}/hint: loads the authoritative session and forwards only that board and
-    /// state to the Week 3 hint server. Any client-supplied state in the body is ignored. Advice never
-    /// applies an action, so nothing is saved here.
+    /// POST /api/sessions/{id}/hint: loads the authoritative session, computes the legal directions with the
+    /// board's C# engine and sends only those directions, the position and a target to the hint server. Any
+    /// client-supplied state in the body is ignored. Advice never applies an action, so nothing is saved here.
     /// </summary>
     public static async Task<IResult> Hint(string id, HttpContext context, ISessionStore store, HintClient hints)
     {
         var session = await store.LoadAsync(id);
         if (session is null) return Error(context, 404, "NOT_FOUND", "Session not found");
 
-        var stateVersion = ReferenceBoard.Value.InitialMoves - session.State.MovesRemaining;
-        var reply = await hints.AskAsync(ReferenceBoard.Value, session.State, stateVersion, context.TraceIdentifier);
+        var engine = Boards.Get(session.BoardId)
+            ?? throw new InvalidOperationException($"Session {session.SessionId} uses unknown board {session.BoardId}.");
+        // The legal moves come from the C# engine. The hint service only chooses among them (decision C).
+        var reply = await hints.AskAsync(engine.HintFor(session.State), context.TraceIdentifier);
         if (reply is null)
             return Error(context, 503, "HINT_UNAVAILABLE", "The hint service is unavailable; game state is unchanged.");
 

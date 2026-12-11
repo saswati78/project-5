@@ -15,7 +15,6 @@ public static class Registrations
         services.AddSingleton<RequestGate>();
         services.AddSingleton(new TrainingFailures(config["TRAINING_FAILURES"] == "1"));
 
-        services.AddSingleton<IGameRules, GameRules>();
         services.AddSingleton<MemoryStore>();
         services.AddSingleton<ISessionStore>(sp => sp.GetRequiredService<MemoryStore>());
 

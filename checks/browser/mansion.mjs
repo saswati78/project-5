@@ -14,7 +14,6 @@ if (!base) {
 // The hint source the server must report for this hint mode (simulated model: success gives "model").
 const EXPECTED_HINT_SOURCE = hintMode === 'success' ? 'model' : 'fallback';
 const MANSION = `${base}/mansion.html`;
-const REFERENCE = `${base}/`;
 const MANSION_KEY = 'haunted-mansion.lastSessionId';
 
 // The official winning route (docs/PLANNING.md, steps 1-20). Expected: won, score 34, 4 moves left.
@@ -372,8 +371,6 @@ test('B10', 'Session restores after a page refresh; unknown saved session is for
   const before = await snapshot(page);
   const sessionId = await page.inputValue('#session-id');
   check(await page.evaluate((k) => localStorage.getItem(k), MANSION_KEY) === sessionId, 'session ID stored under haunted-mansion key');
-  check(await page.evaluate(() => localStorage.getItem('treasure-hunt.lastSessionId')) === null,
-    'reference localStorage key not written by the mansion page');
 
   await page.reload();
   await openMansion(page);
@@ -443,7 +440,7 @@ test('B15', 'Fail next save: the failure is shown, the state is unchanged, the c
   await openMansion(page);
   await newGame(page);
   const before = await snapshot(page);
-  // The Testing section is collapsed by default, as on the reference page. A user opens it first.
+  // The Testing section is collapsed by default. A user opens it first.
   await page.locator('details', { hasText: 'Testing' }).locator('summary').click();
   await page.check('#fail-next');
   const status = await move(page, 'east');
@@ -461,18 +458,12 @@ test('B15', 'Fail next save: the failure is shown, the state is unchanged, the c
   check(next.position === '(1,4)' && next.moves === '25' && next.error === '', 'the next move succeeds and clears the error');
 });
 
-test('B11', 'Reference page still loads and plays; no mansion tiles on it', async (page, check) => {
-  await page.goto(REFERENCE);
-  await page.waitForSelector('#board');
-  await page.click('#new-game');
-  await page.waitForFunction(() => document.querySelector('[data-field="position"]').textContent === '(0,0)');
-  check(await page.locator('.tile').count() === 0, 'reference page draws no mansion tiles');
-  check(await page.locator('.cell').count() > 0, 'reference page draws its own cells');
-  await page.click('[data-direction="east"]');
-  await page.waitForFunction(() => document.querySelector('[data-field="position"]').textContent === '(1,0)');
-  check(await page.textContent('[data-field="movesRemaining"]') === '5', 'reference East: five moves left');
-  check(await page.evaluate(() => localStorage.getItem('treasure-hunt.lastSessionId')) !== null,
-    'reference page stores its session under its own key');
+test('B11', 'The root address opens the Haunted Mansion page (the only page in this release)', async (page, check) => {
+  await page.goto(`${base}/`);
+  await page.waitForSelector('.tile');
+  check(await page.locator('.tile').count() === 25, 'root page draws the 5x5 board (25 tiles)');
+  check(await page.locator('.cell').count() === 0, 'no other game board is drawn');
+  check((await page.title()).includes('Haunted Mansion'), 'page title names Haunted Mansion');
 });
 
 // ---------------------------------------------------------------- runner

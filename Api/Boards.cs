@@ -1,4 +1,3 @@
-using Academy.Rules;
 using Academy.Rules.Mansion;
 
 namespace Academy.Api;
@@ -17,7 +16,7 @@ public sealed record EngineResult(bool Accepted, string? Reason, object State);
 
 /// <summary>
 /// One playable board. Routes never touch board geometry or rule details; they ask the engine.
-/// The state object is the board's own record (GameState for reference, MansionState for mansion).
+/// The state object is the board's own record (MansionState for the Haunted Mansion board).
 /// </summary>
 public interface IBoardEngine
 {
@@ -29,50 +28,14 @@ public interface IBoardEngine
     object ParseState(string json);
 }
 
-/// <summary>The supplied treasure-hunt board. Its rules and API codes are unchanged from main.</summary>
-public sealed class ReferenceEngine : IBoardEngine
+/// <summary>
+/// A stored session whose board this release no longer plays (for example a row written by the retired
+/// 3x3 Treasure Hunt). The row is never read as another game and never changed; the API answers 410 BOARD_RETIRED.
+/// </summary>
+public sealed class RetiredBoardException(string boardId)
+    : Exception($"Session uses board {boardId}, which this release no longer plays.")
 {
-    public string BoardId => ReferenceBoard.Id;
-
-    public object BoardDocument() => ReferenceBoard.Value;
-
-    public object Start() => Academy.Rules.Rules.InitialState(ReferenceBoard.Value);
-
-    public EngineResult Apply(object state, MoveAction action)
-    {
-        var result = Academy.Rules.Rules.EvaluateMove(ReferenceBoard.Value, (GameState)state, action);
-        // WALL and EDGE are both "a well-shaped action that is not allowed here".
-        var reason = result.Reason switch
-        {
-            null => null,
-            "WALL" or "EDGE" => "ILLEGAL_ACTION",
-            "GAME_COMPLETE" => "GAME_COMPLETE",
-            _ => "INVALID_REQUEST",
-        };
-        return new EngineResult(result.Accepted, reason, result.State);
-    }
-
-    public HintContext HintFor(object state)
-    {
-        var board = ReferenceBoard.Value;
-        var s = (GameState)state;
-        var permitted = Academy.Rules.Rules.Directions.Keys
-            .Where(d => Academy.Rules.Rules.EvaluateMove(board, s, new MoveAction("move", d)).Accepted)
-            .ToList();
-        HintTarget? target = null;
-        if (s.Status == "playing")
-        {
-            var next = board.Treasures.FirstOrDefault(t => !s.Collected.Contains(t.Id));
-            target = next is null
-                ? new HintTarget(board.Exit.X, board.Exit.Y, "the exit")
-                : new HintTarget(next.X, next.Y, "the treasure");
-        }
-        return new HintContext(permitted, s.Position, target, board.InitialMoves - s.MovesRemaining);
-    }
-
-    public object ParseState(string json) =>
-        System.Text.Json.JsonSerializer.Deserialize<GameState>(json, SessionMapping.Json)
-        ?? throw new InvalidOperationException("Stored reference state is empty.");
+    public string BoardId { get; } = boardId;
 }
 
 /// <summary>The Haunted Mansion board (docs/API-CONTRACT-MANSION.md). Rules live only in MansionRules.</summary>
@@ -148,10 +111,10 @@ public sealed class MansionEngine : IBoardEngine
     }
 }
 
-/// <summary>The boards this API serves. Adding a board means adding one engine here.</summary>
+/// <summary>The boards this API serves. Haunted Mansion is the only game in this release.</summary>
 public static class Boards
 {
-    private static readonly IBoardEngine[] All = { new ReferenceEngine(), new MansionEngine() };
+    private static readonly IBoardEngine[] All = { new MansionEngine() };
 
     public static IBoardEngine? Get(string id) => All.FirstOrDefault(e => e.BoardId == id);
 }

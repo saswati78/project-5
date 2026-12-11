@@ -1,0 +1,43 @@
+{
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/post-migration-retired-row-01",
+  "source": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source",
+  "legacyRowBefore": [
+    "legacy-reference-0001",
+    "reference",
+    "{\"position\":{\"x\":1,\"y\":0},\"movesRemaining\":5,\"score\":0,\"collected\":[],\"status\":\"playing\"}"
+  ],
+  "getLegacy": {
+    "httpStatus": 410,
+    "body": {
+      "code": "BOARD_RETIRED",
+      "message": "This session belongs to a board that is no longer played. It was not changed.",
+      "requestId": "req-8152fa348e58"
+    }
+  },
+  "actionLegacy": {
+    "httpStatus": 410,
+    "code": "BOARD_RETIRED"
+  },
+  "hintLegacy": {
+    "httpStatus": 410,
+    "code": "BOARD_RETIRED"
+  },
+  "legacyRowAfter": [
+    "legacy-reference-0001",
+    "reference",
+    "{\"position\":{\"x\":1,\"y\":0},\"movesRemaining\":5,\"score\":0,\"collected\":[],\"status\":\"playing\"}"
+  ],
+  "checks": {
+    "setup: the legacy row is stored": true,
+    "GET legacy row -> 410": true,
+    "GET legacy row -> code BOARD_RETIRED with requestId": true,
+    "POST action on legacy row -> 410 BOARD_RETIRED": true,
+    "POST hint on legacy row -> 410 BOARD_RETIRED": true,
+    "GET /api/boards/reference -> 404": true,
+    "POST /api/sessions boardId reference -> 404 NOT_FOUND": true,
+    "POST /api/sessions boardId mansion-5x5 -> 201-style envelope": true,
+    "the same database still plays Mansion (east accepted)": true,
+    "legacy row unchanged after every request (raw bytes equal)": true
+  },
+  "passed": true
+}

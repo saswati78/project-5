@@ -1,13 +1,13 @@
 # API contract: Haunted Mansion Mystery (Phase 3 draft, branch `haunted-mansion`)
 
 Written for: the project owner and the reviewer, before any backend code. **Status: DRAFT, awaiting approval.**
-The `reference` (treasure hunt) contract on `main` is unchanged and remains the P5 submission.
+This release serves one board, `mansion-5x5`. The 3x3 treasure-hunt board (`reference`) was removed from this release; see "Retired boards" below. The `reference` contract on `main` is historical.
 
 ## 1. Summary of changes
 
 | Area | Existing (`main`) | New (`haunted-mansion`) | Compatible? |
 |---|---|---|---|
-| Board ids | `reference` only | `reference` (unchanged) and `mansion-5x5` | Yes |
+| Board ids | `reference` only | `mansion-5x5` only (`reference` retired in this release) | Yes |
 | Paths | `/api/boards/{id}`, `/api/sessions`, `/api/sessions/{id}`, `/actions`, `/hint`, `/health` | Same paths | Yes |
 | Session envelope | `sessionId`, `boardId`, `state`, `id` | Same. `state` gains fields | Yes (additive) |
 | `GameState` | position, movesRemaining, score, collected, status | adds `hasKey`, `doorOpen`, `ghostsEncountered` | Yes (additive, defaults on read) |
@@ -15,7 +15,7 @@ The `reference` (treasure hunt) contract on `main` is unchanged and remains the 
 | Hint | forwards board and state; hint server computes permitted moves | hint service requests permitted moves from the C# server; it does not compute rules itself (approved) | Response shape unchanged |
 | Storage | `Sessions(SessionId, BoardId, StateJson)` | same table; `StateJson` holds the new fields | No schema change |
 
-No breaking change is planned. Every existing `reference` response keeps its current fields and values.
+Breaking for retired sessions only: a stored `reference` session now returns 410 `BOARD_RETIRED` (see below). Every `mansion-5x5` response keeps its fields and values.
 
 ## 2. Board resource: `GET /api/boards/mansion-5x5`
 
@@ -46,7 +46,7 @@ Unknown board: 404 `NOT_FOUND`, with `requestId`.
 
 ## 3. Session start: `POST /api/sessions`
 
-Request: `{ "boardId": "mansion-5x5" }` (or `"reference"`). Other values: 404 `NOT_FOUND`. Missing or non-string `boardId`: 400 `INVALID_REQUEST`.
+Request: `{ "boardId": "mansion-5x5" }`. `"reference"` now returns 404 `NOT_FOUND` (the board is retired).
 
 Response 201 with `Location` and the envelope:
 
@@ -68,7 +68,7 @@ Response 201 with `Location` and the envelope:
 }
 ```
 
-`collected` holds ids of clues and the key (for example `"clue-1"`, `"key"`). For `reference` sessions, the new fields are also present with their default values, so one shape serves both boards.
+`collected` holds ids of clues and the key
 
 ## 4. Move: `POST /api/sessions/{id}/actions`
 
@@ -138,4 +138,19 @@ Note for D: "locations visible" is the approved requirement. The penalty values 
 
 Interpretation for C (please confirm): the phrase "the hint service must request permitted moves from the server" is implemented as the C# server computing the permitted directions for the stored state and sending them with the hint request. The hint service may only choose from that list and must reject anything else. It does not compute movement rules.
 
-Compatibility: `reference` sessions created before this change must still load with the new fields defaulted (test P1 in the test plan).
+Compatibility (superseded): the reference sessions of the earlier release are no longer read. They are refused, not reinterpreted (see "Retired boards"). Previously planned:
+
+## Retired boards (this release)
+
+A stored session whose `boardId` is not `mansion-5x5` (for example a row written by the retired 3x3 treasure board)
+is never read as another game and never changed. Every route that loads it returns:
+
+```
+HTTP 410
+{ "code": "BOARD_RETIRED",
+  "message": "This session belongs to a board that is no longer played. It was not changed.",
+  "requestId": "req-..." }
+```
+
+Covered by `checks/mansion_retired_row_check.py` (GET, action and hint on the row return 410; the row's raw bytes are unchanged;
+`GET /api/boards/reference` and `POST /api/sessions` with `reference` return 404; a Mansion session still works on the same database).

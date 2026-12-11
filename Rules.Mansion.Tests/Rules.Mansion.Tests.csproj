@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Haunted Mansion rules tests (U1-U24 in docs/TEST-PLAN-MANSION.md). Kept separate from Rules.Tests
-       so the reference treasure-hunt tests stay green while these are written first and fail. -->
+  <!-- Haunted Mansion rules tests (U1-U25 in docs/TEST-PLAN-MANSION.md). The rules acceptance suite. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

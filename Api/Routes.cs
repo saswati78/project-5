@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Academy.Rules;
+using Academy.Rules.Mansion;
 
 namespace Academy.Api;
 
@@ -20,7 +20,7 @@ public static class Routes
             ? Results.Json(engine.BoardDocument(), SessionMapping.Json)
             : Error(context, 404, "NOT_FOUND", "Board not found");
 
-    /// <summary>POST /api/sessions { "boardId": "reference" | "mansion-5x5" } -> 201 + Location + envelope.</summary>
+    /// <summary>POST /api/sessions { "boardId": "mansion-5x5" } -> 201 + Location + envelope.</summary>
     public static async Task<IResult> Create(HttpContext context, ISessionStore store)
     {
         // Supplied board validation.
@@ -54,7 +54,7 @@ public static class Routes
         if (body is null
             || !RequestParser.TryGetString(body.Value, "type", out var type) || type != "move"
             || !RequestParser.TryGetString(body.Value, "direction", out var direction)
-            || !Academy.Rules.Rules.Directions.ContainsKey(direction))
+            || !MansionRules.Directions.ContainsKey(direction))
         {
             return Error(context, 400, "INVALID_REQUEST", "Expected { \"type\": \"move\", \"direction\": \"north|east|south|west\" }.");
         }

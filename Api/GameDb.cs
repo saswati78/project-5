@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Academy.Rules;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
@@ -56,11 +55,10 @@ public static class SessionMapping
         };
     }
 
-    /// <summary>The board decides the state type: reference rows read as GameState, mansion rows as MansionState.</summary>
+    /// <summary>The board decides the state type. Only mansion-5x5 rows are played; any other board is retired.</summary>
     public static Session FromRow(SessionRow row)
     {
-        var engine = Boards.Get(row.BoardId)
-            ?? throw new InvalidOperationException($"Session {row.SessionId} uses unknown board {row.BoardId}.");
+        var engine = Boards.Get(row.BoardId) ?? throw new RetiredBoardException(row.BoardId);
         return new Session(row.SessionId, row.BoardId, engine.ParseState(row.StateJson));
     }
 }

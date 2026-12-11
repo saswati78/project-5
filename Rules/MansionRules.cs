@@ -6,6 +6,16 @@ namespace Academy.Rules.Mansion;
 /// </summary>
 public static class MansionRules
 {
+    /// <summary>The compass moves this game accepts, in N, E, S, W order (the hint service keeps the same order).</summary>
+    public static readonly IReadOnlyDictionary<string, (int Dx, int Dy)> Directions =
+        new Dictionary<string, (int, int)>
+        {
+            ["north"] = (0, -1),
+            ["east"] = (1, 0),
+            ["south"] = (0, 1),
+            ["west"] = (-1, 0),
+        };
+
     public static MansionState Initial(MansionBoard board) =>
         new(board.Start, board.InitialMoves, 0, Array.Empty<string>(), "playing",
             HasKey: false, DoorOpen: false, GhostsEncountered: Array.Empty<string>());
@@ -15,7 +25,7 @@ public static class MansionRules
     {
         if (state.Status != "playing") return Reject(state, "GAME_COMPLETE");
         if (action is null || action.Type != "move" || action.Direction is null
-            || !Rules.Directions.TryGetValue(action.Direction, out var step))
+            || !Directions.TryGetValue(action.Direction, out var step))
         {
             return Reject(state, "INVALID_REQUEST");
         }
@@ -86,7 +96,7 @@ public static class MansionRules
 
     /// <summary>Directions that Evaluate would accept from this state. The hint service may only choose from these.</summary>
     public static IReadOnlyList<string> LegalDirections(MansionBoard board, MansionState state) =>
-        Rules.Directions.Keys
+        Directions.Keys
             .Where(d => Evaluate(board, state, new MoveAction("move", d)).Accepted)
             .ToList();
 

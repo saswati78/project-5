@@ -1,11 +1,10 @@
-using Academy.Rules;
 using Academy.Rules.Mansion;
 using Xunit;
 
 namespace Academy.Rules.Mansion.Tests;
 
 // Phase 3 tests for the Haunted Mansion rules, written BEFORE the implementation (TEST-PLAN-MANSION.md §1).
-// They reference the planned API: MansionBoard, MansionState, MansionResult, MansionRules, Mansion5x5.
+// They use the Haunted Mansion API: MansionBoard, MansionState, MansionResult, MansionRules, Mansion5x5.
 // Expected failure before implementation: compile errors, because those types do not exist yet.
 //
 // Move letters: N, S, E, W. Each test starts from the board's initial state unless it builds a state directly.

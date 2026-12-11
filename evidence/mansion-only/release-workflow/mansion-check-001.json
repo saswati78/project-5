@@ -1,0 +1,27 @@
+{
+  "serviceUrl": "http://127.0.0.1:40645",
+  "time": "2026-12-11T16:17:05+00:00",
+  "board": "mansion-5x5",
+  "healthRelease": "mansion-candidate",
+  "retainedForLaterChecks": "bf9d3307117c443191c8d98c347bbb76",
+  "checks": {
+    "board document: 200 and 25 cells (5 by 5)": true,
+    "create 201": true,
+    "East 200, x=1, y=4, 25 moves left": true,
+    "GET agrees with East": true,
+    "hint 200, direction is legal from (1,4) (north)": true,
+    "hint did not change state": true
+  },
+  "newSession": "bf9d3307117c443191c8d98c347bbb76",
+  "hint": {
+    "hint": {
+      "action": {
+        "type": "move",
+        "direction": "north"
+      },
+      "explanation": "Fallback (simulated model timed out): north is the first permitted direction in N, E, S, W order."
+    },
+    "source": "fallback",
+    "requestId": "req-2103da0d5bbe"
+  }
+}

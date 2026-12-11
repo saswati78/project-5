@@ -2,7 +2,7 @@
 
 Written for: the project owner and reviewer. **Status: DRAFT, awaiting approval.** No tests have been written or run yet.
 
-Rule: write each new test first and record its expected failure. Then implement. Existing `reference` tests stay
+Rule: write each new test first
 unchanged and must keep passing.
 
 ## Layers
@@ -76,8 +76,8 @@ Expected failure: legacy row fails to deserialize or new fields missing.
 
 | # | Test | Expected |
 |---|---|---|
-| P1 | A `reference` `StateJson` written by `main` (no new fields) loads | 200, `hasKey` false, `doorOpen` false, `ghostsEncountered` [] |
-| P2 | `reference` gameplay unchanged after the change | the existing supplied HTTP runner and fixture tests pass unchanged |
+| P1 | NOT APPLICABLE: the reference game is retired in this release. Replaced by the retired-row check: `checks/mansion_retired_row_check.py` (a stored `reference` row gives 410 `BOARD_RETIRED`, unchanged) | 10/10 checks in `evidence/mansion-only/checks/retired-row/` |
+| P2 | NOT APPLICABLE: no reference gameplay remains to keep unchanged. The Mansion suites (H, J, U, B) are the regression set | see `docs/ACCEPTANCE-REPORT.md` section 3 |
 | P3 | Mansion session survives application restart (`serve` twice on one DB) | original session ID, every field equal |
 | P4 | Migration check | no new EF migration is added to `Api/Migrations/`; the `Sessions` table columns stay `SessionId, BoardId, StateJson` (checked by reading the schema from SQLite after `--migrate`) |
 | P5 | Failed write does not corrupt stored mansion state | last confirmed JSON readable and equal |
@@ -112,7 +112,7 @@ Expected failure: page does not render 5×5, no journal, no victory screen.
 | B8 | Disabled controls after completion | all four move buttons disabled |
 | B9 | Journal (hint) success, timeout, unavailable | messages shown; state never changes |
 | B10 | Reload restore (mansion) | session restored after refresh |
-| B11 | Reference board unchanged | existing `completion`, `reload`, `hint-unavailable`, `layout` scenarios still pass |
+| B11 | Replaced in the Mansion-only release: the root address opens the Haunted Mansion page, draws 25 tiles and no other game board (the reference scenarios were removed with the reference page) | 3 checks, see `evidence/mansion-only/rehearsal-*/browser-mansion.log` |
 | B12 | Narrow layout (360 px) | no horizontal scroll; board fits |
 | B13 | Hidden information | none: the whole map is visible by design |
 | B14 | Ghosts visible before any encounter | both ghosts drawn at (2,3) and (4,2) on a new game; legend shows the penalty values |
@@ -121,13 +121,13 @@ Expected failure: page does not render 5×5, no journal, no victory screen.
 
 | # | Check | Expected |
 |---|---|---|
-| R1 | `run.py rehearse --hint-mode {success,validation,timeout}` on `reference` | unchanged PASS |
+| R1 | NOT APPLICABLE: the reference rehearsal was retired with the reference game. The Mansion rehearsal is R2 | see `evidence/archive-treasure-hunt-3x3/r1-reference/` (historical) |
 | R2 | Mansion rehearsal (new scenario, supplied checker extended) | PASS in all three modes |
-| R3 | `release.py pipeline` | known-good on `main`; mansion candidate on branch |
-| R4 | `release.py check` | must be updated: it currently expects the reference East move. Documented change |
+| R3 | NOT APPLICABLE: there is no reference known-good image in this release. The Mansion known-good image is a separate, still-pending step (see ACCEPTANCE-REPORT) | historical: `evidence/archive-treasure-hunt-3x3/R3-known-good-provenance/` |
+| R4 | `release/p5_release.py check --board mansion-5x5` (Mansion check only; the reference check was removed) | PASS in `evidence/mansion-only/release-workflow/` |
 | R5 | Telemetry: one accepted and one failed action | requestId in Grafana, status 500, outcome rejected |
 | R6 | Stop and restart with retained database | same mansion session, every field equal |
-| R7 | Rollback to known-good | stored mansion data still readable |
+| R7 | Rollback to known-good | stored mansion data still readable. **NOT RUN** in the Mansion-only release: needs a Mansion known-good image and a second candidate (see `docs/ACCEPTANCE-REPORT.md`, section 5) |
 
 ## 7. Order of work (after approval)
 

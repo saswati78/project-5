@@ -2,6 +2,9 @@
 
 Written for: the project owner, to approve before any code changes. Status: **DRAFT, not approved.**
 
+> **Historical document.** Written when the 3x3 treasure board was still part of this release. The 3x3 board was removed
+> in the Mansion-only release. See `README.md` and `docs/ACCEPTANCE-REPORT.md` for the current state.
+
 ## Decisions so far
 
 | # | Question | Answer |

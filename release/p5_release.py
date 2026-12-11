@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""P5 release adapter for the Haunted Mansion candidate. Lives in the P5 repository.
+"""Haunted Mansion release adapter (Mansion-only). Lives in the P5 repository.
 
-The supplied package (assets/integrated-release/release.py) is NOT modified. This adapter imports it and:
-  * replaces reconcile_podman so the hint image is keyed by the hash of hint-server/ (stale-image fix);
-  * adds `init --from REPO --branch BRANCH` (default `init` is the supplied one, unchanged);
-  * runs the mansion stages in `pipeline` before the reference stages, and records them;
-  * adds `check --board mansion-5x5` with its own retained-session file.
+The supplied package (assets/integrated-release/release.py) is NOT modified and is used only for its generic
+helpers (workspace state, git helpers, select, stop, the Podman and archive reconcile, the deployment record
+index). Everything that checked or played the retired 3x3 board is replaced here:
+  * pipeline: Mansion rules tests, hint-service tests, Mansion HTTP (H1-H16, J7), hint contract (J6),
+    restart (R6), publish and image build with the OCI revision label;
+  * sync: the supplied reconcile steps, then the Mansion check only (no reference check);
+  * check: the Mansion check only.
+Reconcile replaces reconcile_podman so the hint image is keyed by the hash of hint-server/.
 
-    python3 p5_release.py init     --workspace W [--from REPO --branch haunted-mansion]
+    python3 p5_release.py init     --workspace W --from REPO --branch haunted-mansion
     python3 p5_release.py pipeline --workspace W
     python3 p5_release.py select   --workspace W --image IMAGE
     python3 p5_release.py sync     --workspace W
-    python3 p5_release.py check    --workspace W [--board reference|mansion-5x5]
+    python3 p5_release.py check    --workspace W [--board mansion-5x5]
     python3 p5_release.py stop     --workspace W
 """
 import argparse
@@ -140,11 +143,6 @@ def init_from(args):
 
 
 # --------------------------------------------------------------------------- mansion stages
-def is_mansion_release(ws):
-    """A Haunted Mansion release is a workspace whose source tree contains the mansion test project."""
-    return is_mansion_release_source(os.path.join(ws, "source"))
-
-
 def run_logged(name, cmd, attempt, cwd=None, env=None):
     log = os.path.join(attempt, f"{name}.log")
     result = w.run(cmd, cwd=cwd, env=env, log=log, check=False)
@@ -179,25 +177,17 @@ def serve_and_run_mansion_http(source, attempt):
 
 
 def rules_stages(source, attempt):
-    """Stage A. The reference rules always run; mansion rules and the hint npm tests only for a mansion source."""
-    stages = {"rules-reference": run_logged("rules-reference",
-              ["dotnet", "test", os.path.join(source, "Rules.Tests", "Rules.Tests.csproj")], attempt)}
-    if is_mansion_release_source(source):
-        stages["rules-mansion"] = run_logged("rules-mansion",
-            ["dotnet", "test", os.path.join(source, "Rules.Mansion.Tests", "Rules.Mansion.Tests.csproj")], attempt)
-        stages["hint-contract-node"] = run_logged("hint-contract-node", ["npm", "test"], attempt,
-                                                  cwd=os.path.join(source, "hint-server"))
-    return stages
-
-
-def is_mansion_release_source(source):
-    return os.path.isdir(os.path.join(source, "Tests.Mansion"))
+    """Stage A: Mansion rules (U1-U25) and the hint-service contract tests."""
+    return {
+        "rules-mansion": run_logged("rules-mansion",
+            ["dotnet", "test", os.path.join(source, "Rules.Mansion.Tests", "Rules.Mansion.Tests.csproj")], attempt),
+        "hint-contract-node": run_logged("hint-contract-node", ["npm", "test"], attempt,
+                                         cwd=os.path.join(source, "hint-server")),
+    }
 
 
 def mansion_stages_after_build(source, attempt):
-    """Stage C. Only for a mansion source; a reference-only source records the stage as skipped."""
-    if not is_mansion_release_source(source):
-        return {"mansion-stages": {"exit": 0, "skipped": "reference-only source (no Tests.Mansion)"}}
+    """Stage C: Mansion HTTP (H1-H16, J7), hint contract on the API (J6), restart (R6)."""
     stages = {}
     stages["mansion-http"] = serve_and_run_mansion_http(source, attempt)
     stages["mansion-hint-contract"] = run_logged("mansion-hint-contract",
@@ -245,23 +235,14 @@ def cmd_pipeline(args):
                 return name
         return None
 
-    # Stage A: mansion rules, hint service contract (no build of the API needed).
-    w.say("stage A: rules (reference; plus mansion and hint-service contract tests for a mansion source)")
+    # Stage A: Mansion rules and the hint-service contract (no build of the API needed).
+    w.say("stage A: Mansion rules (U1-U25) and hint-service contract tests")
     bad = gate(rules_stages(source, attempt))
     if bad:
         return failed(bad, f"stage {bad} exited non-zero (see {record['stages'][bad]['log']})")
 
-    # Stage B: reference HTTP acceptance, unchanged from the supplied pipeline.
-    w.say("stage B: reference HTTP acceptance (run.py test)")
-    tests_ws = os.path.join(attempt, "t")
-    code = subprocess.run([sys.executable, os.path.join(PACKAGE, "run.py"), "test", "--source", source,
-                           "--workspace", tests_ws]).returncode
-    record["stages"]["reference-http"] = {"exit": code, "log": "t/"}
-    if code != 0:
-        return failed("reference-http", f"run.py test exited {code}")
-
-    # Stage C: mansion HTTP (H1-H16, J7), hint contract on the API, and R6 restart.
-    w.say("stage C: mansion HTTP tests, mansion hint contract, mansion restart (R6), mansion source only")
+    # Stage C: Mansion HTTP (H1-H16, J7), hint contract on the API (J6), and R6 restart.
+    w.say("stage C: Mansion HTTP tests, Mansion hint contract, Mansion restart (R6)")
     bad = gate(mansion_stages_after_build(source, attempt))
     if bad:
         return failed(bad, f"stage {bad} exited non-zero (see {record['stages'][bad].get('log', '')})")
@@ -353,10 +334,7 @@ def run_mansion_check(ws, base):
 def cmd_check(args):
     ws = os.path.abspath(args.workspace)
     R.load_state(ws)
-    base = R.service_url(ws)
-    if args.board == MANSION:
-        return run_mansion_check(ws, base)
-    return R.run_check(ws, base)
+    return run_mansion_check(ws, R.service_url(ws))
 
 
 # --------------------------------------------------------------------------- main
@@ -367,7 +345,7 @@ def main():
     parser.add_argument("--image")
     parser.add_argument("--from", dest="source_repo", help="init: Git repository to take the source from")
     parser.add_argument("--branch", help="init --from: branch whose committed tree is the source")
-    parser.add_argument("--board", default="reference", choices=["reference", MANSION])
+    parser.add_argument("--board", default=MANSION, choices=[MANSION])
     args = parser.parse_args()
     if args.command == "init":
         if args.source_repo:
@@ -386,30 +364,51 @@ def main():
 
 
 def mansion_sync(args):
-    """Sync with this adapter's hint-image reconcile.
+    """Sync for the Haunted Mansion release: the supplied reconcile steps, then the Mansion check only.
 
-    Reference-only release: exactly the supplied flow (its reference check), nothing else.
-    Mansion release: the supplied sync (which runs the reference check), then the mansion check.
-    Each result is printed on its own. Exit 0 only when every required check passes.
+    This is a port of the supplied release.cmd_sync steps (configuration revision, stop, reconcile, readiness,
+    deployment record). The supplied function is not called because it ends with the retired reference check.
+    Exit 0 only when the service is ready and the Mansion check passes.
     """
     ws = os.path.abspath(args.workspace)
-    R.reconcile_podman = reconcile_podman
-    if not is_mansion_release(ws):
-        return R.cmd_sync(args)
-    w.say("== release checks for this Haunted Mansion release (both required) ==")
-    reference_rc = R.cmd_sync(args)
-    records = sorted(glob.glob(os.path.join(ws, "deployments", "deployment-*.json")))
-    latest = w.read_json(records[-1]) if records else {}
-    if not latest.get("ready"):
-        w.say("mansion release check: NOT RUN (the service is not ready)")
-        w.say(f"reference release check: {'PASS' if reference_rc == 0 else 'FAIL'}")
+    state = R.load_state(ws)
+    config = os.path.join(ws, "configuration")
+    revision = R.git(config, "rev-parse", "HEAD")
+    want = R.desired(config)
+    if want["app"].endswith(":unselected"):
+        w.fail("no image selected yet: run release.py select --image <image from a passing result.json>")
+    record = {"time": R.now(), "configurationRevision": revision, "selectedImage": want["app"],
+              "migrationImage": want["migrate"], "pipelineImageId": (R.result_for(ws, want["app"]) or {}).get("imageId")}
+    if os.environ.get("W5_GITOPS_REMOTE"):
+        record["mode"] = "classroom Argo CD (facilitator-supplied)"
+        base, runtime_id, record["argo"] = R.sync_classroom(ws, config, revision)
+        record["storage"] = "hostPath /var/lib/academy-w5/data (retained)"
+    else:
+        record["mode"] = "LOCAL RECONCILE (not Argo CD): Recreate on this machine"
+        os.makedirs(os.path.join(ws, "runtime"), exist_ok=True)
+        R.stop_local(ws, state)  # Recreate: the old release stops before the new one starts; storage is kept
+        if state["imageMode"] == "podman":
+            base, runtime_id, record["storage"] = reconcile_podman(ws, state, want)
+        else:
+            base, runtime_id, record["storage"] = R.reconcile_archive(ws, state, want)
+    record["serviceUrl"], record["runtimeImageId"] = base, runtime_id
+    record["ready"] = bool(base) and w.wait_ready(base + "/health", 120)
+    if record["ready"]:
+        _, headers, _ = w.http("GET", base + "/health")
+        record["healthRelease"] = headers.get("X-Lab-Release")
+    index = R.next_index(os.path.join(ws, "deployments"), "deployment")
+    path = os.path.join(ws, "deployments", f"deployment-{index:03d}.json")
+    w.write_json(path, record)
+    w.say(f"{record['mode']}")
+    w.say(f"configuration revision {revision}; image {want['app']}")
+    w.say(f"runtime image ID {runtime_id}; ready {record['ready']}; health release {record.get('healthRelease')}")
+    w.say(f"deployment record: {path}")
+    if not record["ready"]:
+        w.say("FAIL not ready: retain these conditions, reselect the known-good image and sync again. "
+              "Do not delete storage.")
         return 1
-    w.say("== mansion release check ==")
-    mansion_rc = run_mansion_check(ws, latest["serviceUrl"])
-    w.say("== release check summary ==")
-    w.say(f"reference release check: {'PASS' if reference_rc == 0 else 'FAIL'} (retained-session.json)")
-    w.say(f"mansion release check:   {'PASS' if mansion_rc == 0 else 'FAIL'} (retained-session-mansion.json)")
-    return 0 if reference_rc == 0 and mansion_rc == 0 else 1
+    w.say("== Haunted Mansion release check ==")
+    return run_mansion_check(ws, base)
 
 
 if __name__ == "__main__":

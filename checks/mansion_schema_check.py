@@ -6,11 +6,11 @@
 1. Migrations: the Api/Migrations files in SRC are byte-identical to the BASE branch (git, read-only), so no
    new migration was introduced. The blob hashes of every migration file are recorded.
 2. Build SRC in a copy, run `--migrate` on a NEW SQLite database, then start the API on that database.
-3. Create one "reference" session and one "mansion-5x5" session, play one move in each.
+3. Create one "mansion-5x5" session and play one move in it. (The retired reference board is not created.)
 4. Read the schema with sqlite3 (read-only URI): the table list, the Sessions columns and types, the primary key,
    the __EFMigrationsHistory rows, and the stored rows (BoardId, StateJson keys).
 Expected: Sessions has exactly SessionId, BoardId, StateJson (TEXT, NOT NULL), SessionId is the primary key, one
-migration (InitialSessions), and each row's BoardId matches its session. Writes NEW_DIR/schema-evidence.json.
+migration (InitialSessions), and the row's BoardId matches its session. Writes NEW_DIR/schema-evidence.json.
 Exit 0 only when every check passes. The workspace must be new. The retained database is never opened.
 """
 import argparse
@@ -90,7 +90,7 @@ def main():
                            cwd=os.path.join(build_dir, "Api"), env=env, log_path=os.path.join(ws, "api.log"))
         if not w.wait_ready(base_url + "/health", 90, proc):
             w.fail("API did not start")
-        for board in ("reference", "mansion-5x5"):
+        for board in ("mansion-5x5",):
             _, _, session = w.http("POST", base_url + "/api/sessions", {"boardId": board})
             sid = session["sessionId"]
             status, _, moved = w.http("POST", f"{base_url}/api/sessions/{sid}/actions",
@@ -127,12 +127,10 @@ def main():
           and sum(1 for v in columns.values() if v[2]) == 1)
     check("migration history is exactly InitialSessions", history == EXPECTED_MIGRATIONS)
     by_board = {r["boardId"]: r for r in rows}
-    check("two rows, one per board", len(rows) == 2 and set(by_board) == {"reference", "mansion-5x5"})
-    check("reference row stores its session with no mansion-only key (hasKey absent)",
-          "reference" in by_board and by_board["reference"]["hasKeyField"] is False)
+    check("one row, for mansion-5x5", len(rows) == 1 and set(by_board) == {"mansion-5x5"})
     check("mansion row stores hasKey in StateJson (the Mansion fields use the same column)",
           "mansion-5x5" in by_board and by_board["mansion-5x5"]["hasKeyField"] is True)
-    for board in ("reference", "mansion-5x5"):
+    for board in ("mansion-5x5",):
         check(f"{board}: stored row sessionId matches the API session",
               board in by_board and by_board[board]["sessionId"] == created.get(board, {}).get("sessionId"))
     evidence["createdSessions"] = created

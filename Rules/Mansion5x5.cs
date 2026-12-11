@@ -16,11 +16,11 @@ public static class Mansion5x5
         },
         Clues: new[]
         {
-            new Treasure("clue-1", 1, 0, 10),
-            new Treasure("clue-2", 0, 2, 10),
-            new Treasure("clue-3", 3, 3, 10),
+            new Item("clue-1", 1, 0, 10),
+            new Item("clue-2", 0, 2, 10),
+            new Item("clue-3", 3, 3, 10),
         },
-        Key: new Treasure("key", 2, 4, 5),
+        Key: new Item("key", 2, 4, 5),
         Doors: new[] { new Door("door-1", 3, 0) },
         Ghosts: new[]
         {

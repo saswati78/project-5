@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Academy.Rules;
 
 namespace Academy.Api;
 
@@ -16,23 +15,6 @@ public sealed record Session(string SessionId, string BoardId, object State)
 
 /// <summary>Error body: { "code", "message", "requestId" }. Never contains a stack trace.</summary>
 public sealed record ErrorBody(string Code, string Message, string RequestId);
-
-/// <summary>The one board this release supports (same values as fixtures/board-reference.json).</summary>
-public static class ReferenceBoard
-{
-    public const string Id = "reference";
-
-    public static readonly Board Value = new(
-        Id: Id,
-        Name: "Reference treasure hunt",
-        Width: 3,
-        Height: 3,
-        Start: new Position(0, 0),
-        Walls: [new Position(1, 1)],
-        Treasures: [new Treasure("t1", 2, 0, 10)],
-        Exit: new Position(2, 2),
-        InitialMoves: 6);
-}
 
 /// <summary>Storage contract. Routes depend on this interface, never on a concrete store.</summary>
 public interface ISessionStore

@@ -1,10 +1,10 @@
 // Haunted Mansion page. The server is the only source of game rules and game state.
 // This file draws the state the server confirmed, and describes what changed after each move.
 // It never decides whether a move is legal. Rejected moves leave the confirmed state untouched.
-import { request } from './client.js';
+import { request } from './mansion-client.js';
 
 const BOARD_ID = 'mansion-5x5';
-const LAST_SESSION_KEY = 'haunted-mansion.lastSessionId'; // separate from the reference game's key
+const LAST_SESSION_KEY = 'haunted-mansion.lastSessionId'; 
 
 const $ = (selector) => document.querySelector(selector);
 

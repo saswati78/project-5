@@ -1,0 +1,6 @@
+stage A: Mansion rules (U1-U25) and hint-service contract tests
+stage C: Mansion HTTP tests, Mansion hint contract, Mansion restart (R6)
+PASS pipeline for source commit e83e712120438d930782cd8df90d26e31e844d0b
+image:   localhost/academy-w5-api:mansion-candidate-e83e71212043
+imageId: 004f2f337dda4440d90bdd14d3ad892c41169aca3c0b4595f2145179cd7bfa9d
+result:  /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-only-release-01/pipeline-e83e712120438d930782cd8df90d26e31e844d0b/result.json

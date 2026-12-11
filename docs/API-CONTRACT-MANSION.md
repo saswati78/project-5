@@ -138,7 +138,7 @@ Note for D: "locations visible" is the approved requirement. The penalty values 
 
 Interpretation for C (please confirm): the phrase "the hint service must request permitted moves from the server" is implemented as the C# server computing the permitted directions for the stored state and sending them with the hint request. The hint service may only choose from that list and must reject anything else. It does not compute movement rules.
 
-Compatibility (superseded): the reference sessions of the earlier release are no longer read. They are refused, not reinterpreted (see "Retired boards"). Previously planned:
+Compatibility (superseded): the reference sessions of the earlier release are no longer read. They are refused, not reinterpreted (see "Retired boards").
 
 ## Retired boards (this release)
 

@@ -1,12 +1,12 @@
 using System.Diagnostics;
 using Academy.Api;
 
-// Supplied startup for the integrated Week 5 release (browser + API + rules + SQLite + hint + telemetry).
+// Startup for the Haunted Mansion release (browser + API + rules + SQLite + hint + telemetry).
 //   STORE=sqlite GAME_DB=/data/game.db   TRAINING_FAILURES=1   HINT_URL=...   COLLECTOR_URL=...
 //   dotnet Api.dll --migrate     explicit migration, then exit (the container init step)
 
 // Release label compiled into the image and returned in X-Lab-Release (W5.08/W5.09 change it).
-const string Release = "p5-candidate"; // P5 owned: candidate label (the supplied known-good label is kept in the known-good commit)
+const string Release = "mansion-candidate"; // Haunted Mansion release label (P5 owned)
 
 var migrate = args.Contains("--migrate");
 var builder = WebApplication.CreateBuilder(args.Where(a => a != "--migrate").ToArray());
@@ -59,7 +59,7 @@ app.Use(async (context, next) =>
 
 app.UseErrorMapping();
 app.UseRequestGate();
-app.UseDefaultFiles();
+app.UseDefaultFiles(new DefaultFilesOptions { DefaultFileNames = new List<string> { "mansion.html" } });
 app.UseStaticFiles();
 
 app.MapHealth();

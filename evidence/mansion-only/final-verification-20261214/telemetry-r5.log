@@ -1,0 +1,18 @@
+source: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source
+build: dotnet build /tmp/w5b-w11r_l6v/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/r5/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/r5/data/game.db
+hint server: simulated model mode 'success' on port 60191
+api: http://127.0.0.1:33547 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/r5/data/game.db)
+  ok   accepted action: HTTP 200
+  ok   accepted action echoes its request ID
+  ok   failed action: HTTP 500 SAVE_FAILED
+  ok   failed action: response requestId matches
+  ok   Grafana: accepted record found
+  ok   Grafana: accepted record status 200, outcome accepted
+  ok   Grafana: failed record found
+  ok   Grafana: failed record status 500
+  ok   Grafana: failed record outcome rejected
+  ok   Grafana: failed record has traceId
+  ok   stored state after failure equals last confirmed state
+PASS mansion telemetry; summary /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/r5/telemetry-mansion.json
+removed own containers (pod academy-w5-tel-fa3f9ba6)

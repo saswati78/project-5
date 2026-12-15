@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "sourceCommit": "e83e712120438d930782cd8df90d26e31e844d0b",
+  "releaseLabel": "mansion-candidate",
+  "started": "2026-12-11T16:15:55+00:00",
+  "stages": {
+    "rules-mansion": {
+      "exit": 0,
+      "log": "rules-mansion.log"
+    },
+    "hint-contract-node": {
+      "exit": 0,
+      "log": "hint-contract-node.log"
+    },
+    "mansion-http": {
+      "exit": 0,
+      "log": "mansion-http.log"
+    },
+    "mansion-hint-contract": {
+      "exit": 0,
+      "log": "mansion-hint-contract.log"
+    },
+    "mansion-restart-R6": {
+      "exit": 0,
+      "log": "mansion-restart-R6.log"
+    }
+  },
+  "image": "localhost/academy-w5-api:mansion-candidate-e83e71212043",
+  "imageId": "004f2f337dda4440d90bdd14d3ad892c41169aca3c0b4595f2145179cd7bfa9d",
+  "imageKind": "podman",
+  "finished": "2026-12-11T16:16:51+00:00"
+}

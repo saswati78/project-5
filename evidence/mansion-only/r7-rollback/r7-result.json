@@ -1,0 +1,191 @@
+{
+  "workspace": "work/r7-rollback-01",
+  "stages": [
+    {
+      "name": "v1-initial",
+      "image": "localhost/academy-w5-api:mansion-candidate-802b199d42c8",
+      "started": "2026-12-11T22:26:51",
+      "select_exit": 0,
+      "sync_exit": 0,
+      "deployment_record": "deployments/deployment-002.json",
+      "service_url": "http://127.0.0.1:55439",
+      "runtime_image_id": "a3652b7a4af5b74bd188d062983baf973828fac9cef78ac09ff141f672d044c0",
+      "selected_image_id": "a3652b7a4af5b74bd188d062983baf973828fac9cef78ac09ff141f672d044c0",
+      "health": {
+        "status": 200,
+        "release": "mansion-candidate"
+      },
+      "db": {
+        "volume": "academy-w5-rel-d75882ba-data",
+        "file": "/home/satyam-kumar/.local/share/containers/storage/volumes/academy-w5-rel-d75882ba-data/_data/game.db",
+        "sha256": "9e5b371ec2fd29b6433c001454d0b3ef9c518fc0f78573a6ae2e6b9884deaed1",
+        "bytes": 24576
+      },
+      "create": {
+        "status": 201
+      },
+      "moves": [
+        {
+          "direction": "east",
+          "status": 200
+        },
+        {
+          "direction": "north",
+          "status": 200
+        }
+      ],
+      "session_id": "7d439e18a3544172b08bf7e219c06c06",
+      "envelope": {
+        "sessionId": "7d439e18a3544172b08bf7e219c06c06",
+        "boardId": "mansion-5x5",
+        "state": {
+          "position": {
+            "x": 1,
+            "y": 3
+          },
+          "movesRemaining": 24,
+          "score": 0,
+          "collected": [],
+          "status": "playing",
+          "hasKey": false,
+          "doorOpen": false,
+          "ghostsEncountered": []
+        },
+        "id": "7d439e18a3544172b08bf7e219c06c06"
+      },
+      "result": "PASS: session created on v1, two moves recorded",
+      "finished": "2026-12-11T22:27:10"
+    },
+    {
+      "name": "v2-upgrade",
+      "image": "localhost/academy-w5-api:mansion-candidate-r7-v2-c185e340bfa3",
+      "started": "2026-12-11T22:27:10",
+      "select_exit": 0,
+      "sync_exit": 0,
+      "deployment_record": "deployments/deployment-003.json",
+      "service_url": "http://127.0.0.1:55439",
+      "runtime_image_id": "6510e43edf6ad9b9f722002984d60a9bb05bc40cc66377480bb7b57883e375fd",
+      "selected_image_id": "6510e43edf6ad9b9f722002984d60a9bb05bc40cc66377480bb7b57883e375fd",
+      "health": {
+        "status": 200,
+        "release": "mansion-candidate-r7-v2"
+      },
+      "db": {
+        "volume": "academy-w5-rel-d75882ba-data",
+        "file": "/home/satyam-kumar/.local/share/containers/storage/volumes/academy-w5-rel-d75882ba-data/_data/game.db",
+        "sha256": "93ca921a596ad7378d4a5ce410a46b5279ffc84cf2fa8763b0d9a9c27b38d446",
+        "bytes": 24576
+      },
+      "session_status": 200,
+      "envelope": {
+        "sessionId": "7d439e18a3544172b08bf7e219c06c06",
+        "boardId": "mansion-5x5",
+        "state": {
+          "position": {
+            "x": 1,
+            "y": 3
+          },
+          "movesRemaining": 24,
+          "score": 0,
+          "collected": [],
+          "status": "playing",
+          "hasKey": false,
+          "doorOpen": false,
+          "ghostsEncountered": []
+        },
+        "id": "7d439e18a3544172b08bf7e219c06c06"
+      },
+      "envelope_equal_to_stage1": true,
+      "result": "PASS: same session, envelope equal to stage 1",
+      "finished": "2026-12-11T22:27:28"
+    },
+    {
+      "name": "v1-rollback",
+      "image": "localhost/academy-w5-api:mansion-candidate-802b199d42c8",
+      "started": "2026-12-11T22:27:28",
+      "select_exit": 0,
+      "sync_exit": 0,
+      "deployment_record": "deployments/deployment-004.json",
+      "service_url": "http://127.0.0.1:55439",
+      "runtime_image_id": "a3652b7a4af5b74bd188d062983baf973828fac9cef78ac09ff141f672d044c0",
+      "selected_image_id": "a3652b7a4af5b74bd188d062983baf973828fac9cef78ac09ff141f672d044c0",
+      "health": {
+        "status": 200,
+        "release": "mansion-candidate"
+      },
+      "db": {
+        "volume": "academy-w5-rel-d75882ba-data",
+        "file": "/home/satyam-kumar/.local/share/containers/storage/volumes/academy-w5-rel-d75882ba-data/_data/game.db",
+        "sha256": "d04faa8aebf13f8b84e61184ead08b319627815ee4b8e2b794f4945e26eee385",
+        "bytes": 24576
+      },
+      "session_status": 200,
+      "envelope": {
+        "sessionId": "7d439e18a3544172b08bf7e219c06c06",
+        "boardId": "mansion-5x5",
+        "state": {
+          "position": {
+            "x": 1,
+            "y": 3
+          },
+          "movesRemaining": 24,
+          "score": 0,
+          "collected": [],
+          "status": "playing",
+          "hasKey": false,
+          "doorOpen": false,
+          "ghostsEncountered": []
+        },
+        "id": "7d439e18a3544172b08bf7e219c06c06"
+      },
+      "envelope_equal_to_stage1": true,
+      "result": "PASS: same session, envelope equal to stage 1",
+      "finished": "2026-12-11T22:27:47"
+    },
+    {
+      "name": "v2-restore",
+      "image": "localhost/academy-w5-api:mansion-candidate-r7-v2-c185e340bfa3",
+      "started": "2026-12-11T22:27:47",
+      "select_exit": 0,
+      "sync_exit": 0,
+      "deployment_record": "deployments/deployment-005.json",
+      "service_url": "http://127.0.0.1:55439",
+      "runtime_image_id": "6510e43edf6ad9b9f722002984d60a9bb05bc40cc66377480bb7b57883e375fd",
+      "selected_image_id": "6510e43edf6ad9b9f722002984d60a9bb05bc40cc66377480bb7b57883e375fd",
+      "health": {
+        "status": 200,
+        "release": "mansion-candidate-r7-v2"
+      },
+      "db": {
+        "volume": "academy-w5-rel-d75882ba-data",
+        "file": "/home/satyam-kumar/.local/share/containers/storage/volumes/academy-w5-rel-d75882ba-data/_data/game.db",
+        "sha256": "97640e1dc552f6b4379b2988dbc4382215eb67cc34562684457494a7d1864234",
+        "bytes": 24576
+      },
+      "session_status": 200,
+      "envelope": {
+        "sessionId": "7d439e18a3544172b08bf7e219c06c06",
+        "boardId": "mansion-5x5",
+        "state": {
+          "position": {
+            "x": 1,
+            "y": 3
+          },
+          "movesRemaining": 24,
+          "score": 0,
+          "collected": [],
+          "status": "playing",
+          "hasKey": false,
+          "doorOpen": false,
+          "ghostsEncountered": []
+        },
+        "id": "7d439e18a3544172b08bf7e219c06c06"
+      },
+      "envelope_equal_to_stage1": true,
+      "result": "PASS: same session, envelope equal to stage 1",
+      "finished": "2026-12-11T22:28:06"
+    }
+  ],
+  "passed": true,
+  "stop_exit": 0
+}

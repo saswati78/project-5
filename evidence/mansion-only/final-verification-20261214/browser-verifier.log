@@ -1,0 +1,15 @@
+== A. New game arrangements
+== B. generated board, played to a win
+== C. New game after a win
+== D. hint and invalid moves
+== E. generated board, played to the end by random legal moves
+== F. New game after the end, and loading a finished game
+== G. classic board (fixed layout) by real clicks
+== H. refresh mid-game
+
+browser checks: 43/43 passed
+console errors: 2
+  console: Failed to load resource: the server responded with a status of 409 (Conflict)
+  console: Failed to load resource: the server responded with a status of 409 (Conflict)
+refused moves (HTTP 409, expected in this run): 2 ["POST /api/sessions/0fa95b51a11b4066955f6969eec3e883/actions","POST /api/sessions/0fa95b51a11b4066955f6969eec3e883/actions"]
+responses 5xx or unexpected 404: 0

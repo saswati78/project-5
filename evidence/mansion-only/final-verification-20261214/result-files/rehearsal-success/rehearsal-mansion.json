@@ -1,0 +1,36 @@
+{
+  "hintMode": "success",
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/rehearsal-success",
+  "source": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source",
+  "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+  "started": "2026-12-14T00:29:50",
+  "mansionHttp": {
+    "exit": 0,
+    "summary": "PASS 25  FAIL 0  SKIP 0  (total 25)"
+  },
+  "hint": {
+    "sessionId": "3505bfe4f2a04b7cb3c4c5738dee536c",
+    "httpStatus": 200,
+    "source": "model",
+    "direction": "east",
+    "requestId": "req-ecb4cf3b8c1d",
+    "expectedSource": "model",
+    "sourceAsExpected": true,
+    "directionIsPermittedAtStart": true,
+    "stateUnchanged": true
+  },
+  "browser": {
+    "exit": 0,
+    "summary": "PASS 20  FAIL 0  (total 20)"
+  },
+  "retainedAfterRestart": true,
+  "checks": {
+    "mansion HTTP suite exit 0": true,
+    "hint source as expected for the mode": true,
+    "hint direction permitted at start": true,
+    "hint did not change state": true,
+    "browser checks exit 0": true,
+    "stored envelope equal after restart": true
+  },
+  "passed": true
+}

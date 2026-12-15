@@ -1,0 +1,26 @@
+2026-12-14T00:28:22+05:30 START source HEAD=9ff5455 branch=haunted-mansion main=eb484cc
+2026-12-14T00:28:24+05:30 build Rules exit=0 warnings=0 errors=0
+2026-12-14T00:28:32+05:30 build Api exit=0 warnings=0 errors=0
+2026-12-14T00:28:36+05:30 build Tests.Mansion exit=0 warnings=0 errors=0
+2026-12-14T00:28:40+05:30 build Rules.Mansion.Tests exit=0 warnings=0 errors=0
+2026-12-14T00:28:41+05:30 migrate scratch DB exit=0
+2026-12-14T00:28:50+05:30 test API pid=1802108 port=5960 page=200 hint=Healthy
+2026-12-14T00:28:57+05:30 rules + generator tests exit=0 Passed!  - Failed:     0, Passed:    34, Skipped:     0, Total:    34, Duration: 3 s - Rules.Mansion.Tests.dll (net10.0)
+2026-12-14T00:29:02+05:30 hint-service npm test exit=0 # pass 25 # fail 0 
+2026-12-14T00:29:10+05:30 HTTP Tests.Mansion exit=0 PASS 25 FAIL 0 SKIP 0 (total 25)
+2026-12-14T00:29:17+05:30 independent API verifier exit=0 raw assertions evaluated: 1286; boards generated: 25
+2026-12-14T00:29:27+05:30 browser verifier (real clicks) exit=0 
+2026-12-14T00:29:50+05:30 browser mansion.mjs success exit=0 PASS 20 FAIL 0 (total 20)
+2026-12-14T00:30:39+05:30 rehearsal success exit=0
+2026-12-14T00:31:28+05:30 rehearsal validation exit=0
+2026-12-14T00:32:20+05:30 rehearsal timeout exit=0
+2026-12-14T00:33:24+05:30 legacy-row exit=0 PASS 9  FAIL 0
+2026-12-14T00:33:33+05:30 retired-row exit=0 PASS mansion retired-row checks (11/11) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/retired
+2026-12-14T00:33:48+05:30 hint-failure J4/J5 exit=0 PASS mansion hint failure checks (39/39) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/j4j5
+2026-12-14T00:34:00+05:30 hint-contract J6 exit=0 PASS mansion hint contract checks (13/13) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/j6
+2026-12-14T00:34:12+05:30 schema P4 exit=0 PASS mansion schema checks (11/11) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/p4
+2026-12-14T00:34:35+05:30 restart R6 exit=0 PASS mansion restart check (16/16) session 5dc5f452f80e43169506acd3d557675c evidence /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/r6
+2026-12-14T00:35:17+05:30 telemetry R5 (own pod, source) exit=0 PASS mansion telemetry; summary /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/e2e-20261214/regress/r5/telemetry-mansion.json
+2026-12-14T00:35:19+05:30 test API stopped (listener pid 1802109, verified by command line)
+2026-12-14T00:35:19+05:30 running game on 5970 untouched by this script
+2026-12-14T00:35:19+05:30 DONE

@@ -1,0 +1,233 @@
+{
+  "base": "http://127.0.0.1:5960",
+  "checks": 43,
+  "passed": 43,
+  "failed": 0,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ],
+  "pageErrors": 0,
+  "badResponses": [],
+  "refusedResponses": [
+    "POST /api/sessions/0fa95b51a11b4066955f6969eec3e883/actions",
+    "POST /api/sessions/0fa95b51a11b4066955f6969eec3e883/actions"
+  ],
+  "results": [
+    {
+      "name": "page: the board renders 25 tiles on load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "newgame 1: server answers 201",
+      "ok": true,
+      "detail": "status 201"
+    },
+    {
+      "name": "newgame 1: every wall and object is drawn where the stored board has it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "newgame 1: starts at (0,4), 26 moves, score 0, no clues, key not found, door locked, 0 of 2 ghosts",
+      "ok": true,
+      "detail": "{\"position\":\"(0,4)\",\"movesLeft\":\"26\",\"score\":\"0\",\"clues\":\"0 of 3\",\"key\":\"Not found\",\"door\":\"Locked\",\"ghosts\":\"0 of 2\"}"
+    },
+    {
+      "name": "newgame 2: server answers 201",
+      "ok": true,
+      "detail": "status 201"
+    },
+    {
+      "name": "newgame 2: every wall and object is drawn where the stored board has it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "newgame 2: starts at (0,4), 26 moves, score 0, no clues, key not found, door locked, 0 of 2 ghosts",
+      "ok": true,
+      "detail": "{\"position\":\"(0,4)\",\"movesLeft\":\"26\",\"score\":\"0\",\"clues\":\"0 of 3\",\"key\":\"Not found\",\"door\":\"Locked\",\"ghosts\":\"0 of 2\"}"
+    },
+    {
+      "name": "newgame 3: server answers 201",
+      "ok": true,
+      "detail": "status 201"
+    },
+    {
+      "name": "newgame 3: every wall and object is drawn where the stored board has it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "newgame 3: starts at (0,4), 26 moves, score 0, no clues, key not found, door locked, 0 of 2 ghosts",
+      "ok": true,
+      "detail": "{\"position\":\"(0,4)\",\"movesLeft\":\"26\",\"score\":\"0\",\"clues\":\"0 of 3\",\"key\":\"Not found\",\"door\":\"Locked\",\"ghosts\":\"0 of 2\"}"
+    },
+    {
+      "name": "newgame: three New game clicks give three different boards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "solver: the generated board has a winning route within 26 moves",
+      "ok": true,
+      "detail": "cost 20"
+    },
+    {
+      "name": "win route: every click matches the model (display, moves, score, status)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "win: the win panel shows and says the mansion was escaped",
+      "ok": true,
+      "detail": "{\"status\":\"won\",\"text\":\"You escaped the mansion! Final score 36, with 6 moves to spare. Choose New game to play again.\"}"
+    },
+    {
+      "name": "win: all move buttons are disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "win: Get a hint is disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "win: final score and moves equal the model (score includes the win bonus)",
+      "ok": true,
+      "detail": "{\"position\":\"(2,2)\",\"movesLeft\":\"6\",\"score\":\"36\",\"clues\":\"3 of 3\",\"key\":\"Held\",\"door\":\"Open\",\"ghosts\":\"1 of 2\"} vs {\"position\":\"(2,2)\",\"movesLeft\":\"6\",\"score\":\"36\",\"clues\":\"3 of 3\",\"key\":\"Held\",\"door\":\"Open\",\"ghosts\":\"1 of 2\"}"
+    },
+    {
+      "name": "refresh after win: same session restored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "refresh after win: same board drawn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "refresh after win: same values and win panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new game after win: a new session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new game after win: a different arrangement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new game after win: initial values shown, no outcome panel, controls enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hint: the suggested direction is legal from the start (per the model)",
+      "ok": true,
+      "detail": "hint \"Try north Simulated model: north moves you closer to the key.\" legal [\"north\",\"east\"]"
+    },
+    {
+      "name": "hint: getting a hint changes nothing on screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid: south from (0,4) is refused by the server (409)",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "name": "invalid: refused move shows the error and changes nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "random game: every click matches the model (display, moves, score, status)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "game over: outcome panel says \"lost\"",
+      "ok": true,
+      "detail": "{\"status\":\"lost\",\"text\":\"Case failed: you ran out of moves (score -5). Choose New game to try again.\"}"
+    },
+    {
+      "name": "game over: all move buttons disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "game over: the server refuses a move after the end (409)",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "name": "new game after end: different arrangement from the finished game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "load finished game: its own board is drawn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "load finished game: its values and outcome come back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "load earlier game: the first game board comes back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "classic: the loaded classic game draws the reference board",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "classic official route: every click matches the model (display, moves, score, status)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "classic official route: win panel, score 34, 4 moves left",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "classic bounce to loss: every click matches the model (display, moves, score, status)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "classic loss: failure panel, 0 moves, controls disabled",
+      "ok": true,
+      "detail": "{\"status\":\"lost\",\"text\":\"Case failed: you ran out of moves (score 0). Choose New game to try again.\"}"
+    },
+    {
+      "name": "refresh mid-game: same session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "refresh mid-game: same values after reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "refresh mid-game: same arrangement after reload",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

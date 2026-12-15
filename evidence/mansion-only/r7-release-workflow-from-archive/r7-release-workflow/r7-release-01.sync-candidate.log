@@ -1,0 +1,29 @@
+== release checks for this Haunted Mansion release (both required) ==
+hint image: localhost/academy-w5-hint:src-5d3e81b4af44 (reused (label matches the source hash)); contract tests in the image: # tests 25 / # pass 25 / # fail 0
+init container: localhost/academy-w5-api:known-good-6ec2de92c9ca --migrate (volume academy-w5-rel-4470ecff-data)
+  No pending migrations. Applied: 20261010222958_InitialSessions / Database: /data/game.db
+LOCAL RECONCILE (not Argo CD): Recreate on this machine
+configuration revision 0c7bdd5022f5743ade7f6279ed7c7e135d080f49; image localhost/academy-w5-api:mansion-candidate-51f76acedf04
+runtime image ID f1c002ee8c16593e364dd59c458534e31403acaa36da547bf45dd9ea11adc5d0; ready True; health release mansion-candidate
+deployment record: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-release-01/deployments/deployment-002.json
+health release: mansion-candidate
+  ok   prior session bb719fa05cba4441b69425c6c673b9a8 equals the retained envelope
+  ok   create 201
+  ok   East 200, x=1, five moves
+  ok   GET agrees with East
+  ok   hint 200, legal direction (east, source fallback)
+  ok   hint did not change state
+PASS functional check through http://127.0.0.1:41905 (record /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-release-01/checks/check-002.json)
+== mansion release check ==
+health release: mansion-candidate
+  ok   prior mansion session 6069cadf771e4a6ea050b71897fb8056 equals the retained envelope
+  ok   board document: 200 and 25 cells (5 by 5)
+  ok   create 201
+  ok   East 200, x=1, y=4, 25 moves left
+  ok   GET agrees with East
+  ok   hint 200, direction is legal from (1,4) (north)
+  ok   hint did not change state
+PASS mansion functional check through http://127.0.0.1:41905 (record /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-release-01/checks/mansion-check-001.json)
+== release check summary ==
+reference release check: PASS (retained-session.json)
+mansion release check:   PASS (retained-session-mansion.json)

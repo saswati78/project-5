@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Week 4 treasure rules, supplied unchanged. Pure C#: no HTTP, storage, clock or randomness. -->
+  <!-- Haunted Mansion rules (5x5). Pure C#: no HTTP, storage, clock or randomness. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

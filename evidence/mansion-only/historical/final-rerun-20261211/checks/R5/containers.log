@@ -1,0 +1,12 @@
+$ podman pod create --name academy-w5-tel-334de34a -p 43747:3100 -p 42743:3000
+fdf3a4087365e334897326f6e06753dbf02d9782faa470937ef9f59b01a83377
+
+exit 0
+$ podman run -d --pod academy-w5-tel-334de34a --name academy-w5-tel-334de34a-loki docker.io/grafana/loki:3.5.5 -config.file=/etc/loki/local-config.yaml
+2bf1efe1ff84421c1c42bc3ae56daf0af562d39921a6532f28d056ef4ada6eb4
+
+exit 0
+$ podman run -d --pod academy-w5-tel-334de34a --name academy-w5-tel-334de34a-grafana -e GF_AUTH_ANONYMOUS_ENABLED=true -e GF_AUTH_ANONYMOUS_ORG_ROLE=Admin -e GF_AUTH_DISABLE_LOGIN_FORM=true -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/assets/integrated-release/grafana/provisioning:/etc/grafana/provisioning:ro -v /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/assets/integrated-release/grafana/dashboards:/var/lib/grafana/dashboards:ro docker.io/grafana/grafana:12.1.1
+82bb11d9e11cc7e3447dca9aa2f4a1d333f107e6b870e0a96fa3c18276fc7697
+
+exit 0

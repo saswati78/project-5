@@ -1,0 +1,13 @@
+build: dotnet build /tmp/w5b-kaxhb7uz/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/retired/build.log)
+  ok   setup: the legacy row is stored
+  ok   GET legacy row -> 410
+  ok   GET legacy row -> code BOARD_RETIRED with requestId
+  ok   POST action on legacy row -> 410 BOARD_RETIRED
+  ok   POST hint on legacy row -> 410 BOARD_RETIRED
+  ok   GET /api/boards/reference -> 404
+  ok   POST /api/sessions boardId reference -> 404 NOT_FOUND
+  ok   POST /api/sessions boardId mansion-5x5 -> 201-style envelope
+  ok   a new Mansion game naming a retired row as previousSessionId -> 201
+  ok   the same database still plays Mansion (east accepted)
+  ok   legacy row unchanged after every request (raw bytes equal)
+PASS mansion retired-row checks (11/11) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/retired

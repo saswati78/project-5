@@ -1,0 +1,452 @@
+{
+  "base": "http://127.0.0.1:5912",
+  "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+  "generatedAt": "2026-12-11T18:23:04.625Z",
+  "unexpectedValues": [],
+  "images": [
+    {
+      "file": "01-mansion-initial-board.png",
+      "description": "Initial 5x5 board: detective at (0,4), 26 moves, score 0, clues 0 of 3, key not found, door locked, ghosts 0 of 2.",
+      "howCaptured": "Real page after New game click.",
+      "criterion": "Mansion rules: start position, moves, board layout",
+      "capturedAt": "2026-12-11T18:22:55.894Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "9eb1e9a80cd941f3ba50563636aaef81",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      }
+    },
+    {
+      "file": "02-mansion-board-after-movement.png",
+      "description": "After two valid moves (east, north): detective at (1,3), 24 moves left.",
+      "howCaptured": "Two real button clicks.",
+      "criterion": "Movement and move counter",
+      "capturedAt": "2026-12-11T18:22:56.386Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "9eb1e9a80cd941f3ba50563636aaef81",
+        "position": "(1,3)",
+        "movesLeft": "24",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "Moved north.",
+        "error": "",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 1,
+          "y": 3
+        },
+        "movesRemaining": 24,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      }
+    },
+    {
+      "file": "04-key-collection.png",
+      "description": "Key collected at (2,4): key status Held, score 5.",
+      "howCaptured": "Real clicks: south, east.",
+      "criterion": "Key pickup (+5)",
+      "capturedAt": "2026-12-11T18:22:56.841Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "9eb1e9a80cd941f3ba50563636aaef81",
+        "position": "(2,4)",
+        "movesLeft": "22",
+        "score": "5",
+        "clues": "0 of 3",
+        "key": "Held",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "Moved east. Key collected (+5 score).",
+        "error": "",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 2,
+          "y": 4
+        },
+        "movesRemaining": 22,
+        "score": 5,
+        "collected": [
+          "key"
+        ],
+        "status": "playing",
+        "hasKey": true,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      }
+    },
+    {
+      "file": "03-clue-collection.png",
+      "description": "Clue 2 collected at (0,2): clues 1 of 3, score 15 (key 5 + clue 10).",
+      "howCaptured": "Real clicks: west, north, north, west.",
+      "criterion": "Clue pickup (+10)",
+      "capturedAt": "2026-12-11T18:22:57.554Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "9eb1e9a80cd941f3ba50563636aaef81",
+        "position": "(0,2)",
+        "movesLeft": "18",
+        "score": "15",
+        "clues": "1 of 3",
+        "key": "Held",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "Moved west. Clue found (+10 score).",
+        "error": "",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 2
+        },
+        "movesRemaining": 18,
+        "score": 15,
+        "collected": [
+          "key",
+          "clue-2"
+        ],
+        "status": "playing",
+        "hasKey": true,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      }
+    },
+    {
+      "file": "05-ghost-encounter.png",
+      "description": "Ghost A at (2,3): score -5, 21 moves left (penalty 2 moves and 5 score), ghosts met 1 of 2.",
+      "howCaptured": "Real clicks: east, north, east (ghost cell).",
+      "criterion": "Ghost encounter penalty applied once",
+      "capturedAt": "2026-12-11T18:22:58.115Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "771a2b0938214ff78bf09fd8ef0aa66e",
+        "position": "(2,3)",
+        "movesLeft": "21",
+        "score": "-5",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "1 of 2",
+        "message": "Moved east. A ghost! 2 moves and 5 score lost.",
+        "error": "",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 2,
+          "y": 3
+        },
+        "movesRemaining": 21,
+        "score": -5,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": [
+          "ghost-a"
+        ]
+      }
+    },
+    {
+      "file": "06-hint-service.png",
+      "description": "Hint returned by the hint service for the ghost-encounter state; moves and score unchanged by the hint.",
+      "howCaptured": "Real click on Get a hint (success mode: source model).",
+      "criterion": "Hint service: permitted suggestion, no state change",
+      "capturedAt": "2026-12-11T18:22:58.564Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "771a2b0938214ff78bf09fd8ef0aa66e",
+        "position": "(2,3)",
+        "movesLeft": "21",
+        "score": "-5",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "1 of 2",
+        "message": "Moved east. A ghost! 2 moves and 5 score lost.",
+        "error": "",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": "Try south Simulated model: south moves you closer to the key."
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 2,
+          "y": 3
+        },
+        "movesRemaining": 21,
+        "score": -5,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": [
+          "ghost-a"
+        ]
+      }
+    },
+    {
+      "file": "07-invalid-move.png",
+      "description": "Invalid move north from (0,4) rejected (HTTP 409); message shown; position and moves unchanged.",
+      "howCaptured": "Real click on North at the board edge.",
+      "criterion": "Invalid move rejected, no state change",
+      "capturedAt": "2026-12-11T18:22:58.919Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "381359d13fb141ecbf564bdac0a5c0bb",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "A wall or the edge of the mansion blocks that way. No move used. (ILLEGAL_ACTION) Request req-05ddd46c1e00.",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      }
+    },
+    {
+      "file": "08-locked-door.png",
+      "description": "Attempt to enter the locked door without the key: HTTP 409; door still Locked; position and moves unchanged.",
+      "howCaptured": "Real clicks reaching (3,1), then North into the door.",
+      "criterion": "Locked door rejection",
+      "capturedAt": "2026-12-11T18:22:59.785Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "5cf663c6edc9489383e6f76f8b4b42f3",
+        "position": "(3,1)",
+        "movesLeft": "18",
+        "score": "5",
+        "clues": "1 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "1 of 2",
+        "message": "",
+        "error": "The door is locked. Find the key first. No move used. (DOOR_LOCKED) Request req-0381a5158eb9.",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 3,
+          "y": 1
+        },
+        "movesRemaining": 18,
+        "score": 5,
+        "collected": [
+          "clue-3"
+        ],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": [
+          "ghost-a"
+        ]
+      }
+    },
+    {
+      "file": "09-game-won.png",
+      "description": "Official route completed: win panel, final score 34, 4 moves left.",
+      "howCaptured": "Real clicks: the 20-step official route.",
+      "criterion": "Win condition, score and win bonus",
+      "capturedAt": "2026-12-11T18:23:01.561Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "ed01c58343eb445cbca040e909c38d41",
+        "position": "(4,0)",
+        "movesLeft": "4",
+        "score": "34",
+        "clues": "3 of 3",
+        "key": "Held",
+        "door": "Open",
+        "ghosts": "1 of 2",
+        "message": "You reached the exit with all three clues and the key.",
+        "error": "",
+        "outcome": "You escaped the mansion! Final score 34, with 4 moves to spare. Choose New game to play again.",
+        "outcomeStatus": "won",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 4,
+          "y": 0
+        },
+        "movesRemaining": 4,
+        "score": 34,
+        "collected": [
+          "key",
+          "clue-2",
+          "clue-1",
+          "clue-3"
+        ],
+        "status": "won",
+        "hasKey": true,
+        "doorOpen": true,
+        "ghostsEncountered": [
+          "ghost-a"
+        ]
+      }
+    },
+    {
+      "file": "10-restart-game.png",
+      "description": "After New game: initial state restored (0,4), 26 moves, score 0, no outcome panel.",
+      "howCaptured": "Real click on New game after the win.",
+      "criterion": "Restart starts a new session at the initial state",
+      "capturedAt": "2026-12-11T18:23:01.833Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "e10f873cae994d1992ede36d274e7cd7",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "",
+        "outcome": "",
+        "outcomeStatus": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      }
+    },
+    {
+      "file": "11-game-over.png",
+      "description": "Out of moves: failure panel (lost), all move buttons disabled, 0 moves left.",
+      "howCaptured": "Real clicks: 26 moves east/west between (0,4) and (1,4).",
+      "criterion": "Loss condition",
+      "capturedAt": "2026-12-11T18:23:04.222Z",
+      "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+      "shownOnPage": {
+        "sessionId": "369ebd8c56f3430a9dc59fb7d7db1613",
+        "position": "(0,4)",
+        "movesLeft": "0",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "Out of moves.",
+        "error": "",
+        "outcome": "Case failed: you ran out of moves (score 0). Choose New game to try again.",
+        "outcomeStatus": "lost",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 0,
+        "score": 0,
+        "collected": [],
+        "status": "lost",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      }
+    },
+    {
+      "file": "12-api-response.png",
+      "description": "GET /api/sessions/ed01c58343eb445cbca040e909c38d41 as returned by the server (the won game).",
+      "howCaptured": "Chromium navigated to the API URL; the image shows the server response body.",
+      "criterion": "API session retrieval",
+      "capturedAt": "2026-12-11T18:23:04.438Z",
+      "responseBody": "{\"sessionId\":\"ed01c58343eb445cbca040e909c38d41\",\"boardId\":\"mansion-5x5\",\"state\":{\"position\":{\"x\":4,\"y\":0},\"movesRemaining\":4,\"score\":34,\"collected\":[\"key\",\"clue-2\",\"clue-1\",\"clue-3\"],\"status\":\"won\",\"hasKey\":true,\"doorOpen\":true,\"ghostsEncountered\":[\"ghost-a\"]},\"id\":\"ed01c58343eb445cbca040e909c38d41\"}"
+    },
+    {
+      "file": "13-api-error-response.png",
+      "description": "GET /api/sessions/no-such-session: server error response.",
+      "howCaptured": "Chromium navigated to the API URL; the image shows the server response body.",
+      "criterion": "API error handling",
+      "capturedAt": "2026-12-11T18:23:04.560Z",
+      "httpStatus": 404,
+      "responseBody": "{\"code\":\"NOT_FOUND\",\"message\":\"Session not found\",\"requestId\":\"req-ad1cd1e488bb\"}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+NOT CAPTURED
+
+Hint service direct response (POST /api/hint on port 5056).
+
+Reason: NOT CAPTURED as a screenshot: the hint service only accepts POST from the API. Hint responses are shown in 17-hint-service-response.png (through the page).

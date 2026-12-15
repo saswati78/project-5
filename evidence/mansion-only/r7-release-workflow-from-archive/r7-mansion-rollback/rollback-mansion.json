@@ -1,0 +1,59 @@
+{
+  "candidateGetSession": 200,
+  "candidateStrictEqual": true,
+  "coreFieldsEqual": true,
+  "knownGoodImage": "localhost/academy-w5-api:known-good-6ec2de92c9ca",
+  "knownGoodImageId": "ab663964d0d588cc52db0b656a3c77235c326733d37f676215d8f133e751d5b5",
+  "knownGoodImageIdAsRecorded": true,
+  "mansionOnlyFieldsMissing": [
+    "hasKey",
+    "doorOpen",
+    "ghostsEncountered"
+  ],
+  "oldContainer": "academy-w5-r7-known-good-d9412de6",
+  "oldContainerRemoved": true,
+  "oldGetMansionBoard": 404,
+  "oldGetMansionPage": 404,
+  "oldGetSession": 200,
+  "oldHealth": 200,
+  "oldLog": "{\"Timestamp\":\"2026-12-11T06:33:13.594Z\",\"EventId\":0,\"LogLevel\":\"Information\",\"Category\":\"Api\",\"Message\":\"Release known-good; store sqlite; training failures off\",\"State\":{\"Release\":\"known-good\",\"Store\":\"sqlite\",\"Failures\":\"off\",\"{OriginalFormat}\":\"Release {Release}; store {Store}; training failures {Failures}\"}}\n{\"Timestamp\":\"2026-12-11T06:33:13.638Z\",\"EventId\":15,\"LogLevel\":\"Warning\",\"Category\":\"Microsoft.AspNetCore.Hosting.Diagnostics\",\"Message\":\"Overriding HTTP_PORTS \\u00278080\\u0027 and HTTPS_PORTS \\u0027\\u0027. Binding to values defined by URLS instead \\u0027http://0.0.0.0:8080\\u0027.\",\"State\":{\"http\":\"8080\",\"https\":\"\",\"urls\":\"http://0.0.0.0:8080\",\"{OriginalFormat}\":\"Overriding HTTP_PORTS \\u0027{http}\\u0027 and HTTPS_PORTS \\u0027{https}\\u0027. Binding to values defined by URLS instead \\u0027{urls}\\u0027.\"}}\n{\"Timestamp\":\"2026-12-11T06:33:13.672Z\",\"EventId\":14,\"LogLevel\":\"Information\",\"Category\":\"Microsoft.Hosting.Lifetime\",\"Message\":\"Now listening on: http://0.0.0.0:8080\",\"State\":{\"address\":\"http://0.0.0.0:8080\",\"{OriginalFormat}\":\"Now listening on: {address}\"}}\n{\"Timestamp\":\"2026-12-11T06:33:13.673Z\",\"EventId\":0,\"LogLevel\":\"Information\",\"Category\":\"Microsoft.Hosting.Lifetime\",\"Message\":\"Application started. Press Ctrl\\u002BC to shut down.\",\"State\":{\"{OriginalFormat}\":\"Application started. Press Ctrl\\u002BC to shut down.\"}}\n{\"Timestamp\":\"2026-12-11T06:33:13.673Z\",\"EventId\":0,\"LogLevel\":\"Information\",\"Category\":\"Microsoft.Hosting.Lifetime\",\"Message\":\"Hosting environment: Production\",\"State\":{\"EnvName\":\"Production\",\"{OriginalFormat}\":\"Hosting environment: {EnvName}\"}}\n{\"Timestamp\":\"2026-12-11T06:33:13.673Z\",\"EventId\":0,\"LogLevel\":\"Information\",\"Category\":\"Microsoft.Hosting.Lifetime\",\"Message\":\"Content root path: /app\",\"State\":{\"ContentRoot\":\"/app\",\"{OriginalFormat}\":\"Content root path: {ContentRoot}\"}}\n",
+  "passed": true,
+  "returned": {
+    "boardId": "mansion-5x5",
+    "id": "6069cadf771e4a6ea050b71897fb8056",
+    "sessionId": "6069cadf771e4a6ea050b71897fb8056",
+    "state": {
+      "collected": [],
+      "movesRemaining": 25,
+      "position": {
+        "x": 1,
+        "y": 4
+      },
+      "score": 0,
+      "status": "playing"
+    }
+  },
+  "saved": {
+    "boardId": "mansion-5x5",
+    "id": "6069cadf771e4a6ea050b71897fb8056",
+    "sessionId": "6069cadf771e4a6ea050b71897fb8056",
+    "state": {
+      "collected": [],
+      "doorOpen": false,
+      "ghostsEncountered": [],
+      "hasKey": false,
+      "movesRemaining": 25,
+      "position": {
+        "x": 1,
+        "y": 4
+      },
+      "score": 0,
+      "status": "playing"
+    }
+  },
+  "sessionId": "6069cadf771e4a6ea050b71897fb8056",
+  "strictEqual": false,
+  "volume": "academy-w5-rel-e248d86f-data",
+  "volumeTarSha256": "2dd6bdbf0b3218ef30f9ccaeac1dd134eda3ce5221f977bbe0c1ff6ad512151e",
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-mansion-rollback-01"
+}

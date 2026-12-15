@@ -1,23 +1,31 @@
-// Supplied local hint server (the Week 3 hint handler, packaged for Week 5).
+// Local hint server (the Week 3 hint handler, packaged for Week 5; changed for the Haunted Mansion).
 //
-//   POST /api/hint  { board, state, stateVersion }
+//   POST /api/hint  { permittedDirections, position, target, stateVersion }
 //     -> 200 { hint: { action: { type: "move", direction }, explanation } | null, source, requestId }
 //   (the Week 3 W3.07 envelope: a Hint is an action plus an explanation)
 //   GET  /healthz   ->  200 Healthy
 //
-// The .NET API is the only caller: it sends the stored, authoritative board and state.
+// The .NET API is the only caller. It computes the legal moves with the C# rules and sends them as
+// permittedDirections (N, E, S, W order). This service chooses ONLY among those directions. It holds no
+// board, walls or movement rules (decision C). target is advice only: { x, y, label } or null.
 // The "model" is a deterministic simulation selected with HINT_MODE; no live provider or key is used:
-//   success     the simulated model suggests a permitted direction (validated, source "model")
+//   success     the simulated model suggests a permitted direction that moves towards the target (source "model")
 //   validation  the simulated model answers with an impossible direction (fails validation -> fallback)
 //   timeout     the simulated model answers after the deadline (-> fallback)
 // Fallback: the first permitted direction in N, E, S, W order, or null. Advice never changes state.
 import http from 'node:http';
-import { DIRECTIONS, evaluate } from './treasure-rules.mjs';
+import { pathToFileURL } from 'node:url';
 
 const PORT = Number(process.env.HINT_PORT ?? 5056);
 const MODE = process.env.HINT_MODE ?? 'success';
 const DEADLINE_MS = Number(process.env.HINT_DEADLINE_MS ?? 400);
 const ORDER = ['north', 'east', 'south', 'west'];
+const STEP = Object.freeze({
+  north: { dx: 0, dy: -1 },
+  east: { dx: 1, dy: 0 },
+  south: { dx: 0, dy: 1 },
+  west: { dx: -1, dy: 0 },
+});
 const MAX_EXPLANATION = 160; // JavaScript string units, as in W3.07
 const move = (direction) => ({ type: 'move', direction });
 
@@ -27,36 +35,46 @@ if (!['success', 'validation', 'timeout'].includes(MODE)) {
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const isCoordinate = (n) => Number.isInteger(n) && n >= 0 && n <= 1000;
 
-/** Directions the rules accept from this state, in N, E, S, W order. */
-export function permittedDirections(board, state) {
-  if (state.status !== 'playing') return [];
-  return ORDER.filter((direction) => evaluate(board, state, { type: 'move', direction }).accepted);
+/** Request shape only. Legality is never checked here: the C# server already decided it. */
+export function parseRequest(body) {
+  if (!body || typeof body !== 'object') return null;
+  const { permittedDirections, position, target, stateVersion } = body;
+  if (!Array.isArray(permittedDirections)) return null;
+  if (!permittedDirections.every((d) => ORDER.includes(d))) return null;
+  if (new Set(permittedDirections).size !== permittedDirections.length) return null;
+  if (!position || !isCoordinate(position.x) || !isCoordinate(position.y)) return null;
+  const hasTarget = target !== null && target !== undefined;
+  if (hasTarget && (!isCoordinate(target.x) || !isCoordinate(target.y) || typeof target.label !== 'string')) return null;
+  return {
+    permitted: permittedDirections,
+    position,
+    target: hasTarget ? target : null,
+    stateVersion: stateVersion ?? null,
+  };
 }
 
 /** Simulated model. Deterministic per mode so classroom evidence is repeatable. */
-async function simulatedModel(board, state, permitted) {
+async function simulatedModel(request) {
   if (MODE === 'timeout') {
     await sleep(DEADLINE_MS * 4);
-    return { direction: permitted[0] ?? null, explanation: 'Late answer.' };
+    return { direction: request.permitted[0] ?? null, explanation: 'Late answer.' };
   }
   if (MODE === 'validation') {
     return { direction: 'up', explanation: 'Simulated invalid answer.' };
   }
-  // success: head towards the next uncollected treasure, otherwise the exit.
-  const target = board.treasures.find((t) => !state.collected.includes(t.id)) ?? board.exit;
+  // success: head towards the target, otherwise the first permitted direction.
+  const { position, target, permitted } = request;
+  if (!target) return { direction: permitted[0] ?? null, explanation: 'Simulated model: no target left.' };
   const distance = (x, y) => Math.abs(target.x - x) + Math.abs(target.y - y);
-  const here = distance(state.position.x, state.position.y);
-  const closer = permitted.find((d) => {
-    const { dx, dy } = DIRECTIONS[d];
-    return distance(state.position.x + dx, state.position.y + dy) < here;
-  });
+  const here = distance(position.x, position.y);
+  const closer = permitted.find((d) => distance(position.x + STEP[d].dx, position.y + STEP[d].dy) < here);
   const direction = closer ?? permitted[0] ?? null;
-  const goal = target === board.exit ? 'the exit' : 'the treasure';
-  return { direction, explanation: `Simulated model: ${direction} moves you closer to ${goal}.` };
+  return { direction, explanation: `Simulated model: ${direction} moves you closer to ${target.label}.` };
 }
 
-/** Runtime gate (W3.07): shape and legality only; explanation non-empty, at most 160 string units.
+/** Runtime gate (W3.07): shape and permission only; explanation non-empty, at most 160 string units.
  * Usefulness is a separate human judgement. */
 function validate(answer, permitted) {
   return answer !== null && typeof answer === 'object'
@@ -64,14 +82,13 @@ function validate(answer, permitted) {
     && typeof answer.explanation === 'string' && answer.explanation.length > 0 && answer.explanation.length <= MAX_EXPLANATION;
 }
 
-async function advise(board, state) {
-  const permitted = permittedDirections(board, state);
-  const answer = await Promise.race([simulatedModel(board, state, permitted), sleep(DEADLINE_MS).then(() => 'TIMEOUT')]);
-  if (answer !== 'TIMEOUT' && validate(answer, permitted)) {
+export async function advise(request) {
+  const answer = await Promise.race([simulatedModel(request), sleep(DEADLINE_MS).then(() => 'TIMEOUT')]);
+  if (answer !== 'TIMEOUT' && validate(answer, request.permitted)) {
     return { hint: { action: move(answer.direction), explanation: answer.explanation }, source: 'model' };
   }
   const why = answer === 'TIMEOUT' ? 'simulated model timed out' : 'simulated model answer failed validation';
-  const first = permitted[0] ?? null;
+  const first = request.permitted[0] ?? null;
   // No permitted direction: hint is null (nothing to advise).
   return { hint: first ? { action: move(first), explanation: `Fallback (${why}): ${first} is the first permitted direction in N, E, S, W order.` } : null, source: 'fallback' };
 }
@@ -101,15 +118,19 @@ const server = http.createServer(async (req, res) => {
     send(res, 400, { code: 'INVALID_REQUEST', message: 'Body must be JSON.' }, requestId);
     return;
   }
-  if (!body?.board || !body?.state?.position) {
-    send(res, 400, { code: 'INVALID_REQUEST', message: 'Expected { board, state, stateVersion }.' }, requestId);
+  const request = parseRequest(body);
+  if (!request) {
+    send(res, 400, { code: 'INVALID_REQUEST', message: 'Expected { permittedDirections, position, target, stateVersion }.' }, requestId);
     return;
   }
-  const result = await advise(body.board, body.state);
-  // Bounded metadata only: no board or state contents in the log.
+  const result = await advise(request);
+  // Bounded metadata only: no board, state or target contents in the log.
   console.log(JSON.stringify({ ts: new Date().toISOString(), requestId, mode: MODE, source: result.source,
-    direction: result.hint?.action.direction ?? null, stateVersion: body.stateVersion ?? null }));
+    direction: result.hint?.action.direction ?? null, stateVersion: request.stateVersion }));
   send(res, 200, result, requestId);
 });
 
-server.listen(PORT, '127.0.0.1', () => console.log(`Hint server (simulated model mode: ${MODE}) on http://127.0.0.1:${PORT}`));
+// Start listening only when run directly (node server.mjs). Tests import the functions without a port.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  server.listen(PORT, '127.0.0.1', () => console.log(`Hint server (simulated model mode: ${MODE}) on http://127.0.0.1:${PORT}`));
+}

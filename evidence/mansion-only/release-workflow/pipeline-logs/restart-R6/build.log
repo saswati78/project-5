@@ -1,0 +1,36 @@
+$ dotnet build Academy.slnx -c Release
+  Determining projects to restore...
+  Restored /tmp/w5b-705a8yqu/src/Rules/Rules.csproj (in 183 ms).
+  Restored /tmp/w5b-705a8yqu/src/Tests.Mansion/Tests.Mansion.csproj (in 184 ms).
+  Restored /tmp/w5b-705a8yqu/src/Rules.Mansion.Tests/Rules.Mansion.Tests.csproj (in 524 ms).
+  Restored /tmp/w5b-705a8yqu/src/Api/Api.csproj (in 524 ms).
+  Rules -> /tmp/w5b-705a8yqu/src/Rules/bin/Release/net10.0/Rules.dll
+  Tests.Mansion -> /tmp/w5b-705a8yqu/src/Tests.Mansion/bin/Release/net10.0/Tests.Mansion.dll
+  Rules.Mansion.Tests -> /tmp/w5b-705a8yqu/src/Rules.Mansion.Tests/bin/Release/net10.0/Rules.Mansion.Tests.dll
+  Api -> /tmp/w5b-705a8yqu/src/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.44
+
+exit 0
+$ dotnet build Academy.slnx -c Release
+  Determining projects to restore...
+  Restored /tmp/w5b-7c__lkds/src/Tests.Mansion/Tests.Mansion.csproj (in 211 ms).
+  Restored /tmp/w5b-7c__lkds/src/Rules/Rules.csproj (in 211 ms).
+  Restored /tmp/w5b-7c__lkds/src/Rules.Mansion.Tests/Rules.Mansion.Tests.csproj (in 512 ms).
+  Restored /tmp/w5b-7c__lkds/src/Api/Api.csproj (in 512 ms).
+  Rules -> /tmp/w5b-7c__lkds/src/Rules/bin/Release/net10.0/Rules.dll
+  Tests.Mansion -> /tmp/w5b-7c__lkds/src/Tests.Mansion/bin/Release/net10.0/Tests.Mansion.dll
+  Rules.Mansion.Tests -> /tmp/w5b-7c__lkds/src/Rules.Mansion.Tests/bin/Release/net10.0/Rules.Mansion.Tests.dll
+  Api -> /tmp/w5b-7c__lkds/src/Api/bin/Release/net10.0/Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.95
+
+exit 0

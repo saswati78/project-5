@@ -1,0 +1,14 @@
+source: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source
+build: dotnet build /tmp/w5b-bwivj03h/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/rehearse-timeout/build.log)
+migrate: Applied migrations: 20261010222958_InitialSessions / Database: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/rehearse-timeout/data/game.db
+hint server: simulated model mode 'timeout' on port 58567
+api: http://127.0.0.1:42895 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/rehearse-timeout/data/game.db)
+api: http://127.0.0.1:42895 (database /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/rehearse-timeout/data/game.db)
+  ok   mansion HTTP suite exit 0
+  ok   hint source as expected for the mode
+  ok   hint direction permitted at start
+  ok   hint did not change state
+  ok   browser checks exit 0
+  ok   stored envelope equal after restart
+PASS mansion rehearsal, hint mode timeout; summary /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/rehearse-timeout/rehearsal-mansion.json
+# mode timeout exit 0 at 2026-12-11T23:53:33+05:30

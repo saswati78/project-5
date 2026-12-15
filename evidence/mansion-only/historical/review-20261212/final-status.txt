@@ -1,0 +1,19 @@
+build exit=0  0 Warning(s)  0 Error(s) 
+rules tests exit=0 Passed! - Failed: 0, Passed: 34, Skipped: 0, Total: 34, Duration: 2 s - Rules.Mansion.Tests.dll (net10.0) 
+hint-service npm test exit=0 # pass 25 # fail 0 
+HTTP suite exit=0 PASS 25 FAIL 0 SKIP 0 (total 25)
+browser suite exit=0 PASS 20 FAIL 0 (total 20)
+generated-board screenshots exit=0 ALL VALUES AS EXPECTED
+classic-compat screenshots exit=0 ALL VALUES AS EXPECTED
+scratch API and hint stopped
+rehearsal success exit=0
+rehearsal validation exit=0
+rehearsal timeout exit=0
+legacy-row exit=0 PASS 9  FAIL 0
+retired-row exit=0 PASS mansion retired-row checks (11/11) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/retired
+hint-failure J4/J5 exit=0 PASS mansion hint failure checks (39/39) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/j4j5
+hint-contract J6 exit=0 PASS mansion hint contract checks (13/13) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/j6
+schema P4 exit=0 PASS mansion schema checks (11/11) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/p4
+restart R6 exit=0 PASS mansion restart check (16/16) session 3d54811d74d0485ba233c6e39c91ba74 evidence /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/r6
+telemetry R5 exit=0 PASS mansion telemetry; summary /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/r5/telemetry-mansion.json
+DONE

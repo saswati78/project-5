@@ -1,0 +1,11 @@
+# command: dotnet test Rules.Mansion.Tests/Rules.Mansion.Tests.csproj -c Release
+# date: 2026-12-11T23:51:26+05:30  HEAD: 9ff5455361791d8285165c3c1ad0ea84b858ad99
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Rules -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source/Rules/bin/Release/net10.0/Rules.dll
+  Rules.Mansion.Tests -> /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source/Rules.Mansion.Tests/bin/Release/net10.0/Rules.Mansion.Tests.dll
+Test run for /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source/Rules.Mansion.Tests/bin/Release/net10.0/Rules.Mansion.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 149 ms - Rules.Mansion.Tests.dll (net10.0)
+# exit: 0

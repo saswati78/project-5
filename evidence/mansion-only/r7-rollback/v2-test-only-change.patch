@@ -1,0 +1,13 @@
+diff --git a/Api/Program.cs b/Api/Program.cs
+index 46045ef..2d3f4ba 100644
+--- a/Api/Program.cs
++++ b/Api/Program.cs
+@@ -6,7 +6,7 @@ using Academy.Api;
+ //   dotnet Api.dll --migrate     explicit migration, then exit (the container init step)
+ 
+ // Release label compiled into the image and returned in X-Lab-Release (W5.08/W5.09 change it).
+-const string Release = "mansion-candidate"; // Haunted Mansion release label (P5 owned)
++const string Release = "mansion-candidate-r7-v2"; // Haunted Mansion release label (P5 owned)
+ 
+ var migrate = args.Contains("--migrate");
+ var builder = WebApplication.CreateBuilder(args.Where(a => a != "--migrate").ToArray());

@@ -1,0 +1,9 @@
+health release: mansion-candidate
+  ok   prior mansion session bf9d3307117c443191c8d98c347bbb76 equals the retained envelope
+  ok   board document: 200 and 25 cells (5 by 5)
+  ok   create 201
+  ok   East 200, x=1, y=4, 25 moves left
+  ok   GET agrees with East
+  ok   hint 200, direction is legal from (1,4) (north)
+  ok   hint did not change state
+PASS mansion functional check through http://127.0.0.1:40645 (record /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/mansion-only-release-01/checks/mansion-check-002.json)

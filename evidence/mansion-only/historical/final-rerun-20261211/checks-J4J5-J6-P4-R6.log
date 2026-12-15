@@ -1,0 +1,94 @@
+# J4J5 2026-12-12T00:02:08+05:30 HEAD 9ff5455361791d8285165c3c1ad0ea84b858ad99
+build: dotnet build /tmp/w5b-4gam4bot/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/J4J5/build.log)
+  ok   J4 setup: nothing listens on the hint port (service stopped)
+  ok   J4 hint with the service stopped -> 503
+  ok   J4 error code HINT_UNAVAILABLE
+  ok   J4 error carries a requestId
+  ok   J4 stored state unchanged by the failed hint
+  ok   J4 game still accepts a move east while the hint service is down
+  ok   J4 the move charged one move
+  ok   J4 browser: page shows the unavailable message, state unchanged, move accepted (exit 0)
+  ok   J5 setup: session at start (0,4), permitted only east
+  ok   J5 not JSON: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 not JSON: stored state unchanged
+  ok   J5 JSON array instead of an object: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 JSON array instead of an object: stored state unchanged
+  ok   J5 JSON string instead of an object: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 JSON string instead of an object: stored state unchanged
+  ok   J5 source is not model or fallback: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 source is not model or fallback: stored state unchanged
+  ok   J5 source missing: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 source missing: stored state unchanged
+  ok   J5 hint is a string, not an object: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 hint is a string, not an object: stored state unchanged
+  ok   J5 hint without action: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 hint without action: stored state unchanged
+  ok   J5 action type is not move: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 action type is not move: stored state unchanged
+  ok   J5 direction is a compass word not in permittedDirections (north: wall): service reached, 503 HINT_UNAVAILABLE
+  ok   J5 direction is a compass word not in permittedDirections (north: wall): stored state unchanged
+  ok   J5 direction is not a compass direction (up): service reached, 503 HINT_UNAVAILABLE
+  ok   J5 direction is not a compass direction (up): stored state unchanged
+  ok   J5 explanation empty: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 explanation empty: stored state unchanged
+  ok   J5 explanation longer than 160 characters: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 explanation longer than 160 characters: stored state unchanged
+  ok   J5 hint service answers HTTP 500: service reached, 503 HINT_UNAVAILABLE
+  ok   J5 hint service answers HTTP 500: stored state unchanged
+  ok   control: valid model hint east -> 200
+  ok   control: valid model hint east -> 200: stored state unchanged
+  ok   control: valid fallback with no hint -> 200
+  ok   control: valid fallback with no hint -> 200: stored state unchanged
+PASS mansion hint failure checks (39/39) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/J4J5
+# exit 0
+# J6 2026-12-12T00:02:21+05:30
+build: dotnet build /tmp/w5b-xqxx7_w5/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/J6/build.log)
+  ok   setup: session is at (3,1) without the key
+  ok   north (locked door, not permitted) -> 503
+  ok   north -> code HINT_UNAVAILABLE
+  ok   north: stored state unchanged
+  ok   east (wall at 4,1, not permitted) -> 503
+  ok   east: stored state unchanged
+  ok   south (permitted) -> 200
+  ok   south: hint direction is south
+  ok   south: a hint never moves the player
+  ok   request keys are exactly permittedDirections, position, target, stateVersion
+  ok   permittedDirections is exactly [south]
+  ok   position is (3,1)
+  ok   target is the key at (2,4)
+PASS mansion hint contract checks (13/13) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/J6
+# exit 0
+# P4 2026-12-12T00:02:30+05:30
+build: dotnet build /tmp/w5b-_y7rxexu/src/Academy.slnx -c Release (log: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/P4/build.log)
+  ok   migrations: same files on HEAD and base
+  ok   migrations: blob hashes identical to base (no new or changed migration)
+  ok   migrations: git diff vs base is empty
+  ok   mansion-5x5: a move east is accepted through the API (HTTP 200)
+  ok   tables: Sessions plus the EF Core migration tables only
+  ok   Sessions columns are exactly SessionId, BoardId, StateJson (TEXT, NOT NULL)
+  ok   SessionId is the primary key
+  ok   migration history is exactly InitialSessions
+  ok   one row, for mansion-5x5
+  ok   mansion row stores hasKey in StateJson (the Mansion fields use the same column)
+  ok   mansion-5x5: stored row sessionId matches the API session
+PASS mansion schema checks (11/11) workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/P4
+# exit 0
+# R6 2026-12-12T00:02:38+05:30
+  ok   run 1: move east returns 200
+  ok   run 1: move west returns 200
+  ok   run 1: move north returns 200
+  ok   run 1: state before stop has the key, one ghost and 19 moves left
+  ok   run 1: the move response equals the stored envelope
+  ok   run 1: stopping serve (SIGTERM) closes the port
+  ok   run 1: the database row carries the mansion board id
+  ok   run 2: a new serve process was started
+  ok   restart: GET of the original session returns 200
+  ok   restart: the whole envelope equals the envelope before the stop
+  ok   restart: hasKey, doorOpen, ghostsEncountered and score are equal
+  ok   restart: a move on the restored session returns 200
+  ok   restart: that move costs one move from the restored count (19 -> 18)
+  ok   new game creates a different session
+  ok   new game leaves the original session at the post-move state
+  ok   stopping serve (SIGTERM) closes the port
+PASS mansion restart check (16/16) session 367c45b3044547df95e6e27e92594498 evidence /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/final-rerun/R6
+# exit 0

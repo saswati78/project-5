@@ -71,6 +71,14 @@ public static partial class Plumbing
                 await Routes.Error(context, 500, "SAVE_FAILED", "The session could not be saved; confirmed state is unchanged.")
                     .ExecuteAsync(context);
             }
+            catch (RetiredBoardException retired) when (!context.Response.HasStarted)
+            {
+                var log = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Academy.Api.Errors");
+                log.LogWarning("Stored session uses retired board {BoardId} for {RequestId}", retired.BoardId, context.TraceIdentifier);
+                context.Response.Clear();
+                await Routes.Error(context, 410, "BOARD_RETIRED", "This session belongs to a board that is no longer played. It was not changed.")
+                    .ExecuteAsync(context);
+            }
             catch (Exception ex) when (!context.Response.HasStarted)
             {
                 var log = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Academy.Api.Errors");

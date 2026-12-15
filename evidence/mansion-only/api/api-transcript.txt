@@ -1,0 +1,163 @@
+# Haunted Mansion API transcript
+# base: http://127.0.0.1:5912
+# date: 2026-12-12T00:04:35+05:30
+
+=== 1. Create a Mansion session
+$ curl -s -i -X POST http://127.0.0.1:5912/api/sessions -H Content-Type: application/json -d {"boardId":"mansion-5x5"}
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:35 GMT
+Server: Kestrel
+Location: /api/sessions/9e2accff5ce14e4cb02d14f91356258b
+Transfer-Encoding: chunked
+X-Request-Id: req-3bce049e2c13
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"sessionId":"9e2accff5ce14e4cb02d14f91356258b","boardId":"mansion-5x5","state":{"position":{"x":0,"y":4},"movesRemaining":26,"score":0,"collected":[],"status":"playing","hasKey":false,"doorOpen":false,"ghostsEncountered":[]},"id":"9e2accff5ce14e4cb02d14f91356258b"}
+
+# sessionId used below: a65d0567ee0040888c0c42c01ee6fa82
+
+=== 2. Retrieve the session
+$ curl -s -i http://127.0.0.1:5912/api/sessions/a65d0567ee0040888c0c42c01ee6fa82
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:35 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-c5cd49a6d4d9
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"sessionId":"a65d0567ee0040888c0c42c01ee6fa82","boardId":"mansion-5x5","state":{"position":{"x":0,"y":4},"movesRemaining":26,"score":0,"collected":[],"status":"playing","hasKey":false,"doorOpen":false,"ghostsEncountered":[]},"id":"a65d0567ee0040888c0c42c01ee6fa82"}
+
+=== 3. Valid move (east)
+$ curl -s -i -X POST http://127.0.0.1:5912/api/sessions/a65d0567ee0040888c0c42c01ee6fa82/actions -H Content-Type: application/json -d {"type":"move","direction":"east"}
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:35 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-9bd806a8c9a0
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"sessionId":"a65d0567ee0040888c0c42c01ee6fa82","boardId":"mansion-5x5","state":{"position":{"x":1,"y":4},"movesRemaining":25,"score":0,"collected":[],"status":"playing","hasKey":false,"doorOpen":false,"ghostsEncountered":[]},"id":"a65d0567ee0040888c0c42c01ee6fa82"}
+
+=== 4. Invalid move (south from (1,4): off the bottom edge of the board)
+$ curl -s -i -X POST http://127.0.0.1:5912/api/sessions/a65d0567ee0040888c0c42c01ee6fa82/actions -H Content-Type: application/json -d {"type":"move","direction":"south"}
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:35 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-4abb09441e12
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"code":"ILLEGAL_ACTION","message":"Move rejected; confirmed state is unchanged.","requestId":"req-4abb09441e12"}
+
+=== 5. Malformed request body (unknown action type)
+$ curl -s -i -X POST http://127.0.0.1:5912/api/sessions/a65d0567ee0040888c0c42c01ee6fa82/actions -H Content-Type: application/json -d {"type":"jump","direction":"east"}
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:35 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-5a07cb01e351
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"code":"INVALID_REQUEST","message":"Expected { \u0022type\u0022: \u0022move\u0022, \u0022direction\u0022: \u0022north|east|south|west\u0022 }.","requestId":"req-5a07cb01e351"}
+
+=== 6. Hint request (game state unchanged)
+$ curl -s -i -X POST http://127.0.0.1:5912/api/sessions/a65d0567ee0040888c0c42c01ee6fa82/hint -H Content-Type: application/json -d {}
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:35 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-f728866f2d51
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"hint":{"action":{"type":"move","direction":"east"},"explanation":"Simulated model: east moves you closer to the key."},"source":"model","requestId":"req-f728866f2d51"}
+
+=== 7. Session after the hint (position and moves unchanged from step 3)
+$ curl -s -i http://127.0.0.1:5912/api/sessions/a65d0567ee0040888c0c42c01ee6fa82
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:35 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-2f57eca3ee25
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"sessionId":"a65d0567ee0040888c0c42c01ee6fa82","boardId":"mansion-5x5","state":{"position":{"x":1,"y":4},"movesRemaining":25,"score":0,"collected":[],"status":"playing","hasKey":false,"doorOpen":false,"ghostsEncountered":[]},"id":"a65d0567ee0040888c0c42c01ee6fa82"}
+
+=== 8. Locked door without the key (second session, state after six moves)
+$ curl -s -i -X POST http://127.0.0.1:5912/api/sessions/a30b98d910994021adb62d0dabb19776/actions -H Content-Type: application/json -d {"type":"move","direction":"north"}
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:36 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-ebacda7758a8
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"code":"DOOR_LOCKED","message":"Move rejected; confirmed state is unchanged.","requestId":"req-ebacda7758a8"}
+
+=== 9. Unknown session id
+$ curl -s -i http://127.0.0.1:5912/api/sessions/no-such-session
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:36 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-569d4a896188
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"code":"NOT_FOUND","message":"Session not found","requestId":"req-569d4a896188"}
+
+=== 10. Retired board id (reference): board document
+$ curl -s -i http://127.0.0.1:5912/api/boards/reference
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:36 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-b80d2c1dbe49
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"code":"NOT_FOUND","message":"Board not found","requestId":"req-b80d2c1dbe49"}
+
+=== 11. Retired board id (reference): create session
+$ curl -s -i -X POST http://127.0.0.1:5912/api/sessions -H Content-Type: application/json -d {"boardId":"reference"}
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:36 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-5e1af9795469
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"code":"NOT_FOUND","message":"Board not found","requestId":"req-5e1af9795469"}
+
+=== 12. Current board document (mansion-5x5)
+$ curl -s -i http://127.0.0.1:5912/api/boards/mansion-5x5
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 18:34:36 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+X-Request-Id: req-082bd8d1125c
+X-Lab-Release: mansion-candidate
+X-Lab-Environment: screenshot
+
+{"id":"mansion-5x5","name":"Haunted Mansion Mystery","width":5,"height":5,"start":{"x":0,"y":4},"walls":[{"x":1,"y":1},{"x":2,"y":0},{"x":2,"y":1},{"x":2,"y":2},{"x":0,"y":3},{"x":3,"y":4},{"x":4,"y":1}],"clues":[{"id":"clue-1","x":1,"y":0,"value":10},{"id":"clue-2","x":0,"y":2,"value":10},{"id":"clue-3","x":3,"y":3,"value":10}],"key":{"id":"key","x":2,"y":4,"value":5},"doors":[{"id":"door-1","x":3,"y":0}],"ghosts":[{"id":"ghost-a","x":2,"y":3,"penalty":{"moves":2,"score":5}},{"id":"ghost-b","x":4,"y":2,"penalty":{"moves":2,"score":5}}],"exit":{"x":4,"y":0},"initialMoves":26,"winBonusPerMove":1}
+

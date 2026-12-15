@@ -1,0 +1,17 @@
+hint image: localhost/academy-w5-hint:src-456307791e86 (reused (label matches the source hash)); contract tests in the image: # tests 25 / # pass 25 / # fail 0
+init container: localhost/academy-w5-api:mansion-candidate-802b199d42c8 --migrate (volume academy-w5-rel-d75882ba-data)
+  No pending migrations. Applied: 20261010222958_InitialSessions / Database: /data/game.db
+LOCAL RECONCILE (not Argo CD): Recreate on this machine
+configuration revision 75916cc374870257194e608120e58e0787fd607b; image localhost/academy-w5-api:mansion-candidate-r7-v2-c185e340bfa3
+runtime image ID 6510e43edf6ad9b9f722002984d60a9bb05bc40cc66377480bb7b57883e375fd; ready True; health release mansion-candidate-r7-v2
+deployment record: /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01/deployments/deployment-003.json
+== Haunted Mansion release check ==
+health release: mansion-candidate-r7-v2
+  ok   prior mansion session bb46908b63d445eca06b53671ec3c828 equals the retained envelope
+  ok   board document: 200 and 25 cells (5 by 5)
+  ok   create 201
+  ok   East 200, x=1, y=4, 25 moves left
+  ok   GET agrees with East
+  ok   hint 200, direction is legal from (1,4) (north)
+  ok   hint did not change state
+PASS mansion functional check through http://127.0.0.1:55439 (record /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01/checks/mansion-check-003.json)

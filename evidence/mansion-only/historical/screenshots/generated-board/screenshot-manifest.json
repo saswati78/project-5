@@ -1,0 +1,326 @@
+{
+  "base": "http://127.0.0.1:5940",
+  "sourceCommit": "9ff5455+uncommitted",
+  "generatedAt": "2026-12-12T14:01:34.162Z",
+  "boardKind": "generated (layout \"generated\", the default)",
+  "newGameArrangementHashes": [
+    "6f8342bf5df3db70",
+    "9c723729f14cb1cd",
+    "9b99a02b268556be"
+  ],
+  "unexpectedValues": [],
+  "images": [
+    {
+      "file": "G01-generated-new-game.png",
+      "description": "First New game: a generated 5x5 arrangement, detective at (0,4), 26 moves, score 0.",
+      "howCaptured": "Real click on New game.",
+      "criterion": "Generated board: start (0,4), budget 26, tiles drawn from the stored board",
+      "capturedAt": "2026-12-12T14:01:31.715Z",
+      "sourceCommit": "9ff5455+uncommitted",
+      "sessionId": "d61309f6f43746af9f55a177d03f2300",
+      "arrangementHash": "6f8342bf5df3db70",
+      "shownOnPage": {
+        "sessionId": "d61309f6f43746af9f55a177d03f2300",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "",
+        "outcome": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      },
+      "tilesMatchStoredBoard": true
+    },
+    {
+      "file": "G02-generated-second-new-game.png",
+      "description": "Second New game: a different arrangement from G01 (compare arrangementHash).",
+      "howCaptured": "Real click on New game again.",
+      "criterion": "Each New game is a new arrangement",
+      "capturedAt": "2026-12-12T14:01:32.084Z",
+      "sourceCommit": "9ff5455+uncommitted",
+      "sessionId": "3fe27e411c5f4aa49071c72e000258df",
+      "arrangementHash": "9c723729f14cb1cd",
+      "shownOnPage": {
+        "sessionId": "3fe27e411c5f4aa49071c72e000258df",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "",
+        "outcome": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      },
+      "tilesMatchStoredBoard": true
+    },
+    {
+      "file": "G03-generated-after-moves.png",
+      "description": "After three moves on the second generated game (directions the server accepted: north, north, north).",
+      "howCaptured": "Real clicks; each direction is tried in N, E, S, W order and the first one the server accepts is kept.",
+      "criterion": "Movement on a generated board; position, moves and score match the stored state",
+      "capturedAt": "2026-12-12T14:01:32.497Z",
+      "sourceCommit": "9ff5455+uncommitted",
+      "sessionId": "3fe27e411c5f4aa49071c72e000258df",
+      "arrangementHash": "9c723729f14cb1cd",
+      "shownOnPage": {
+        "sessionId": "3fe27e411c5f4aa49071c72e000258df",
+        "position": "(0,1)",
+        "movesLeft": "23",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "Moved north.",
+        "error": "",
+        "outcome": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 1
+        },
+        "movesRemaining": 23,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      },
+      "tilesMatchStoredBoard": true
+    },
+    {
+      "file": "G04-generated-after-refresh.png",
+      "description": "Browser refreshed on the second generated game: same session, same arrangement, same position.",
+      "howCaptured": "page.reload(); the page restores the remembered session from the server.",
+      "criterion": "Refresh restores the stored board and state",
+      "capturedAt": "2026-12-12T14:01:32.803Z",
+      "sourceCommit": "9ff5455+uncommitted",
+      "sessionId": "3fe27e411c5f4aa49071c72e000258df",
+      "arrangementHash": "9c723729f14cb1cd",
+      "shownOnPage": {
+        "sessionId": "3fe27e411c5f4aa49071c72e000258df",
+        "position": "(0,1)",
+        "movesLeft": "23",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "",
+        "outcome": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 1
+        },
+        "movesRemaining": 23,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      },
+      "tilesMatchStoredBoard": true
+    },
+    {
+      "file": "G05-generated-third-new-game.png",
+      "description": "Third New game: different from both earlier generated games (compare arrangementHash).",
+      "howCaptured": "Real click on New game.",
+      "criterion": "Restart creates a new arrangement",
+      "capturedAt": "2026-12-12T14:01:33.095Z",
+      "sourceCommit": "9ff5455+uncommitted",
+      "sessionId": "b042496d7b9d40b18f46f9ba6f1067e7",
+      "arrangementHash": "9b99a02b268556be",
+      "shownOnPage": {
+        "sessionId": "b042496d7b9d40b18f46f9ba6f1067e7",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "",
+        "outcome": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      },
+      "tilesMatchStoredBoard": true
+    },
+    {
+      "file": "G06-generated-load-first-game.png",
+      "description": "First generated game loaded by session ID: its original arrangement and start state come back.",
+      "howCaptured": "Session ID typed into the Load box and loaded (real clicks).",
+      "criterion": "Loading an existing session restores the exact arrangement",
+      "capturedAt": "2026-12-12T14:01:33.431Z",
+      "sourceCommit": "9ff5455+uncommitted",
+      "sessionId": "d61309f6f43746af9f55a177d03f2300",
+      "arrangementHash": "6f8342bf5df3db70",
+      "shownOnPage": {
+        "sessionId": "d61309f6f43746af9f55a177d03f2300",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "",
+        "outcome": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      },
+      "tilesMatchStoredBoard": true
+    },
+    {
+      "file": "G07-generated-hint.png",
+      "description": "Hint on the loaded generated game: moves and score unchanged.",
+      "howCaptured": "Real click on Get a hint.",
+      "criterion": "Hint works on a generated board and changes nothing",
+      "capturedAt": "2026-12-12T14:01:33.756Z",
+      "sourceCommit": "9ff5455+uncommitted",
+      "sessionId": "d61309f6f43746af9f55a177d03f2300",
+      "arrangementHash": "6f8342bf5df3db70",
+      "shownOnPage": {
+        "sessionId": "d61309f6f43746af9f55a177d03f2300",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "",
+        "outcome": "",
+        "hint": "Try east Simulated model: east moves you closer to the key."
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      },
+      "tilesMatchStoredBoard": true
+    },
+    {
+      "file": "G08-generated-refused-move.png",
+      "description": "Refused move south from (0,4) on the generated board: HTTP 409; nothing changed.",
+      "howCaptured": "Real click on South.",
+      "criterion": "Refused move rejected, state unchanged",
+      "capturedAt": "2026-12-12T14:01:34.107Z",
+      "sourceCommit": "9ff5455+uncommitted",
+      "sessionId": "d61309f6f43746af9f55a177d03f2300",
+      "arrangementHash": "6f8342bf5df3db70",
+      "shownOnPage": {
+        "sessionId": "d61309f6f43746af9f55a177d03f2300",
+        "position": "(0,4)",
+        "movesLeft": "26",
+        "score": "0",
+        "clues": "0 of 3",
+        "key": "Not found",
+        "door": "Locked",
+        "ghosts": "0 of 2",
+        "message": "",
+        "error": "A wall or the edge of the mansion blocks that way. No move used. (ILLEGAL_ACTION) Request req-6d16a38ffe6b.",
+        "outcome": "",
+        "hint": ""
+      },
+      "storedStatus": 200,
+      "storedState": {
+        "position": {
+          "x": 0,
+          "y": 4
+        },
+        "movesRemaining": 26,
+        "score": 0,
+        "collected": [],
+        "status": "playing",
+        "hasKey": false,
+        "doorOpen": false,
+        "ghostsEncountered": []
+      },
+      "tilesMatchStoredBoard": true
+    }
+  ]
+}

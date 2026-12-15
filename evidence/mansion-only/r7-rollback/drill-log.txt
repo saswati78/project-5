@@ -1,0 +1,27 @@
+2026-12-11T22:26:51 === stage 1 v1-initial: select and sync localhost/academy-w5-api:mansion-candidate-802b199d42c8
+2026-12-11T22:26:51 RUN select --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01 --image localhost/academy-w5-api:mansion-candidate-802b199d42c8
+2026-12-11T22:26:51 EXIT 0 (output in 1-v1-initial.select.log)
+2026-12-11T22:26:51 RUN sync --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01
+2026-12-11T22:27:09 EXIT 0 (output in 1-v1-initial.sync.log)
+2026-12-11T22:27:10 PASS: session created on v1, two moves recorded | release mansion-candidate | db 9e5b371ec2fd29b6433c001454d0b3ef9c518fc0f78573a6ae2e6b9884deaed1
+2026-12-11T22:27:10 === stage 2 v2-upgrade: select and sync localhost/academy-w5-api:mansion-candidate-r7-v2-c185e340bfa3
+2026-12-11T22:27:10 RUN select --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01 --image localhost/academy-w5-api:mansion-candidate-r7-v2-c185e340bfa3
+2026-12-11T22:27:10 EXIT 0 (output in 2-v2-upgrade.select.log)
+2026-12-11T22:27:10 RUN sync --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01
+2026-12-11T22:27:28 EXIT 0 (output in 2-v2-upgrade.sync.log)
+2026-12-11T22:27:28 PASS: same session, envelope equal to stage 1 | release mansion-candidate-r7-v2 | db 93ca921a596ad7378d4a5ce410a46b5279ffc84cf2fa8763b0d9a9c27b38d446
+2026-12-11T22:27:28 === stage 3 v1-rollback: select and sync localhost/academy-w5-api:mansion-candidate-802b199d42c8
+2026-12-11T22:27:28 RUN select --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01 --image localhost/academy-w5-api:mansion-candidate-802b199d42c8
+2026-12-11T22:27:29 EXIT 0 (output in 3-v1-rollback.select.log)
+2026-12-11T22:27:29 RUN sync --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01
+2026-12-11T22:27:47 EXIT 0 (output in 3-v1-rollback.sync.log)
+2026-12-11T22:27:47 PASS: same session, envelope equal to stage 1 | release mansion-candidate | db d04faa8aebf13f8b84e61184ead08b319627815ee4b8e2b794f4945e26eee385
+2026-12-11T22:27:47 === stage 4 v2-restore: select and sync localhost/academy-w5-api:mansion-candidate-r7-v2-c185e340bfa3
+2026-12-11T22:27:47 RUN select --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01 --image localhost/academy-w5-api:mansion-candidate-r7-v2-c185e340bfa3
+2026-12-11T22:27:47 EXIT 0 (output in 4-v2-restore.select.log)
+2026-12-11T22:27:47 RUN sync --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01
+2026-12-11T22:28:06 EXIT 0 (output in 4-v2-restore.sync.log)
+2026-12-11T22:28:06 PASS: same session, envelope equal to stage 1 | release mansion-candidate-r7-v2 | db 97640e1dc552f6b4379b2988dbc4382215eb67cc34562684457494a7d1864234
+2026-12-11T22:28:06 RUN stop --workspace /home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/r7-rollback-01
+2026-12-11T22:28:16 EXIT 0 (output in 5-stop.log)
+2026-12-11T22:28:16 DRILL PASS

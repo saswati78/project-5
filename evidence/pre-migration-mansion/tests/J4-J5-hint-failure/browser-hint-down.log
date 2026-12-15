@@ -1,0 +1,12 @@
+  ok   Get a hint: HTTP 503 from the API (got 503)
+  ok   Get a hint: code HINT_UNAVAILABLE (got HINT_UNAVAILABLE)
+  ok   error panel visible
+  ok   error panel shows "The hint service is unavailable. The game is unchanged."
+  ok   no hint panel shown
+  ok   stored state unchanged by the failed hint
+  ok   move east still accepted while the hint service is down (HTTP 200)
+  ok   the move charged one move (26 -> 25)
+  ok   no page errors or console errors other than the expected resource message
+PASS mansion hint service down in the browser (9/9)
+
+exit 0

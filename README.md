@@ -1,297 +1,164 @@
+# Haunted Mansion Mystery (5×5): technical README
 
-# Haunted Mansion Mystery (P5)
+Written for: developers, reviewers and the next learner who builds, runs or maintains this project.
 
-A browser-based 5×5 grid adventure game where a detective explores a haunted mansion, collects three clues and the mansion key, avoids ghosts, unlocks the door and reaches the exit before running out of moves.
+- Main P5 navigation (start here): [../README.md](../README.md)
+- Final status and limits: [docs/FINAL-ACCEPTANCE-REPORT.md](docs/FINAL-ACCEPTANCE-REPORT.md)
+- Evidence index (every test, with exit codes and log paths): [evidence/EVIDENCE-INDEX.md](evidence/EVIDENCE-INDEX.md)
+- Screenshots: [evidence/mansion-only/screenshots/current-20261214/](evidence/mansion-only/screenshots/current-20261214/) (index: [SCREENSHOT-INDEX.md](evidence/mansion-only/SCREENSHOT-INDEX.md))
 
-The rules, game state and validation run on the server using a C# rules engine and ASP.NET Core 10 API. SQLite stores game sessions. The browser sends player actions and displays the state confirmed by the server. A separate Node.js hint service recommends moves using only the legal actions supplied by the API.
+This repository holds one game: **Haunted Mansion Mystery**, a 5×5 board. The earlier 3×3 Treasure Hunt has been removed from the code. Its evidence is kept separately and labelled legacy.
 
-Every new game generates a randomized mansion layout. A solver checks that the generated board is solvable within the available move budget. A fixed Classic layout is also available for compatibility and automated testing.
+## What the game is
 
-## Requirements
+A detective starts at (0,4) on a 5×5 board. Collect three clues (10 points each) and the key (5 points), open the door, and reach the exit. Two ghosts cost 2 moves and 5 points each, once per ghost. The game starts with 26 moves; winning adds one point per move left. Rules are in `Rules/` and are the single source of truth.
 
-| **Tool** | **Version** | **Check** |
-|---|---|---|
-| .NET SDK | 10.0.x | `dotnet --version` |
-| Node.js | 22.x | `node --version` |
-| Python | 3.x | `python3 --version` |
-| Playwright | 1.61.0 | Installed in `checks/browser/` |
-| Chromium | Headless | Required for browser checks |
-| Podman | 5.7.0 | Required for the release wrapper |
+**Every New game is a new arrangement.** The clues, key, ghosts, locked door, exit and walls are placed at random. A board is kept only if the rules engine can solve it inside the move budget (the cheapest route costs 14–22 moves, ghost penalties included). A new game never repeats the layout of the game it replaces. The board is saved with its session, so a reloaded game keeps its arrangement. The approved fixed board is still available as `layout: "classic"` (used by the scripted tests). See [docs/API-CONTRACT-MANSION.md](docs/API-CONTRACT-MANSION.md) §3.
 
-## Game rules
+## Architecture
 
-| **Element / action** | **Effect** |
+```
+Browser page (Api/wwwroot/mansion.html, mansion.js)
+      │  HTTP/JSON: /api/sessions, /actions, /hint
+      ▼
+ASP.NET Core 10 minimal API (Api/)  ──►  SQLite (table Sessions; file set by GAME_DB)
+      │  calls the rules engine (Rules/) for every move, every board and every solve
+      │  sends only the legal directions to the hint service
+      ▼
+Hint service (hint-server/, Node)  — chooses one of the directions the API sent; holds no board or rules
+```
+
+- **Rules (`Rules/`):** C# is the single source of truth for movement, costs, ghosts, keys, the door, the exit and the score. The board generator (`MansionBoardGenerator.cs`) uses the same rules to solve each candidate board.
+- **API (`Api/`):** routes in `Routes.cs`; sessions in `GameDb.cs` (JSON `{board, state}` per row; older rows hold the bare state and are read as the classic board); board and hint plumbing in `Boards.cs` and `HintClient.cs`.
+- **Page (`Api/wwwroot/`):** draws each session's own board from the API response. The page does not compute rules.
+- **Hint service (`hint-server/server.mjs`):** `success` mode is a deterministic simulation, not a live model. It never changes game state. A reply that breaks the contract becomes HTTP 503 `HINT_UNAVAILABLE`.
+- **Storage:** one table, `Sessions(SessionId, BoardId, StateJson)`. Migration `20261010222958_InitialSessions` is the only migration.
+
+## Layout
+
+| Path | What it is |
 |---|---|
-| Starting position | (0,4) |
-| Initial move budget | 26 moves |
-| Collect a clue | +10 points |
-| Collect the key | +5 points |
-| Encounter a ghost | -5 points and 2 additional moves |
-| Remaining moves at victory | +1 point per move |
-| Locked door | Requires the mansion key |
-| Exit | Reach after collecting all three clues and the key |
+| `Rules/` | Mansion rules, board, board generator, board document (`Academy.Rules.Mansion`) |
+| `Rules.Mansion.Tests/` | 34 tests: rules U1–U25 and generator G1–G9 |
+| `Api/` | ASP.NET Core minimal API, EF Core 10 with SQLite, static page in `Api/wwwroot/` |
+| `Tests.Mansion/` | HTTP tests H1–H24 and J7 against a running API |
+| `hint-server/` | Node hint service and its contract tests (`npm test`) |
+| `checks/` | Python checks (rehearsal, legacy row, retired row, restart, schema, hint failure, hint contract, telemetry) |
+| `checks/browser/` | Playwright (Chromium) browser suite and screenshot scripts; `package.json` pins Playwright 1.61.0 |
+| `release/p5_release.py` | P5-owned release wrapper around the supplied `release.py` (read-only, not in this repository) |
+| `docs/` | Final acceptance report, API contract, test plan, checklist, planning (historical), acceptance report (superseded) |
+| `evidence/` | Results: `mansion-only/` (current), (legacy 3×3 record, removed 2026-12-14) (legacy, excluded), `pre-migration-mansion/` (historical) |
+| `Academy.slnx` | Solution file: the four .NET projects above |
+| `Containerfile` | Container recipe for the API (publish output is copied to `/app`) |
 
-Each ghost penalty applies only once. Revisiting an already encountered ghost does not apply the penalty again.
+## Prerequisites
 
-Invalid moves, including moves into walls, outside the board or through a locked path, are rejected without consuming a move.
+Versions used for the 2026-12-14 verification run:
 
-## Run the game
+- .NET SDK 10.0 (10.0.404)
+- Node.js 22 (22.22.1), for the hint service and browser checks
+- Python 3 (3.14.4), for the check scripts
+- Playwright 1.61.0 in `checks/browser/` (run `npm install` there). Browser binaries are needed for Playwright; the browser checks were run in headless Chromium
+- Podman 5.7.0 only for the release wrapper
 
-Run the commands from the `source` folder.
+## Build
 
-### 1. Build the project
+From this folder (`source/`):
 
-```bash
+```
 dotnet build Academy.slnx -c Release
 ```
 
-### 2. Start the hint service
+The build output goes to `bin/` and `obj/`, which Git ignores. The 2026-12-14 build reported 0 warnings and 0 errors for each project.
 
-Open a separate terminal:
+## Start the API
 
-```bash
+The API must be started from the `Api/` folder, because its content root is that folder. Starting it elsewhere gives a 404 page and a `WebRootPath was not found` warning in the log.
+
+```
+cd Api
+dotnet bin/Release/net10.0/Api.dll --migrate                 # once, for a new database
+STORE=sqlite GAME_DB=/path/to/game.db \
+  HINT_URL=http://127.0.0.1:5056 \
+  TRAINING_FAILURES=1 \
+  dotnet bin/Release/net10.0/Api.dll --urls http://127.0.0.1:5970
+```
+
+Use a new file for `GAME_DB` in tests. `TRAINING_FAILURES=1` enables the injected save failure used by test H14; leave it out for a normal run. `HINT_URL` defaults to `http://127.0.0.1:5056` if you omit it.
+
+The `--migrate` step runs once to create the schema, and the API then starts. The API built with `dotnet build` is in `Api/bin/Release/net10.0/`.
+
+## Start the hint service
+
+```
 cd hint-server
 HINT_MODE=success node server.mjs
 ```
 
-The hint service listens on port `5056` by default.
+It listens on `127.0.0.1` at port `HINT_PORT` (default `5056`). `HINT_MODE` is `success` (simulated model), `validation` or `timeout` (both give the fallback). Check it with `curl http://127.0.0.1:5056/healthz`; it returns `Healthy`.
 
-### 3. Start the API
+## Open the game
 
-Open another terminal:
-
-```bash
-cd Api
-```
-
-Run the database migration:
-
-```bash
-STORE=sqlite \
-GAME_DB=/tmp/haunted-mansion.db \
-dotnet bin/Release/net10.0/Api.dll --migrate
-```
-
-Start the API:
-
-```bash
-STORE=sqlite \
-GAME_DB=/tmp/haunted-mansion.db \
-HINT_URL=http://127.0.0.1:5056 \
-dotnet bin/Release/net10.0/Api.dll --urls http://127.0.0.1:5970
-```
-
-Keep both terminals running.
-
-### 4. Open the game in a browser
-
-Open:
-
-[http://127.0.0.1:5970/](http://127.0.0.1:5970/)
-
-Press `Ctrl+C` in the API and hint-service terminals to stop them.
-
-The SQLite database stores game sessions. Use a different absolute `GAME_DB` path for a fresh database. Use the same database path for migration and normal API startup.
-
-## Play
-
-- **New game** starts a new session with a randomized, solvable board.
-- Use the four direction buttons to move the detective.
-- Collect all three clues and the mansion key.
-- Avoid ghosts because encounters reduce points and consume additional moves.
-- Unlock the door and reach the exit to win.
-- **Get a hint** requests one permitted move. A hint never moves the detective.
-- **Load** restores an existing game session using its ID.
-- Refreshing the browser restores the current session and its board.
-- Invalid actions are rejected by the server.
-- The game ends when the detective wins or runs out of moves.
-
-## Project architecture
-
-The application uses a server-authoritative architecture. The browser handles presentation and user interaction, while the backend validates every game action.
-
-```text
-                    PLAYER
-                       |
-                       v
-              BROWSER GAME PAGE
-                HTML / CSS / JS
-                       |
-                       | HTTP / JSON
-                       v
-              ASP.NET CORE 10 API
-                       |
-             +---------+---------+
-             |                   |
-             v                   v
-       C# RULES ENGINE        SQLITE
-             |
-             | Supplies legal moves
-             v
-        NODE.JS HINT SERVICE
-             |
-             | Returns a permitted hint
-             v
-        ASP.NET CORE API
-             |
-             v
-       BROWSER DISPLAYS
-        UPDATED GAME STATE
-```
-
-### Main components
-
-| **Component** | **Responsibility** |
-|---|---|
-| Browser interface | Displays the board, controls and game status |
-| ASP.NET Core API | Handles requests, sessions and game actions |
-| C# rules engine | Validates moves, scoring, ghosts, keys and winning conditions |
-| Board generator | Creates randomized boards and checks solvability |
-| SQLite | Stores game sessions and their board arrangements |
-| Node.js hint service | Selects a hint from the legal moves supplied by the API |
-
-The C# rules engine is the single source of truth. The hint service does not maintain its own game state or independently decide which moves are legal.
+Open the API's root URL in a browser, for example `http://127.0.0.1:5970/`. Press **New game** for a new arrangement. The session ID appears in the **Session** box; paste one into **Load** to resume it. A refresh restores the last session.
 
 ## Run the tests
 
-Run commands from the `source` folder.
+Run these from `source/`:
 
-| **What** | **Command / test location** | **Recorded result** |
-|---|---|---|
-| Build | `dotnet build Academy.slnx -c Release` | 0 warnings, 0 errors |
-| Rules and generator tests | `Rules.Mansion.Tests/` | 34 passed |
-| HTTP/API tests | `Tests.Mansion/` | 25 passed |
-| Hint contract tests | `hint-server/` | 25 passed |
-| Browser tests | `checks/browser/` | 20 passed |
-| Rehearsal checks | `checks/` | See recorded evidence |
-
-See the [Evidence Index](source/evidence/EVIDENCE-INDEX.md) for recorded commands, logs, exit codes and test results.
-
-For exact test setup and execution instructions, see [source/README.md](source/README.md).
-
-## Randomized board generation
-
-- Every new game creates a randomized 5×5 layout.
-- The positions of clues, the key, ghosts, walls, door and exit can change.
-- The C# solver checks whether a generated board can be completed within the move budget.
-- Unsolvable candidates are rejected.
-- A new game does not reuse the immediately previous layout.
-- The generated board is stored with its session.
-- Refreshing or loading a session restores its original board.
-- A fixed Classic layout remains available for compatibility and automated tests.
-
-## Project layout
-
-```text
-source/
-│
-├── Api/
-│   ├── wwwroot/
-│   │   └── Browser game interface
-│   ├── Routes.cs
-│   ├── Program.cs
-│   ├── GameDb.cs
-│   ├── HintClient.cs
-│   ├── SqliteStore.cs
-│   └── Api.csproj
-│
-├── checks/
-│   ├── browser/
-│   ├── mansion_hint_contract_check.py
-│   ├── mansion_hint_failure_check.py
-│   ├── mansion_rehearse.py
-│   ├── mansion_restart_check.py
-│   ├── mansion_rollback_check.py
-│   ├── mansion_schema_check.py
-│   └── mansion_telemetry.py
-│
-├── docs/
-│   ├── ACCEPTANCE-REPORT.md
-│   ├── API-CONTRACT-MANSION.md
-│   ├── FINAL-ACCEPTANCE-REPORT.md
-│   ├── PLANNING.md
-│   ├── SUBMISSION-CHECKLIST.md
-│   └── TEST-PLAN-MANSION.md
-│
-├── evidence/
-│   ├── mansion-only/
-│   └── pre-migration-mansion/
-│
-├── hint-server/
-│   ├── server.mjs
-│   ├── package.json
-│   ├── Containerfile
-│   └── test/
-│
-├── release/
-│   └── p5_release.py
-│
-├── Rules/
-│   ├── Mansion5x5.cs
-│   ├── MansionBoardDocument.cs
-│   ├── MansionBoardGenerator.cs
-│   ├── MansionModels.cs
-│   └── MansionRules.cs
-│
-├── Rules.Mansion.Tests/
-│   ├── MansionGeneratorTests.cs
-│   └── MansionRulesTests.cs
-│
-├── Tests.Mansion/
-│   ├── FixtureSupport.cs
-│   └── Program.cs
-│
-├── .gitignore
-├── Academy.slnx
-├── Containerfile
-├── global.json
-└── README.md
+```
+dotnet test Rules.Mansion.Tests/Rules.Mansion.Tests.csproj -c Release   # rules and generator (34 tests)
+(cd hint-server && npm test)                                          # hint contract (25 tests)
 ```
 
-## Important project files
+HTTP suite (needs a running API started as above, with `TRAINING_FAILURES=1`):
 
-| **Path** | **Purpose** |
-|---|---|
-| `Api/` | ASP.NET Core API, session management and storage |
-| `Api/wwwroot/` | Browser game interface |
-| `Rules/` | C# rules, board models and randomized board generator |
-| `Rules.Mansion.Tests/` | Unit tests for rules and board generation |
-| `Tests.Mansion/` | HTTP/API integration tests |
-| `hint-server/` | Node.js hint service and contract tests |
-| `checks/` | Python verification and rehearsal scripts |
-| `checks/browser/` | Playwright browser tests |
-| `docs/` | Technical documentation and project reports |
-| `evidence/` | Test logs, verification records and screenshots |
-| `release/` | P5 release workflow wrapper |
-| `Academy.slnx` | .NET solution file |
-| `Containerfile` | Container build instructions |
+```
+BASE_URL=http://127.0.0.1:5970 TRAINING_FAILURES=1 dotnet run --project Tests.Mansion -c Release
+```
 
-## Evidence and documentation
+Browser suite (needs a running API and hint service):
 
-- [Technical README](source/README.md) — detailed setup, architecture and development instructions.
-- [API Contract](source/docs/API-CONTRACT-MANSION.md) — API endpoints and behaviour.
-- [Test Plan](source/docs/TEST-PLAN-MANSION.md) — testing strategy and coverage.
-- [Final Acceptance Report](source/docs/FINAL-ACCEPTANCE-REPORT.md) — project status and limitations.
-- [Submission Checklist](source/docs/SUBMISSION-CHECKLIST.md) — remaining course requirements.
-- [Evidence Index](source/evidence/EVIDENCE-INDEX.md) — recorded test evidence.
-- [Screenshot Index](source/evidence/mansion-only/SCREENSHOT-INDEX.md) — game screenshots.
-- [Reflection](reflection.md) — project reflection.
-- [Learner Manual](P5-Learner-Manual.docx) — course documentation.
+```
+(cd checks/browser && node mansion.mjs http://127.0.0.1:5970 success)
+```
 
-## Limits
+Rehearsal (starts its own API and hint service in a new workspace; choose `success`, `validation` or `timeout`):
 
-- The hint service uses a simulated model in `success` mode. It is not a live AI model.
-- Facilitator approval for Haunted Mansion as an alternative game is pending.
-- Human course requirements, including peer review, individual demonstrations and hint judgements, require separate completion.
-- Certain release and classroom-platform activities, including the full R7 rollback drill, container-level telemetry, Argo CD and classroom deployment, have not been completed.
+```
+python3 checks/mansion_rehearse.py --hint-mode success --workspace <new dir>
+```
 
-See the [Final Acceptance Report](source/docs/FINAL-ACCEPTANCE-REPORT.md) for the exact status of completed and pending requirements.
+Other checks, each in a new workspace: `checks/mansion_legacy_row_check.py`, `checks/mansion_retired_row_check.py`, `checks/mansion_hint_failure_check.py`, `checks/mansion_restart_check.py --port <free port>`, `checks/mansion_schema_check.py`, `checks/mansion_telemetry.py`. Their exact commands are in [evidence/EVIDENCE-INDEX.md](evidence/EVIDENCE-INDEX.md).
 
----
+Screenshot package: `node checks/browser/mansion-evidence-capture.mjs <baseUrl> <outDir>`.
 
-**Project:** Haunted Mansion Mystery  
-**Course:** Project 5 (P5)  
-**Board:** 5×5  
-**Backend:** ASP.NET Core 10 / C#  
-**Database:** SQLite  
-**Hint service:** Node.js
+## Development notes
+
+- Keep test databases and scratch output outside this repository. `*.db`, `bin/`, `obj/`, `publish/` and `node_modules/` are ignored by `.gitignore`. Use a new `GAME_DB` file for every test run.
+- Do not change the rules in `Rules/` to make a test pass. The rules tests and the generator's solver both use them.
+- The hint service must not contain board or rule logic. It chooses among the directions the API sends.
+- Evidence is written under `evidence/`. Superseded runs are in `evidence/mansion-only/historical/`; do not rewrite them. Add new runs in a new folder and link them from `evidence/EVIDENCE-INDEX.md`.
+
+## Hint service: how it fits
+
+The API computes the legal directions and the target. The hint service only picks one of those directions. Invalid or contract-breaking replies become a 503 `HINT_UNAVAILABLE`; the game state never changes because of a hint failure. Modes: `success` (model), `validation` and `timeout` (fallback).
+
+## Release (local Podman)
+
+The release wrapper runs the Mansion checks, builds the image and reconciles a local pod. It does not change the supplied `release.py` or `run.py`.
+
+Subcommands: `init`, `pipeline`, `select`, `sync`, `check`, `stop`. Run `python3 release/p5_release.py --help` for the arguments. The commands used in earlier runs are in [evidence/mansion-only/release-workflow/](evidence/mansion-only/release-workflow/) (historical; not re-run in 2026-12-14).
+
+Only local Podman was tested. The classroom Argo CD path, Git remote and Service were not run.
+
+## Retired boards
+
+A session stored under the old `reference` board returns 410 `BOARD_RETIRED`. It is not read as Mansion and is not changed. This is documented in [docs/API-CONTRACT-MANSION.md](docs/API-CONTRACT-MANSION.md).
+
+## Known limits
+
+- Container-level telemetry and the R7 rollback drill are not verified (see the final report).
+- Browser tests are headless Chromium only.
+- Hint `success` mode is simulated. It is not a live model.
+- The brief requires a facilitator-prepared adapter for an alternative game. **Mansion has not been approved by the facilitator.**
+- Git history still contains the 3×3 code. It was not rewritten.

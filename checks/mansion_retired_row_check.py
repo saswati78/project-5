@@ -109,6 +109,11 @@ def main():
         status, _, created = w.http("POST", f"{base}/api/sessions", {"boardId": "mansion-5x5"})
         check("POST /api/sessions boardId mansion-5x5 -> 201-style envelope", status == 201 and "sessionId" in created)
         sid = created["sessionId"]
+        # A retired row named as the previous game is ignored: the new Mansion game is still created.
+        status, _, _ = w.http("POST", f"{base}/api/sessions",
+                              {"boardId": "mansion-5x5", "previousSessionId": LEGACY_ID})
+        evidence["newGameWithRetiredPrevious"] = {"httpStatus": status}
+        check("a new Mansion game naming a retired row as previousSessionId -> 201", status == 201)
         status, _, moved = w.http("POST", f"{base}/api/sessions/{sid}/actions", {"type": "move", "direction": "east"})
         check("the same database still plays Mansion (east accepted)", status == 200)
 

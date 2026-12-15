@@ -120,7 +120,7 @@ def main():
 
     # Run 1: create, play to a state with a key and a ghost, record the envelope.
     proc1, base, _ = start_serve(src, ws, args.port, "serve-run1.log")
-    _, created = http("POST", base + "/api/sessions", {"boardId": "mansion-5x5"})
+    _, created = http("POST", base + "/api/sessions", {"boardId": "mansion-5x5", "layout": "classic"})
     sid = created["sessionId"]
     last = None
     for direction in ROUTE:

@@ -1,0 +1,448 @@
+{
+  "base": "http://127.0.0.1:5980",
+  "captured_at": "2026-12-13T19:06:20.705Z",
+  "screenshot_count": 24,
+  "expectations_failed": [],
+  "unexpected_console": [],
+  "entries": [
+    {
+      "file": "generated-board/01-initial-game-screen.png",
+      "folder": "generated-board",
+      "description": "Initial screen after loading the page, before any New game click (classic board preview).",
+      "how_captured": "Playwright chromium, page loaded at base URL, no clicks.",
+      "session_id": null,
+      "expected": {
+        "tiles": 25,
+        "position": "- (no game yet)",
+        "moveControls": "disabled"
+      },
+      "actual": {
+        "tiles": 25,
+        "position": "-",
+        "moveControls": "disabled"
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "generated-board/02-generated-board-1.png",
+      "folder": "generated-board",
+      "description": "Generated board 1 after a real New game click. Arrangement differs from the other generated boards in this run.",
+      "how_captured": "Clicked #new-game; response parsed from POST /api/sessions.",
+      "session_id": "af51e85a201e48a0af5edcb7f96ccfa9",
+      "expected": {
+        "position": "(0,4)",
+        "walls": "5-8",
+        "clues": 3,
+        "ghosts": 2
+      },
+      "actual": {
+        "position": "(0,4)",
+        "walls": 8,
+        "clues": 3,
+        "ghosts": 2
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "generated-board/03-generated-board-2.png",
+      "folder": "generated-board",
+      "description": "Generated board 2 after a real New game click. Arrangement differs from the other generated boards in this run.",
+      "how_captured": "Clicked #new-game; response parsed from POST /api/sessions.",
+      "session_id": "92b050c2d098442d9648d9fa07fd2741",
+      "expected": {
+        "position": "(0,4)",
+        "walls": "5-8",
+        "clues": 3,
+        "ghosts": 2
+      },
+      "actual": {
+        "position": "(0,4)",
+        "walls": 5,
+        "clues": 3,
+        "ghosts": 2
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "generated-board/04-generated-board-3.png",
+      "folder": "generated-board",
+      "description": "Generated board 3 after a real New game click. Arrangement differs from the other generated boards in this run.",
+      "how_captured": "Clicked #new-game; response parsed from POST /api/sessions.",
+      "session_id": "7802fd2bd6af4062aff04b132a492f18",
+      "expected": {
+        "position": "(0,4)",
+        "walls": "5-8",
+        "clues": 3,
+        "ghosts": 2
+      },
+      "actual": {
+        "position": "(0,4)",
+        "walls": 5,
+        "clues": 3,
+        "ghosts": 2
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "generated-board/05-generated-board-position-and-stats.png",
+      "folder": "generated-board",
+      "description": "Generated board 3 after one legal move (north). Shows position, moves and score; the values match the API session state.",
+      "how_captured": "Clicked direction buttons until the server accepted a move.",
+      "session_id": "7802fd2bd6af4062aff04b132a492f18",
+      "expected": {
+        "position": "(0,3)",
+        "moves": 25,
+        "score": 10
+      },
+      "actual": {
+        "position": "(0,3)",
+        "moves": 25,
+        "score": 10
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "gameplay/06-player-movement-east.png",
+      "folder": "gameplay",
+      "description": "Classic board: first move east (movement).",
+      "how_captured": "Real clicks on the direction buttons; values read from the page.",
+      "session_id": "8e6f82f050c7458c93ccd2e566b43e49",
+      "expected": {
+        "moves": 25,
+        "score": 0
+      },
+      "actual": {
+        "moves": 25,
+        "score": 0,
+        "message": "Moved east."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "scoring/07-key-collected.png",
+      "folder": "scoring",
+      "description": "Key collected: score +5.",
+      "how_captured": "Real clicks on the direction buttons; values read from the page.",
+      "session_id": "8e6f82f050c7458c93ccd2e566b43e49",
+      "expected": {
+        "moves": 24,
+        "score": 5
+      },
+      "actual": {
+        "moves": 24,
+        "score": 5,
+        "message": "Moved east. Key collected (+5 score)."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "scoring/08-clue-collected.png",
+      "folder": "scoring",
+      "description": "Clue 2 collected: score +10 (total 15 with key).",
+      "how_captured": "Real clicks on the direction buttons; values read from the page.",
+      "session_id": "8e6f82f050c7458c93ccd2e566b43e49",
+      "expected": {
+        "moves": 20,
+        "score": 15
+      },
+      "actual": {
+        "moves": 20,
+        "score": 15,
+        "message": "Moved west. Clue found (+10 score)."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "gameplay/09-ghost-encounter-penalty.png",
+      "folder": "gameplay",
+      "description": "Ghost A first encounter: -5 score and 2 extra moves (ghost penalty).",
+      "how_captured": "Real clicks on the direction buttons; values read from the page.",
+      "session_id": "8e6f82f050c7458c93ccd2e566b43e49",
+      "expected": {
+        "moves": 9,
+        "score": 20
+      },
+      "actual": {
+        "moves": 9,
+        "score": 20,
+        "message": "Moved east. A ghost! 2 moves and 5 score lost."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "scoring/10-clue-3-after-ghost.png",
+      "folder": "scoring",
+      "description": "Clue 3 collected after the ghost penalty: score 30.",
+      "how_captured": "Real clicks on the direction buttons; values read from the page.",
+      "session_id": "8e6f82f050c7458c93ccd2e566b43e49",
+      "expected": {
+        "moves": 8,
+        "score": 30
+      },
+      "actual": {
+        "moves": 8,
+        "score": 30,
+        "message": "Moved east. Clue found (+10 score)."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "game-completion/11-game-won.png",
+      "folder": "game-completion",
+      "description": "Escape: win panel, final score 34 with 4 moves left (win bonus).",
+      "how_captured": "Real clicks on the direction buttons; values read from the page.",
+      "session_id": "8e6f82f050c7458c93ccd2e566b43e49",
+      "expected": {
+        "moves": 4,
+        "score": 34
+      },
+      "actual": {
+        "moves": 4,
+        "score": 34,
+        "message": "You reached the exit with all three clues and the key."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "game-completion/12-game-won-controls-disabled.png",
+      "folder": "game-completion",
+      "description": "Win panel after escape, with the move controls and hint disabled.",
+      "how_captured": "Final classic route step by real clicks.",
+      "session_id": "8e6f82f050c7458c93ccd2e566b43e49",
+      "expected": {
+        "status": "won",
+        "score": 34,
+        "moves": 4,
+        "controls": "disabled"
+      },
+      "actual": {
+        "status": "won",
+        "score": 34,
+        "moves": 4,
+        "controls": "disabled"
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "gameplay/13-ghost-a-penalty-before-door.png",
+      "folder": "gameplay",
+      "description": "Classic board after ghost A penalty (-5 score, -2 extra moves) and clue 3, with the locked door ahead and the key not yet collected.",
+      "how_captured": "Real clicks; values read from the page.",
+      "session_id": "d397e7c5405d435fbc5ecb14396fc49f",
+      "expected": {
+        "moves": 18,
+        "score": 5
+      },
+      "actual": null,
+      "result": "PASS"
+    },
+    {
+      "file": "gameplay/14-locked-door-rejected.png",
+      "folder": "gameplay",
+      "description": "Locked door refused without the key: error shown, moves and score unchanged.",
+      "how_captured": "Real click north into the locked door.",
+      "session_id": "d397e7c5405d435fbc5ecb14396fc49f",
+      "expected": {
+        "status": 409,
+        "moves": 18,
+        "score": 5
+      },
+      "actual": {
+        "status": 409,
+        "moves": 18,
+        "score": 5,
+        "error": "The door is locked. Find the key first. No move used. (DOOR_LOCKED) Request req-47053dea4fa8."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "gameplay/15-invalid-move-wall-rejected.png",
+      "folder": "gameplay",
+      "description": "Move north from the start into a wall: refused, error shown, moves 26 and score 0 unchanged.",
+      "how_captured": "Real click north on the start tile.",
+      "session_id": "daee74e8e339416e91cbf7e14d82f0ae",
+      "expected": {
+        "status": 409,
+        "moves": 26,
+        "score": 0
+      },
+      "actual": {
+        "status": 409,
+        "moves": 26,
+        "score": 0,
+        "error": "A wall or the edge of the mansion blocks that way. No move used. (ILLEGAL_ACTION) Request req-b44ef31bdfb4."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "gameplay/16-invalid-move-edge-rejected.png",
+      "folder": "gameplay",
+      "description": "Move south from the start (off the board): refused, nothing changes.",
+      "how_captured": "Real click south on the start tile.",
+      "session_id": "daee74e8e339416e91cbf7e14d82f0ae",
+      "expected": {
+        "status": 409,
+        "moves": 26
+      },
+      "actual": {
+        "status": 409,
+        "moves": 26
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "hint-service/17-hint-service-response.png",
+      "folder": "hint-service",
+      "description": "Get a hint on the start tile: simulated hint shown; moves and score unchanged. Hint service in success mode is simulated, not a real AI model.",
+      "how_captured": "Real click on Get a hint.",
+      "session_id": "daee74e8e339416e91cbf7e14d82f0ae",
+      "expected": {
+        "moves": 26,
+        "score": 0,
+        "hint": "legal direction, simulated"
+      },
+      "actual": {
+        "moves": 26,
+        "score": 0,
+        "hint": "Try east Simulated model: east moves you closer to the key."
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "game-completion/18-game-over.png",
+      "folder": "game-completion",
+      "description": "Game over after the 26-move budget is used up: failure panel, controls disabled.",
+      "how_captured": "26 real clicks alternating east and west from the start (each is a legal one-step move).",
+      "session_id": "c4531f52a4c04d8d99aeeea75c001f97",
+      "expected": {
+        "status": "lost",
+        "moves": 0,
+        "score": 0,
+        "controls": "disabled"
+      },
+      "actual": {
+        "status": "lost",
+        "moves": 0,
+        "score": 0,
+        "controls": "disabled"
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "game-completion/19-new-game-after-game-over.png",
+      "folder": "game-completion",
+      "description": "New game after game over: new session, starting state, controls enabled.",
+      "how_captured": "Refreshed the page (no session carried over) and clicked New game.",
+      "session_id": "df598639e12544f2bde44f2efa3941f2",
+      "expected": {
+        "position": "(0,4)",
+        "moves": 26,
+        "score": 0
+      },
+      "actual": {
+        "position": "(0,4)",
+        "moves": 26,
+        "score": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "api/20-api-session-response-generated-board.png",
+      "folder": "api",
+      "description": "Actual GET /api/sessions/{id} response for generated board 1: state and board fields.",
+      "how_captured": "Browser navigated to the endpoint; screenshot of the JSON the server returned.",
+      "session_id": "af51e85a201e48a0af5edcb7f96ccfa9",
+      "expected": {
+        "http": 200,
+        "hasBoard": true,
+        "start": "(0,4)"
+      },
+      "actual": {
+        "http": 200,
+        "hasBoard": true,
+        "start": "(0,4)"
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "api/21-api-error-response-not-found.png",
+      "folder": "api",
+      "description": "Actual error response for an unknown session ID: NOT_FOUND with request ID.",
+      "how_captured": "Browser navigated to GET /api/sessions/no-such-session-0001; screenshot of the JSON.",
+      "session_id": "no-such-session-0001",
+      "expected": {
+        "code": "NOT_FOUND"
+      },
+      "actual": {
+        "code": "NOT_FOUND"
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "persistence/22-refresh-restores-generated-board.png",
+      "folder": "persistence",
+      "description": "Generated board 3 loaded again after a page reload: same arrangement, moves and score as before.",
+      "how_captured": "Page reloaded, session ID loaded through the page.",
+      "session_id": "7802fd2bd6af4062aff04b132a492f18",
+      "expected": {
+        "fingerprint": "same as board 3",
+        "moves": 25
+      },
+      "actual": {
+        "fingerprint": "same",
+        "moves": 25
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "persistence/23-load-earlier-session-restores-board.png",
+      "folder": "persistence",
+      "description": "Loading generated board 1 (an earlier session, after boards 2 and 3 were created): its original arrangement is restored.",
+      "how_captured": "Typed the session ID into the page and clicked Load.",
+      "session_id": "af51e85a201e48a0af5edcb7f96ccfa9",
+      "expected": {
+        "fingerprint": "board 1 original"
+      },
+      "actual": {
+        "fingerprint": "board 1 original"
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "persistence/24-win-state-restored-after-reload.png",
+      "folder": "persistence",
+      "description": "Won classic session reloaded: win state, score 34 and disabled controls restored from the server.",
+      "how_captured": "Loaded session A (won) through the page.",
+      "session_id": "8e6f82f050c7458c93ccd2e566b43e49",
+      "expected": {
+        "score": 34,
+        "status": "won"
+      },
+      "actual": {
+        "score": 34,
+        "outcome": "You escaped the mansion! Final score 34, with 4 moves to spa"
+      },
+      "result": "PASS"
+    },
+    {
+      "file": "not-captured/api-create-unknown-layout.txt",
+      "folder": "not-captured",
+      "description": "Create session with an unknown layout returns 400 (API test).",
+      "how_captured": "NOT CAPTURED as a screenshot: the browser page cannot send a POST with a custom body. The response is covered by the API verifier (verify_api, logs in work/e2e-20261213).",
+      "session_id": null,
+      "expected": null,
+      "actual": null,
+      "result": "NOT CAPTURED"
+    },
+    {
+      "file": "not-captured/hint-service-direct.txt",
+      "folder": "not-captured",
+      "description": "Hint service direct response (POST /api/hint on port 5056).",
+      "how_captured": "NOT CAPTURED as a screenshot: the hint service only accepts POST from the API. Hint responses are shown in 17-hint-service-response.png (through the page).",
+      "session_id": null,
+      "expected": null,
+      "actual": null,
+      "result": "NOT CAPTURED"
+    }
+  ]
+}

@@ -20,7 +20,7 @@ const ERROR_TEXT = {
   HINT_UNAVAILABLE: 'The hint service is unavailable. The game is unchanged.',
 };
 
-let board = null;      // board document from GET /api/boards/mansion-5x5
+let board = null;      // board of the current game: the board document the server sent with the session
 let confirmed = null;  // last envelope the server confirmed
 let busy = false;
 
@@ -235,6 +235,8 @@ function renderOutcome(s) {
 }
 
 function render() {
+  // Each game has its own arrangement. The board always comes from the session the server confirmed.
+  if (confirmed?.board) board = confirmed.board;
   const s = confirmed?.state ?? null;
   renderBoard(s);
   renderStats(s);
@@ -279,10 +281,11 @@ async function perform(work, describe) {
   }
 }
 
-/** Starts a session on the mansion board. */
+/** Starts a new generated game. The server never repeats the layout of the game it is replacing. */
 function createGame() {
+  const previousSessionId = confirmed?.boardId === BOARD_ID ? confirmed.sessionId : undefined;
   return perform(async () => {
-    const env = await request('/api/sessions', { boardId: BOARD_ID });
+    const env = await request('/api/sessions', { boardId: BOARD_ID, previousSessionId });
     return env;
   }, null);
 }
@@ -339,7 +342,8 @@ for (const button of document.querySelectorAll('[data-direction]')) {
   });
 }
 
-// Show the loading message until the board document arrives.
+// Until a game is confirmed, the page shows the approved reference board from GET /api/boards/{id}. A new game
+// (or a loaded game) replaces it with that game's own board from the server.
 request(`/api/boards/${BOARD_ID}`)
   .then((b) => {
     board = b;

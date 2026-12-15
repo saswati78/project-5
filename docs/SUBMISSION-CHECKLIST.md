@@ -30,13 +30,17 @@ Written for: the learner completing the submission. Blank fields are for you to 
 
 ## Technical checks (done locally; see acceptance report)
 
-- [x] Rules U1–U25: 25/25 (`evidence/mansion-only/rules-and-hint/`)
-- [x] HTTP suite: 17/17 in each hint mode (`evidence/mansion-only/rehearsal-*/`)
-- [x] Browser suite: 18/18 in each hint mode, headless Chromium only
+Results from the 2026-12-14 pass: [evidence/mansion-only/final-verification-20261214/status.txt](../evidence/mansion-only/final-verification-20261214/status.txt). Each line has a timestamp and an exit code.
+
+- [x] Rules U1–U25 and generator G1–G9: 34/34 (exit 0)
+- [x] HTTP suite H1–H24, J7: 25/25 (exit 0)
+- [x] Independent API verifier, 25 boards: 184/184 checks (exit 0)
+- [x] Browser: real-click verifier 43/43; browser suite 20/20 (headless Chromium only)
 - [x] Hint service contract: 25/25
 - [x] Hint failure checks J4/J5: 39/39; J6: 13/13
-- [x] Schema P4: 11/11; retired row: 10/10; restart R6: 16/16
-- [x] Release pipeline, select, sync, check, stop in an isolated local workspace
+- [x] Schema P4: 11/11; retired row: 11/11; legacy row: 9/9; restart R6: 16/16
+- [x] Rehearsal in three hint modes: `passed: true` each (exit 0)
+- [ ] Release pipeline, select, sync, check, stop: last run 2026-12-11 (historical; not re-run on 2026-12-14)
 - [ ] R5 telemetry in the release container (not verified; source-run only)
 - [ ] R7 known-good rollback (NOT RUN; needs approval)
 

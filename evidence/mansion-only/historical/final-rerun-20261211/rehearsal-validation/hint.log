@@ -1,0 +1,20 @@
+Hint server (simulated model mode: validation) on http://127.0.0.1:50649
+{"ts":"2026-12-11T18:22:28.050Z","requestId":"req-0a9f205be1fd","mode":"validation","source":"fallback","direction":null,"stateVersion":22}
+{"ts":"2026-12-11T18:22:28.278Z","requestId":"req-7d2301e188fd","mode":"validation","source":"fallback","direction":null,"stateVersion":26}
+{"ts":"2026-12-11T18:22:28.314Z","requestId":"req-d2d545586106","mode":"validation","source":"fallback","direction":"east","stateVersion":0}
+{"ts":"2026-12-11T18:22:39.458Z","requestId":"req-57310bdd49cd","mode":"validation","source":"fallback","direction":"east","stateVersion":0}
+{"ts":"2026-12-11T18:22:41.694Z","requestId":"req-0b9f8bf74539","mode":"validation","source":"fallback","direction":null,"stateVersion":22}
+{"ts":"2026-12-11T18:22:43.820Z","requestId":"req-80ceeb202178","mode":"validation","source":"fallback","direction":"east","stateVersion":0}
+{"ts":"2026-12-11T18:22:43.952Z","requestId":"req-a7937020ab01","mode":"validation","source":"fallback","direction":"north","stateVersion":1}
+{"ts":"2026-12-11T18:22:44.088Z","requestId":"req-ff60d5827d81","mode":"validation","source":"fallback","direction":"north","stateVersion":2}
+{"ts":"2026-12-11T18:22:44.274Z","requestId":"req-a39670b6b9cf","mode":"validation","source":"fallback","direction":"south","stateVersion":3}
+{"ts":"2026-12-11T18:22:44.401Z","requestId":"req-83ff6b3270d6","mode":"validation","source":"fallback","direction":"north","stateVersion":4}
+{"ts":"2026-12-11T18:22:44.537Z","requestId":"req-ba1225f717dd","mode":"validation","source":"fallback","direction":"south","stateVersion":5}
+{"ts":"2026-12-11T18:22:44.657Z","requestId":"req-46ed03900698","mode":"validation","source":"fallback","direction":"north","stateVersion":6}
+{"ts":"2026-12-11T18:22:44.785Z","requestId":"req-56a38855ebb3","mode":"validation","source":"fallback","direction":"south","stateVersion":7}
+{"ts":"2026-12-11T18:22:44.902Z","requestId":"req-e6fc8531ee82","mode":"validation","source":"fallback","direction":"north","stateVersion":8}
+{"ts":"2026-12-11T18:22:45.036Z","requestId":"req-30cf491e002d","mode":"validation","source":"fallback","direction":"south","stateVersion":9}
+{"ts":"2026-12-11T18:22:45.168Z","requestId":"req-c4265f004327","mode":"validation","source":"fallback","direction":"north","stateVersion":10}
+{"ts":"2026-12-11T18:22:45.304Z","requestId":"req-0148b04771a6","mode":"validation","source":"fallback","direction":"south","stateVersion":11}
+{"ts":"2026-12-11T18:22:45.435Z","requestId":"req-fe1aee117f9b","mode":"validation","source":"fallback","direction":"north","stateVersion":12}
+{"ts":"2026-12-11T18:22:45.568Z","requestId":"req-4f7c2f228605","mode":"validation","source":"fallback","direction":"south","stateVersion":13}

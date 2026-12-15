@@ -1,12 +1,16 @@
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
+using Academy.Rules.Mansion;
 using static FixtureSupport;
 
-// Haunted Mansion HTTP tests H1-H16 (docs/TEST-PLAN-MANSION.md §2).
-// Written BEFORE the mansion API exists. Each test runs on its own, so one failure does not hide the others.
-// Route letters: N, S, E, W. Official winning route (20 actions, ghost A once, ghost B untouched):
+// Haunted Mansion HTTP tests H1-H16 (docs/TEST-PLAN-MANSION.md §2) and H17-H24 (generated boards).
+// Each test runs on its own, so one failure does not hide the others.
+// Route letters: N, S, E, W. Official winning route on the classic board (20 actions, ghost A once, ghost B untouched):
 //   E E W N N W N N E W S S E S E E N N N E
+// The scripted tests use layout "classic" (the approved fixed board), so their routes stay valid.
+// H17-H24 use the default layout "generated": every new game gets its own random arrangement.
 
 var client = CreateClient();
 var results = new List<(string Id, string Outcome, string Note)>();
@@ -41,13 +45,31 @@ static string Dir(char c) => c switch
     _ => throw new ArgumentException($"unknown letter {c}"),
 };
 
+// A session on the classic (fixed) board, for the scripted-route tests.
 async Task<(string Id, JsonNode Envelope)> NewMansion()
 {
-    var created = await client.PostAsJsonAsync("/api/sessions", new { boardId = "mansion-5x5" });
+    var created = await client.PostAsJsonAsync("/api/sessions", new { boardId = "mansion-5x5", layout = "classic" });
     Check((int)created.StatusCode == 201, "create mansion session returns 201");
     var env = await ReadJsonAsync(created);
     return (env["sessionId"]!.GetValue<string>(), env);
 }
+
+// A new generated game (the default layout): its own random arrangement.
+async Task<(string Id, JsonNode Envelope)> NewGenerated()
+{
+    var created = await client.PostAsJsonAsync("/api/sessions", new { boardId = "mansion-5x5" });
+    Check((int)created.StatusCode == 201, "create generated mansion session returns 201");
+    var env = await ReadJsonAsync(created);
+    return (env["sessionId"]!.GetValue<string>(), env);
+}
+
+static MansionBoard ToBoard(JsonNode board) =>
+    (JsonSerializer.Deserialize<MansionBoardDocument>(board.ToJsonString(), new JsonSerializerOptions(JsonSerializerDefaults.Web))
+        ?? throw new InvalidOperationException("Check failed: board document was empty")).ToBoard();
+
+static MansionState ToState(JsonNode state) =>
+    JsonSerializer.Deserialize<MansionState>(state.ToJsonString(), new JsonSerializerOptions(JsonSerializerDefaults.Web))
+    ?? throw new InvalidOperationException("Check failed: state was empty");
 
 // Sends each letter; every step must return 200. Returns the last confirmed envelope.
 async Task<JsonNode> Play(string id, string letters)
@@ -316,8 +338,153 @@ await Run("J7", "hint after a finished mansion game is null with source fallback
     Check(JsonNode.DeepEquals(lostEnvelope, await GetSessionAsync(client, lost)), "the lost state is unchanged by the hint");
 });
 
+// ---- H17 -----------------------------------------------------------------------------------------
+// Generated boards: several new games give several different arrangements.
+var generatedBoards = new List<(string Id, JsonNode Board)>();
+await Run("H17", "eight new games each get a different board arrangement", async () =>
+{
+    for (var i = 0; i < 8; i++)
+    {
+        var (id, env) = await NewGenerated();
+        generatedBoards.Add((id, env["board"]!));
+    }
+    var distinct = generatedBoards.Select(b => b.Board.ToJsonString()).Distinct().Count();
+    Check(distinct == generatedBoards.Count, $"{generatedBoards.Count} games, {distinct} different boards");
+    Check(generatedBoards.All(b => b.Board["start"]!["x"]!.GetValue<int>() == 0 && b.Board["start"]!["y"]!.GetValue<int>() == 4),
+        "every generated board starts at (0,4)");
+});
+
+// ---- H18 -----------------------------------------------------------------------------------------
+// Every generated board is valid and solvable within the budget. The solver is the rules engine; the route is
+// then played through HTTP, one action at a time.
+await Run("H18", "every generated board is valid, and its cheapest route wins through HTTP within the budget", async () =>
+{
+    Check(generatedBoards.Count > 0, "H17 produced generated boards");
+    foreach (var (id, board) in generatedBoards.Take(5))
+    {
+        var parsed = ToBoard(board);
+        Check(MansionBoardGenerator.Problems(parsed).Count == 0, $"{id[..8]}: structurally valid");
+        var solution = MansionBoardGenerator.Solve(parsed);
+        Check(solution is not null, $"{id[..8]}: solvable");
+        Check(solution!.Cost >= MansionBoardGenerator.MinOptimalCost && solution.Cost <= MansionBoardGenerator.MaxOptimalCost,
+            $"{id[..8]}: cheapest route costs {solution.Cost} moves (band {MansionBoardGenerator.MinOptimalCost}-{MansionBoardGenerator.MaxOptimalCost})");
+
+        var last = await Play(id, string.Concat(solution.Directions.Select(d => d switch
+        {
+            "north" => "N", "south" => "S", "east" => "E", _ => "W",
+        })));
+        CheckState(last["state"]!, parsed.Exit.X, parsed.Exit.Y, parsed.InitialMoves - solution.Cost,
+            last["state"]!["score"]!.GetValue<int>(), "won");
+    }
+});
+
+// ---- H19 -----------------------------------------------------------------------------------------
+await Run("H19", "the board a session was created with is stored: a fresh GET returns the same board", async () =>
+{
+    var (id, env) = await NewGenerated();
+    var saved = await GetSessionAsync(client, id);
+    Check(JsonNode.DeepEquals(env["board"], saved["board"]), "GET board equals the creation board");
+    Check(JsonNode.DeepEquals(env, saved), "GET envelope equals the creation envelope");
+});
+
+// ---- H20 -----------------------------------------------------------------------------------------
+// New game (restart) creates a new board. The earlier session keeps its own board and state.
+await Run("H20", "a new game makes a new board; the earlier game still restores its original board and state", async () =>
+{
+    var (first, firstEnv) = await NewGenerated();
+    // Two moves that are legal on this board (the arrangement is random, so fixed letters may hit a wall).
+    var firstBoard = ToBoard(firstEnv["board"]!);
+    var firstState = ToState(firstEnv["state"]!);
+    JsonNode moved = firstEnv;
+    for (var step = 0; step < 2; step++)
+    {
+        var direction = MansionRules.LegalDirections(firstBoard, firstState)[0];
+        var stepResponse = await MoveAsync(client, first, direction);
+        Check((int)stepResponse.StatusCode == 200, $"legal move {direction} returns 200");
+        moved = await ReadJsonAsync(stepResponse);
+        firstState = ToState(moved["state"]!);
+    }
+    var (second, secondEnv) = await NewGenerated();
+    Check(first != second, "new game has a new session ID");
+    Check(firstEnv["board"]!.ToJsonString() != secondEnv["board"]!.ToJsonString(), "the new game has a different board");
+
+    var reloaded = await GetSessionAsync(client, first);
+    Check(JsonNode.DeepEquals(moved["board"], reloaded["board"]), "the earlier game still has its original board");
+    Check(JsonNode.DeepEquals(moved, reloaded), "the earlier game still has its state after two moves");
+});
+
+// ---- H21 -----------------------------------------------------------------------------------------
+// The hint uses the session's own board: the advice direction must be legal on that board.
+await Run("H21", "a hint on a generated board only suggests a direction legal on that board", async () =>
+{
+    var (id, env) = await NewGenerated();
+    var board = ToBoard(env["board"]!);
+    var state = ToState(env["state"]!);
+    var response = await client.PostAsJsonAsync($"/api/sessions/{id}/hint", new { });
+    Check((int)response.StatusCode == 200, "hint returns 200");
+    var body = await ReadJsonAsync(response);
+    var source = body["source"]!.GetValue<string>();
+    Check(source is "model" or "fallback", $"hint source is {source}");
+    var legal = MansionRules.LegalDirections(board, state);
+    if (body["hint"] is JsonNode hint)
+    {
+        var direction = hint["action"]!["direction"]!.GetValue<string>();
+        Check(legal.Contains(direction), $"hinted direction {direction} is legal on this board");
+    }
+    else
+    {
+        Check(legal.Count == 0, "no hint only when no move is legal");
+    }
+});
+
+// ---- H22 -----------------------------------------------------------------------------------------
+await Run("H22", "layout classic gives the approved fixed board, equal to GET /api/boards/mansion-5x5", async () =>
+{
+    var (id, env) = await NewMansion();
+    var reference = await ReadJsonAsync(await client.GetAsync("/api/boards/mansion-5x5"));
+    Check(JsonNode.DeepEquals(env["board"], reference), "classic board equals the reference board");
+    Check(JsonNode.DeepEquals(reference, await ReadJsonAsync(await client.GetAsync("/api/boards/mansion-5x5"))),
+        "the reference board is stable between reads");
+    Check(!string.IsNullOrEmpty(id), "classic session created");
+});
+
+// ---- H23 -----------------------------------------------------------------------------------------
+await Run("H23", "an unknown or non-text layout returns 400 INVALID_REQUEST and stores nothing", async () =>
+{
+    var unknown = await client.PostAsJsonAsync("/api/sessions", new { boardId = "mansion-5x5", layout = "hard" });
+    Check((int)unknown.StatusCode == 400, "unknown layout returns 400");
+    CheckError(await ReadJsonAsync(unknown), "INVALID_REQUEST", "unknown layout");
+
+    var notText = await client.PostAsJsonAsync("/api/sessions", new { boardId = "mansion-5x5", layout = 7 });
+    Check((int)notText.StatusCode == 400, "layout that is not text returns 400");
+    CheckError(await ReadJsonAsync(notText), "INVALID_REQUEST", "layout that is not text");
+});
+
+// ---- H24 -----------------------------------------------------------------------------------------
+// A new game given previousSessionId never repeats the previous game's layout (a chain of six games).
+await Run("H24", "a new game with previousSessionId never repeats the previous layout", async () =>
+{
+    var (previousId, previousEnv) = await NewGenerated();
+    var previousLayout = MansionBoardGenerator.Layout(ToBoard(previousEnv["board"]!));
+    for (var i = 0; i < 6; i++)
+    {
+        var created = await client.PostAsJsonAsync("/api/sessions", new { boardId = "mansion-5x5", previousSessionId = previousId });
+        Check((int)created.StatusCode == 201, "create with previousSessionId returns 201");
+        var env = await ReadJsonAsync(created);
+        var layout = MansionBoardGenerator.Layout(ToBoard(env["board"]!));
+        Check(layout != previousLayout, $"game {i + 1} has a different layout from the game before it");
+        previousId = env["sessionId"]!.GetValue<string>();
+        previousLayout = layout;
+    }
+    var unknown = await client.PostAsJsonAsync("/api/sessions", new { boardId = "mansion-5x5", previousSessionId = "no-such-session" });
+    Check((int)unknown.StatusCode == 201, "an unknown previousSessionId is ignored and the game is created");
+    var notText = await client.PostAsJsonAsync("/api/sessions", new { boardId = "mansion-5x5", previousSessionId = 7 });
+    Check((int)notText.StatusCode == 400, "a previousSessionId that is not text returns 400");
+    CheckError(await ReadJsonAsync(notText), "INVALID_REQUEST", "previousSessionId that is not text");
+});
+
 // ---- Summary -------------------------------------------------------------------------------------
-Console.WriteLine("\n==== Haunted Mansion HTTP tests H1-H16 ====");
+Console.WriteLine("\n==== Haunted Mansion HTTP tests H1-H24 ====");
 foreach (var r in results)
     Console.WriteLine($"{r.Id,-4} {r.Outcome,-5} {r.Note}");
 var pass = results.Count(r => r.Outcome == "PASS");

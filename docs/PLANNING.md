@@ -1,6 +1,6 @@
 # Haunted Mansion Mystery: Phase 2 design draft (for approval, no code yet)
 
-Written for: the project owner, to approve before any code changes. Status: **DRAFT, not approved.**
+Written for: the project owner. Status: **historical design draft (superseded).** The design was implemented; the current state is in [FINAL-ACCEPTANCE-REPORT.md](FINAL-ACCEPTANCE-REPORT.md). The text below is kept as the design record and its "DRAFT" wording is not current.
 
 > **Historical document.** Written when the 3x3 treasure board was still part of this release. The 3x3 board was removed
 > in the Mansion-only release. See `README.md` and `docs/ACCEPTANCE-REPORT.md` for the current state.
@@ -114,7 +114,7 @@ Once approved, Phase 3 documents the full API contract and test plan, and waits 
 
 A design-only script (not game code) checked this map: every required object is reachable from the start, no
 walls are entered on the proposed route, the door opens only with the key, the exit is reached only with all
-three clues, and the 20-step route ends in a win with 4 moves left and a score of 34. The script is not part
+three clues, and (on the classic board, the one fixed layout this document describes) the 20-step route ends in a win with 4 moves left and a score of 34. Generated boards are checked by the solver in `Rules/MansionBoardGenerator.cs`. The script is not part
 of the game and is not committed.
 
 ## Branch

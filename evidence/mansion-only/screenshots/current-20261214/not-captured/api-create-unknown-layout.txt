@@ -1,0 +1,5 @@
+NOT CAPTURED
+
+Create session with an unknown layout returns 400 (API test).
+
+Reason: NOT CAPTURED as a screenshot: the browser page cannot send a POST with a custom body. The response is covered by the API verifier (verify_api, logs in work/e2e-20261213).

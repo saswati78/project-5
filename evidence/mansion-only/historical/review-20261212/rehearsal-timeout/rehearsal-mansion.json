@@ -1,0 +1,36 @@
+{
+  "hintMode": "timeout",
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/rehearsal-timeout",
+  "source": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source",
+  "sourceCommit": "9ff5455361791d8285165c3c1ad0ea84b858ad99",
+  "started": "2026-12-12T19:33:07",
+  "mansionHttp": {
+    "exit": 0,
+    "summary": "PASS 25  FAIL 0  SKIP 0  (total 25)"
+  },
+  "hint": {
+    "sessionId": "43ff39ab7e9e4b4e8e443aa972cd0ec4",
+    "httpStatus": 200,
+    "source": "fallback",
+    "direction": "east",
+    "requestId": "req-6fce043a1060",
+    "expectedSource": "fallback",
+    "sourceAsExpected": true,
+    "directionIsPermittedAtStart": true,
+    "stateUnchanged": true
+  },
+  "browser": {
+    "exit": 0,
+    "summary": "PASS 20  FAIL 0  (total 20)"
+  },
+  "retainedAfterRestart": true,
+  "checks": {
+    "mansion HTTP suite exit 0": true,
+    "hint source as expected for the mode": true,
+    "hint direction permitted at start": true,
+    "hint did not change state": true,
+    "browser checks exit 0": true,
+    "stored envelope equal after restart": true
+  },
+  "passed": true
+}

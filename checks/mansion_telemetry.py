@@ -67,7 +67,7 @@ def main():
             stack.start_api()
             base = stack.base
 
-            _, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5"})
+            _, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5", "layout": "classic"})
             sid = created["sessionId"]
             acc_id = "r5-acc-" + secrets.token_hex(6)
             fail_id = "r5-fail-" + secrets.token_hex(6)

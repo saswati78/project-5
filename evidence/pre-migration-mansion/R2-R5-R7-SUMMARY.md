@@ -4,24 +4,27 @@ Written for: the project owner and reviewer.
 Branch `haunted-mansion`. R2 used source `22935de`; R5 used source `22935de` (API run from source, see below);
 R7 used source `9001b6e` for the restored candidate. Evidence commits after these do not change the app.
 
+> **Baseline removal note (2026-12-14).** The known-good baseline used by R1, R3 and the reference parts of R7 belonged to the old 3×3 Treasure Hunt project. It is the image `known-good-6ec2de92c9ca`, its pipeline result, its deployment record, its sync and container logs, the reference session `bb719fa0…` and the reference check records. Those files were removed from this repository on 2026-12-14 together with the rest of the 3×3 evidence. The statements below are the historical record of what was run on 2026-12-11. Their evidence is no longer in this repository, so the known-good and reference statements cannot be re-verified here. The claim that the old image reads Mansion sessions (GET 200, three Mansion fields omitted) was true when recorded; the image is not retained, so that compatibility is historical only and is not demonstrated by this repository. The Mansion-specific R7 files are kept in `mansion-only/r7-release-workflow-from-archive/` (see its README).
+
 ## Results
 
 | Req | Result | Key values |
 |---|---|---|
 | R2 Mansion rehearsal (success / validation / timeout) | PASS, PASS, PASS (approved) | Mansion HTTP 17/17 each mode; browser 18/18 each mode; hint source `model` / `fallback` / `fallback` as expected; hint state unchanged; restart keeps the stored envelope |
-| R1 reference rehearsal (regression, supplied `run.py rehearse`, unchanged) | PASS in all three modes | HTTP 53 ok each mode; browser 10 ok each mode; restart equal |
+| R1 reference rehearsal (3×3 legacy; **record removed 2026-12-14**, see note) | PASS in all three modes | HTTP 53 ok each mode; browser 10 ok each mode; restart equal |
 | R5 Mansion telemetry (approved) | PASS, 11 of 11 checks | run against the API **from source** with the collector attached, **not inside the candidate release container** (see R5 note) |
-| R7 Mansion rollback, release workflow (isolated workspace) | PASS on the approved criteria | known-good `select` + `sync` PASS; old image GET returns the session (core fields and identifiers equal); three Mansion-only fields omitted and documented; candidate restored with `select` + `sync` PASS; candidate GET returns the **complete** session, strict equal |
+| R7 Mansion rollback, release workflow (isolated workspace) | PASS on the approved criteria at the time (known-good phase record removed 2026-12-14, see note) | known-good `select` + `sync` PASS; old image GET returns the session (core fields and identifiers equal); three Mansion-only fields omitted and documented; candidate restored with `select` + `sync` PASS; candidate GET returns the **complete** session, strict equal |
 
 Supporting suites on the same code: rules 14/14 (reference) and 25/25 (Mansion); hint-server contract 25/25.
 
 ## Gap closure (2026-12-11)
 
-The full Mansion acceptance status, with paths and limitations, is in [EVIDENCE-INDEX.md](EVIDENCE-INDEX.md).
+The full Mansion acceptance status, with paths and limitations, is in [EVIDENCE-INDEX.md](../EVIDENCE-INDEX.md).
+(Link corrected 2026-12-14: the file is the current index at `evidence/EVIDENCE-INDEX.md`, rewritten after this 2026-12-11 pass. The text above describes the 2026-12-11 status; see the current index for later results.)
 New in this pass: J4 hint service stopped (API and browser) PASS; J5 malformed hint replies PASS (13 cases, 2 controls);
 J6 rerun PASS; P4 schema PASS (migrations identical to `main`); U1–U25 rerun PASS. R3 known-good provenance is
 PARTIAL: the known-good source tree is identical to `main` commit `aed488b`, but the recorded commit `6ec2de92` is not in
-this repository (see [R3-known-good-provenance/README.md](R3-known-good-provenance/README.md)).
+this repository (the R3 known-good provenance record belonged to the old 3×3 project and was removed from this repository on 2026-12-14; see the baseline note at the top).
 
 ## R5 note (source run, not the candidate container)
 
@@ -47,7 +50,7 @@ Steps, in order:
    (matches the recorded known-good ID). Health release `known-good`. Reference check PASS (includes "prior session
    bb719fa0… equals the retained envelope"). No Mansion check ran (reference-only source), so no Mansion request
    went to the old image from the sync.
-4. **GET-only check of the old image** (`evidence/r7-release-workflow/r7-old-image-get.json`):
+4. **GET-only check of the old image** (`mansion-only/r7-release-workflow-from-archive/r7-release-workflow/r7-old-image-get.json`; the old image itself is not retained in this repository):
    - `GET /api/sessions/6069cadf771e4a6ea050b71897fb8056` → **200**.
    - Identifiers (`sessionId`, `boardId`, `id`) equal the saved envelope.
    - Core fields equal the saved envelope: `position` (1,4), `movesRemaining` 25, `score` 0, `collected` [], `status` playing.
@@ -59,7 +62,7 @@ Steps, in order:
    image ID `f1c002ee8c16593e364dd59c458534e31403acaa36da547bf45dd9ea11adc5d0`.
 6. `select --image localhost/academy-w5-api:mansion-candidate-51f76acedf04` → exit 0; `sync` → **exit 0**.
    Both checks PASS: reference (`retained-session.json`) and Mansion (`retained-session-mansion.json`).
-7. **Candidate GET** (`evidence/r7-release-workflow/r7-candidate-restored-get.json`): `X-Lab-Release: mansion-candidate`.
+7. **Candidate GET** (`mansion-only/r7-release-workflow-from-archive/r7-release-workflow/r7-candidate-restored-get.json`): `X-Lab-Release: mansion-candidate`.
    The returned envelope equals the saved envelope **strictly**, including `hasKey: false`, `doorOpen: false`,
    `ghostsEncountered: []`.
 
@@ -75,7 +78,7 @@ Steps, in order:
 
 ### Earlier container-level run (supplementary, superseded for R7)
 
-`evidence/r7-mansion-rollback/` holds an earlier run that started the known-good image directly as a container on a
+`mansion-only/r7-release-workflow-from-archive/r7-mansion-rollback/` holds an earlier run that started the known-good image directly as a container on a
 copy of the data. It gave the same GET result. It is kept for history only. The R7 result above comes from the
 release workflow.
 
@@ -109,15 +112,13 @@ release workflow.
 4. **The live candidate on 56781 was not rolled back.** The rollback ran in the isolated workspace, which has its own
    copy of the data.
 5. **R2 browser checks ran in headless Chromium only**, at 1280 px and 360 px.
+6. **Known-good baseline evidence removed (2026-12-14).** The R1, R3 and known-good R7 records were 3×3 legacy evidence and are no longer in this repository. Statements that depend on them are historical only.
 
 ## Evidence paths (in `evidence/`)
 
 - `r2-mansion/{success,validation,timeout}/`: `rehearsal-mansion.json`, `tests-mansion.log`, `browser-mansion.log`.
-- `r1-reference/{success,validation,timeout}/`: `rehearsal.json`, `tests.log`, `browser.log`.
+- (legacy 3×3 record, removed 2026-12-14): removed 2026-12-14 (legacy 3×3 record).
 - `r5-mansion-telemetry/`: `telemetry-mansion.json`, `grafana-queries.json`, `action-spans.jsonl`, `api.log`, `run.log`.
-- `r7-release-workflow/`: `r7-old-image-get.json`, `r7-candidate-restored-get.json`, `release-state.json`,
-  `retained-session*.json`, `r7-release-01.sync-known-good.log`, `r7-release-01.sync-candidate.log`,
-  `r7-release-01.pipeline-candidate.log`, `containers-known-good-and-candidate.log`, `checks/`, `deployments/`,
-  `pipeline-known-good/result.json`, `pipeline-candidate/result.json`.
-- `r7-mansion-rollback/` (superseded, supplementary): `rollback-mansion.json`, `run.log`.
+- `mansion-only/r7-release-workflow-from-archive/r7-release-workflow/`: `r7-old-image-get.json`, `r7-candidate-restored-get.json`, `retained-session-mansion.json`, `release-state.json`, `r7-release-01.sync-candidate.log`, `r7-release-01.pipeline-candidate.log`, `checks/mansion-check-001.json`, `deployments/deployment-002.json`, `pipeline-candidate/result.json`. Known-good-phase files removed 2026-12-14.
+- `mansion-only/r7-release-workflow-from-archive/r7-mansion-rollback/` (superseded, supplementary): `rollback-mansion.json`, `run.log`.
 - `candidate-e82e4f2084df/`: `pipeline-result.json`, `pipeline.log`, `sync.log`, `deployment.json`, `check-005.json`, `mansion-check-005.json`.

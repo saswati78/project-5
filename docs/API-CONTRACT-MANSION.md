@@ -1,7 +1,7 @@
 # API contract: Haunted Mansion Mystery (Phase 3 draft, branch `haunted-mansion`)
 
 Written for: the project owner and the reviewer, before any backend code. **Status: DRAFT, awaiting approval.**
-This release serves one board, `mansion-5x5`. The 3x3 treasure-hunt board (`reference`) was removed from this release; see "Retired boards" below. The `reference` contract on `main` is historical.
+This release serves one board definition, `mansion-5x5`. Each session gets its own arrangement of that board: a new game is a random layout (default), and `layout: "classic"` gives the fixed approved layout. The 3x3 treasure-hunt board (`reference`) was removed from this release; see "Retired boards" below. The `reference` contract on `main` is historical.
 
 ## 1. Summary of changes
 
@@ -9,17 +9,18 @@ This release serves one board, `mansion-5x5`. The 3x3 treasure-hunt board (`refe
 |---|---|---|---|
 | Board ids | `reference` only | `mansion-5x5` only (`reference` retired in this release) | Yes |
 | Paths | `/api/boards/{id}`, `/api/sessions`, `/api/sessions/{id}`, `/actions`, `/hint`, `/health` | Same paths | Yes |
-| Session envelope | `sessionId`, `boardId`, `state`, `id` | Same. `state` gains fields | Yes (additive) |
+| Session envelope | `sessionId`, `boardId`, `state`, `id` | Same, plus `board`: the arrangement this game is played on. `state` gains fields | Yes (additive) |
+| New game | Fixed board for every game | New random arrangement for every new game (`layout` defaults to `generated`); `layout: "classic"` gives the fixed board | Yes (additive; the default changes) |
 | `GameState` | position, movesRemaining, score, collected, status | adds `hasKey`, `doorOpen`, `ghostsEncountered` | Yes (additive, defaults on read) |
 | Action errors | 400, 404, 409 `ILLEGAL_ACTION` / `GAME_COMPLETE`, 500 `SAVE_FAILED` | adds 409 `DOOR_LOCKED`, 409 `EXIT_LOCKED` | Yes (new codes only) |
 | Hint | forwards board and state; hint server computes permitted moves | hint service requests permitted moves from the C# server; it does not compute rules itself (approved) | Response shape unchanged |
-| Storage | `Sessions(SessionId, BoardId, StateJson)` | same table; `StateJson` holds the new fields | No schema change |
+| Storage | `Sessions(SessionId, BoardId, StateJson)` | same table; `StateJson` holds `{ "board": …, "state": … }`. Rows written before this change (bare state) are played on the classic board | No schema change |
 
 Breaking for retired sessions only: a stored `reference` session now returns 410 `BOARD_RETIRED` (see below). Every `mansion-5x5` response keeps its fields and values.
 
 ## 2. Board resource: `GET /api/boards/mansion-5x5`
 
-Returns 200 with the board (used by the page to draw the grid). Fields:
+Returns 200 with the approved fixed board (the reference layout, `layout: "classic"`). A game's own arrangement is in its session envelope (`board`, section 3), and the page draws that one. Fields:
 
 ```json
 {
@@ -46,9 +47,22 @@ Unknown board: 404 `NOT_FOUND`, with `requestId`.
 
 ## 3. Session start: `POST /api/sessions`
 
-Request: `{ "boardId": "mansion-5x5" }`. `"reference"` now returns 404 `NOT_FOUND` (the board is retired).
+Request: `{ "boardId": "mansion-5x5" }`, optionally `"layout"` and `"previousSessionId"`:
 
-Response 201 with `Location` and the envelope:
+- `"layout": "generated"` (default): a new random arrangement for this game. Every call (every New game) gets its own board.
+- `"layout": "classic"`: the fixed approved board of section 2. Used by the scripted tests.
+- Any other `layout` value, or a non-text value: 400 `INVALID_REQUEST`.
+- `"previousSessionId"` (optional, text): the session the player is leaving. A generated board is never the same layout as that session's board; the server draws again until it differs. An unknown ID, a session of another board, or a retired row is ignored and the game is still created. A non-text value: 400 `INVALID_REQUEST`.
+
+`"reference"` returns 404 `NOT_FOUND` (the board is retired).
+
+### Generated boards
+
+The start is always (0,4). The API places, at random: 5 to 8 walls, three clues (10 each), the key (5), one locked door, two ghosts (A and B, each 2 moves and 5 score on first entry), and the exit. No two objects or walls share a cell, and no object sits on a wall or on the start. The board is kept only if the C# rules engine can solve it: the cheapest winning route (moves plus ghost penalties) costs between 14 and 22 moves (`MansionBoardGenerator.MinOptimalCost`, `MaxOptimalCost`). Scoring, the 26-move budget and every rule are unchanged.
+
+The board is saved with the session, so loading the session later restores the same arrangement. A new game never changes an earlier session.
+
+Response 201 with `Location` and the envelope (the `board` field is the document of section 2, for this game's arrangement):
 
 ```json
 {
@@ -64,7 +78,8 @@ Response 201 with `Location` and the envelope:
     "ghostsEncountered": [],
     "status": "playing"
   },
-  "id": "9f1c…"
+  "id": "9f1c…",
+  "board": { "id": "mansion-5x5", "…": "the board document of section 2, for this game's own arrangement" }
 }
 ```
 
@@ -114,7 +129,7 @@ Hint never moves the player and never changes stored state.
 
 ## 6. Other endpoints
 
-- `GET /api/sessions/{id}`: 200 envelope or 404 `NOT_FOUND`. Unchanged.
+- `GET /api/sessions/{id}`: 200 envelope (with the session's `board`) or 404 `NOT_FOUND`.
 - `GET /health` (and `/healthz`): 200 `Healthy`, or 503 without schema. Unchanged.
 
 ## 7. Rules summary (for the contract reader)
@@ -123,7 +138,7 @@ Win requires **all** of: status `playing`, position is the exit, `clue-1`, `clue
 
 Score = 10 × clues + 5 × key − 5 × ghosts encountered (once per ghost) + remaining moves on a win.
 
-Winning route (20 steps, 22 moves used, score 34) is recorded in `docs/PLANNING.md`.
+Winning route on the classic board (20 steps, 22 moves used, score 34) is recorded in `docs/PLANNING.md`. Generated boards have their own routes; the solver finds the cheapest one (`Rules/MansionBoardGenerator.cs`).
 
 ## 8. Approved decisions (recorded)
 

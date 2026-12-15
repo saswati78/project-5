@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Generated boards are validated and solved with the same rules engine as the API (H18, H21). -->
+    <ProjectReference Include="..\Rules\Rules.csproj" />
+  </ItemGroup>
 </Project>

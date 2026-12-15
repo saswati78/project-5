@@ -167,7 +167,7 @@ def main():
     env_j4 = dict(env, HINT_URL=f"http://127.0.0.1:{hint_port}")
     with w.Processes() as procs:
         base = start_api(procs, build_dir, env_j4, w.free_port(), os.path.join(ws, "api-j4.log"))
-        _, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5"})
+        _, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5", "layout": "classic"})
         sid = created["sessionId"]
         _, _, before = w.http("GET", f"{base}/api/sessions/{sid}")
         status, _, body = w.http("POST", f"{base}/api/sessions/{sid}/hint", {})
@@ -198,7 +198,7 @@ def main():
         env_j5 = dict(env, HINT_URL=fake.url)
         with w.Processes() as procs:
             base = start_api(procs, build_dir, env_j5, w.free_port(), os.path.join(ws, "api-j5.log"))
-            _, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5"})
+            _, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5", "layout": "classic"})
             sid = created["sessionId"]
             _, _, before = w.http("GET", f"{base}/api/sessions/{sid}")
             pos = before["state"]["position"]

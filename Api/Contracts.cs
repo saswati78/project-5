@@ -3,10 +3,10 @@ using System.Text.Json.Serialization;
 namespace Academy.Api;
 
 /// <summary>
-/// The session envelope returned by the API: a generated session ID, the board it uses and the
-/// authoritative state. JSON output is camelCase: { "sessionId", "boardId", "state", "id" }.
+/// A stored game: its session ID, the board game type, the authoritative state and the board this session
+/// plays (its own arrangement). Responses use SessionMapping.Envelope, which adds the board document.
 /// </summary>
-public sealed record Session(string SessionId, string BoardId, object State)
+public sealed record Session(string SessionId, string BoardId, object State, object Board)
 {
     /// <summary>Alias required by API-CONTRACT.md (`id`); always equal to SessionId.</summary>
     [JsonPropertyName("id")]

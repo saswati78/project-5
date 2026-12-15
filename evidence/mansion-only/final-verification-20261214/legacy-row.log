@@ -1,0 +1,11 @@
+  ok   GET legacy row -> 200
+  ok   legacy row keeps its state
+  ok   legacy row is played on the classic board
+  ok   north from (1,3) on the legacy row -> 200
+  ok   moves left after the move is 23
+  ok   the legacy row keeps the classic board after the move
+  ok   the saved row is in the new format (board and state)
+  ok   a new generated game on the same database -> 201
+  ok   the new game has its own board, not the classic one
+
+PASS 9  FAIL 0

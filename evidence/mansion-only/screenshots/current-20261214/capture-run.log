@@ -1,0 +1,84 @@
+capture started 2026-12-13T19:06:10.275Z base=http://127.0.0.1:5980
+== A. Board generation
+PASS  initial screen: 25 classic preview tiles, no game values yet ("-"), move controls disabled  tiles=25 position=-
+  shot generated-board/01-initial-game-screen.png
+PASS  generated board 1: HTTP 201, start (0,4), 3 clues, 2 ghosts, 1 key, 1 door, 5-8 walls  session af51e85a201e48a0af5edcb7f96ccfa9
+PASS  generated board 1: page shows 25 tiles and start position (0,4)  tiles=25 position=(0,4)
+  shot generated-board/02-generated-board-1.png
+PASS  generated board 2: HTTP 201, start (0,4), 3 clues, 2 ghosts, 1 key, 1 door, 5-8 walls  session 92b050c2d098442d9648d9fa07fd2741
+PASS  generated board 2: page shows 25 tiles and start position (0,4)  tiles=25 position=(0,4)
+  shot generated-board/03-generated-board-2.png
+PASS  generated board 3: HTTP 201, start (0,4), 3 clues, 2 ghosts, 1 key, 1 door, 5-8 walls  session 7802fd2bd6af4062aff04b132a492f18
+PASS  generated board 3: page shows 25 tiles and start position (0,4)  tiles=25 position=(0,4)
+  shot generated-board/04-generated-board-3.png
+PASS  three generated boards have different arrangements  distinct=3
+PASS  board 3: a legal move was accepted and the page matches the API state  dir=north page=(0,3) moves=25 score=10
+  shot generated-board/05-generated-board-position-and-stats.png
+== B. Classic official route (session A) with real clicks
+PASS  classic session A loads with start (0,4), 26 moves, score 0  session 8e6f82f050c7458c93ccd2e566b43e49
+PASS  classic route step 1 (move east): moves 25, score 0  HTTP 200 page moves=25 score=0
+  shot gameplay/06-player-movement-east.png
+PASS  classic route step 2 (key collected (east onto key)): moves 24, score 5  HTTP 200 page moves=24 score=5
+  shot scoring/07-key-collected.png
+PASS  classic route step 3 (move west): moves 23, score 5  HTTP 200 page moves=23 score=5
+PASS  classic route step 4 (move north): moves 22, score 5  HTTP 200 page moves=22 score=5
+PASS  classic route step 5 (move north): moves 21, score 5  HTTP 200 page moves=21 score=5
+PASS  classic route step 6 (clue 2 collected): moves 20, score 15  HTTP 200 page moves=20 score=15
+  shot scoring/08-clue-collected.png
+PASS  classic route step 7 (move north): moves 19, score 15  HTTP 200 page moves=19 score=15
+PASS  classic route step 8 (move north): moves 18, score 15  HTTP 200 page moves=18 score=15
+PASS  classic route step 9 (clue 1 collected): moves 17, score 25  HTTP 200 page moves=17 score=25
+PASS  classic route step 10 (move west): moves 16, score 25  HTTP 200 page moves=16 score=25
+PASS  classic route step 11 (move south): moves 15, score 25  HTTP 200 page moves=15 score=25
+PASS  classic route step 12 (move south): moves 14, score 25  HTTP 200 page moves=14 score=25
+PASS  classic route step 13 (move east): moves 13, score 25  HTTP 200 page moves=13 score=25
+PASS  classic route step 14 (move south): moves 12, score 25  HTTP 200 page moves=12 score=25
+PASS  classic route step 15 (ghost A penalty): moves 9, score 20  HTTP 200 page moves=9 score=20
+  shot gameplay/09-ghost-encounter-penalty.png
+PASS  classic route step 16 (clue 3 collected): moves 8, score 30  HTTP 200 page moves=8 score=30
+  shot scoring/10-clue-3-after-ghost.png
+PASS  classic route step 17 (move north): moves 7, score 30  HTTP 200 page moves=7 score=30
+PASS  classic route step 18 (move north): moves 6, score 30  HTTP 200 page moves=6 score=30
+PASS  classic route step 19 (door opens with key): moves 5, score 30  HTTP 200 page moves=5 score=30
+PASS  classic route step 20 (exit: escape): moves 4, score 34  HTTP 200 page moves=4 score=34
+  shot game-completion/11-game-won.png
+PASS  classic route: session ends won with score 34 and 4 moves left (page and API agree)  api=won/34/4
+PASS  classic route: controls disabled after the win  moves disabled=true hint disabled=true
+  shot game-completion/12-game-won-controls-disabled.png
+== C. Locked door, invalid moves, hint
+PASS  door route step 1 (east): moves 25, score 0  HTTP 200 moves=25 score=0
+PASS  door route step 2 (north): moves 24, score 0  HTTP 200 moves=24 score=0
+PASS  door route step 3 (east): moves 21, score -5  HTTP 200 moves=21 score=-5
+PASS  door route step 4 (east): moves 20, score 5  HTTP 200 moves=20 score=5
+PASS  door route step 5 (north): moves 19, score 5  HTTP 200 moves=19 score=5
+PASS  door route step 6 (north): moves 18, score 5  HTTP 200 moves=18 score=5
+  shot gameplay/13-ghost-a-penalty-before-door.png
+PASS  locked door without key: move refused (HTTP 409) with no cost  HTTP 409 moves=18 score=5 error="The door is locked. Find the key first. No move used. (DOOR_LOCKED) Request req-47053dea4fa8."
+  shot gameplay/14-locked-door-rejected.png
+PASS  invalid move into wall (0,3) refused with HTTP 409, no cost  HTTP 409 error="A wall or the edge of the mansion blocks that way. No move used. (ILLEGAL_ACTION) Request req-b44ef31bdfb4."
+  shot gameplay/15-invalid-move-wall-rejected.png
+PASS  invalid move off the board (south of start) refused with HTTP 409, no cost  HTTP 409 error="A wall or the edge of the mansion blocks that way. No move used. (ILLEGAL_ACTION) Request req-d1938f075598."
+  shot gameplay/16-invalid-move-edge-rejected.png
+PASS  hint: shows a legal simulated hint and leaves moves 26 and score 0 unchanged  hint="Try east Simulated model: east moves you closer to the key."
+  shot hint-service/17-hint-service-response.png
+== D. Budget exhaustion, actions after end, New game
+PASS  26 bounces: session ends lost with 0 moves and score 0 (page and API agree)  api=lost/0/0
+PASS  game over: move controls and hint disabled
+  shot game-completion/18-game-over.png
+PASS  action after game over refused (HTTP 409 GAME_COMPLETE)  HTTP 409 GAME_COMPLETE
+PASS  restart: New game after game over gives a new session at (0,4) with 26 moves  session df598639e12544f2bde44f2efa3941f2
+  shot game-completion/19-new-game-after-game-over.png
+== E. API responses
+  shot api/20-api-session-response-generated-board.png
+PASS  API error response: unknown session gives NOT_FOUND  {"code":"NOT_FOUND","message":"Session not found","requestId":"req-d06caf362e74"}
+  shot api/21-api-error-response-not-found.png
+== F. Persistence
+PASS  refresh/load: generated board 3 restores its board and moves/score  moves=25 score=10
+  shot persistence/22-refresh-restores-generated-board.png
+PASS  load earlier session: board 1 arrangement restored (same start, same objects)  session af51e85a201e48a0af5edcb7f96ccfa9
+  shot persistence/23-load-earlier-session-restores-board.png
+PASS  refresh after win: session A still shows the win state  outcome="You escaped the mansion! Final score 34, with 4 moves to spa"
+  shot persistence/24-win-state-restored-after-reload.png
+404 responses: 1 (1 expected: favicon.ico and the deliberate unknown-session request; 0 other)
+console: 5 expected 409 (refused moves), 0 unexpected
+screenshots: 24; expectations failed: 0

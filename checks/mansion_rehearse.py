@@ -69,7 +69,7 @@ def main():
         summary["mansionHttp"] = {"exit": http.returncode, "summary": last_line(http.stdout)}
 
         # 2. One hint on a mansion session. The state must not change; the source must match the mode.
-        status, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5"})
+        status, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5", "layout": "classic"})  # classic: east is the only legal start move
         sid = created["sessionId"]
         _, _, before = w.http("GET", f"{base}/api/sessions/{sid}")
         hint_status, _, hint = w.http("POST", f"{base}/api/sessions/{sid}/hint", {})

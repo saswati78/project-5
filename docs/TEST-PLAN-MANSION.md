@@ -1,20 +1,24 @@
 # Test plan: Haunted Mansion Mystery (Phase 3 draft, branch `haunted-mansion`)
 
-Written for: the project owner and reviewer. **Status: DRAFT, awaiting approval.** No tests have been written or run yet.
+Written for: the project owner and reviewer. **Status: executed.** The tests in this plan were written and run; results are in [FINAL-ACCEPTANCE-REPORT.md](FINAL-ACCEPTANCE-REPORT.md) and the evidence index. The rows below are the original plan, kept as written. Where the page differs from a row, see section 9.
 
 Rule: write each new test first
 unchanged and must keep passing.
 
 ## Layers
 
-| Layer | Tool | Where |
-|---|---|---|
-| Rules unit tests | xUnit | `Rules.Tests/` (new `MansionRulesTests.cs`) |
-| HTTP integration | the supplied runner | `Tests/Program.cs` (new mansion block) |
-| Persistence and legacy data | xUnit + runner | `Rules.Tests/`, `Tests/` |
-| Hint failure matrix | Python driver | `checks/hint_failure_check.py` (extend for mansion envelope) |
-| Browser | Playwright (Chromium) | `checks/browser/` (new mansion scenarios) |
-| Release, telemetry, restart | supplied `run.py` / `release.py` plus existing checks | release and deployment |
+| Layer | Tool | Where (current paths, 2026-12-14) | Original plan wording (historical) |
+|---|---|---|---|
+| Game API | ASP.NET Core minimal API, EF Core SQLite | `Api/` (hint client in `Api/HintClient.cs`) | not in original layers |
+| Hint service | Node, `node --test` | `hint-server/` (`server.mjs`, `test/contract.test.mjs`) | not in original layers |
+| Rules unit tests | xUnit | `Rules.Mansion.Tests/` (`MansionRulesTests.cs`, `MansionGeneratorTests.cs`) | `Rules.Tests/` (new `MansionRulesTests.cs`) |
+| HTTP integration | the supplied runner, Mansion block | `Tests.Mansion/` (`Program.cs`) | `Tests/Program.cs` (new mansion block) |
+| Persistence and legacy data | xUnit + runner | `Rules.Mansion.Tests/`, `Tests.Mansion/`, plus `checks/mansion_legacy_row_check.py`, `checks/mansion_retired_row_check.py`, `checks/mansion_schema_check.py` | `Rules.Tests/`, `Tests/` |
+| Hint failure matrix | Python driver | `checks/mansion_hint_failure_check.py`, `checks/mansion_hint_contract_check.py` | `checks/hint_failure_check.py` (extend for mansion envelope) |
+| Browser | Playwright (Chromium) | `checks/browser/` (`mansion.mjs`, `mansion-hint-down.mjs`, `mansion-evidence-capture.mjs`) | `checks/browser/` (new mansion scenarios) |
+| Release, telemetry, restart | supplied `run.py` / `release.py` (not in this repository; unchanged) plus existing checks | `checks/mansion_telemetry.py`, `checks/mansion_restart_check.py`, `checks/mansion_rollback_check.py` (rollback NOT RUN in the final pass) | release and deployment |
+
+The "Original plan wording" column is kept as written at planning time. The paths in the "Where" column are the ones that exist now.
 
 ## 1. Rules unit tests (xUnit)
 
@@ -84,7 +88,7 @@ Expected failure: legacy row fails to deserialize or new fields missing.
 
 ## 4. Hint (Detective's Journal) tests
 
-Expected failure: hint server still computes permitted moves for 3×3 only.
+Expected failure (before implementation): the hint server only handled the 3×3 board. This is no longer true. The hint service now chooses only among the directions the API sends for each board, and it holds no board rules (decision C in section 8).
 
 | # | Test | Expected |
 |---|---|---|
@@ -117,13 +121,15 @@ Expected failure: page does not render 5×5, no journal, no victory screen.
 | B13 | Hidden information | none: the whole map is visible by design |
 | B14 | Ghosts visible before any encounter | both ghosts drawn at (2,3) and (4,2) on a new game; legend shows the penalty values |
 
+B6, B7 and B9 differ from the page. Section 9 records the actual page text. The rows above are kept as written.
+
 ## 6. Release, telemetry and restart (P5 integration)
 
 | # | Check | Expected |
 |---|---|---|
-| R1 | NOT APPLICABLE: the reference rehearsal was retired with the reference game. The Mansion rehearsal is R2 | see `evidence/archive-treasure-hunt-3x3/r1-reference/` (historical) |
+| R1 | NOT APPLICABLE: the reference rehearsal was retired with the reference game. The Mansion rehearsal is R2 | see (legacy 3×3 record, removed 2026-12-14) (historical) |
 | R2 | Mansion rehearsal (new scenario, supplied checker extended) | PASS in all three modes |
-| R3 | NOT APPLICABLE: there is no reference known-good image in this release. The Mansion known-good image is a separate, still-pending step (see ACCEPTANCE-REPORT) | historical: `evidence/archive-treasure-hunt-3x3/R3-known-good-provenance/` |
+| R3 | NOT APPLICABLE: there is no reference known-good image in this release. The Mansion known-good image is a separate, still-pending step (see ACCEPTANCE-REPORT) | historical: (legacy 3×3 record, removed 2026-12-14) |
 | R4 | `release/p5_release.py check --board mansion-5x5` (Mansion check only; the reference check was removed) | PASS in `evidence/mansion-only/release-workflow/` |
 | R5 | Telemetry: one accepted and one failed action | requestId in Grafana, status 500, outcome rejected |
 | R6 | Stop and restart with retained database | same mansion session, every field equal |
@@ -144,3 +150,17 @@ Expected failure: page does not render 5×5, no journal, no victory screen.
 - B: the door needs the key. Entering without it is rejected with no move consumed (U6, H6, B3).
 - C: C# is the single source of truth. Hint tests J1–J7 check the hint service only chooses from the server's permitted list. Tests on the old `treasure-rules.mjs` are removed for the mansion board, and the `reference` hint tests stay.
 - D: ghost locations are visible from the start. Added test B14: before any encounter, all ghosts are drawn on the 5×5 grid, with labels for both.
+
+## 9. Discrepancy note: plan wording and the page (2026-12-14)
+
+The browser tests check the page as it is. The original plan wording is kept in this table unchanged, so the difference is visible. The page text below was checked against `Api/wwwroot/mansion.html`, `Api/wwwroot/mansion.js` and `checks/browser/mansion.mjs`.
+
+| Row | Original plan wording (kept as written) | Actual page (verified) | Where the check is | Resolution |
+|---|---|---|---|---|
+| B6 | "MYSTERY SOLVED" screen, final score 34, collected clues listed, New game button | Win panel: "You escaped the mansion! Final score 34, with 4 moves to spare. Choose New game to play again." Collected clues are shown as a count ("3 of 3"), not a list. The New game button is present. The text "MYSTERY SOLVED" does not appear anywhere in the page. | `checks/browser/mansion.mjs` line 253 checks "You escaped the mansion" and "Final score 34" | The page is the reference for browser tests. The wording above is documented here as the actual UI. |
+| B7 | "CASE FAILED" with reason, restart button | Failure panel: "Case failed: you ran out of moves (score N)." The restart control is New game. The text "CASE FAILED" (capitals) does not appear. | `checks/browser/mansion.mjs` line 271 checks "Case failed" and "ran out of moves" | The page is the reference. Wording and restart control documented here. |
+| B9 | Journal (hint) success, timeout, unavailable: messages shown; "Detective's Journal" | The hint button is labelled "Get a hint". The hint appears in the hint area (for example "Try east: Simulated model: east moves you closer to the key."). The text "Detective's Journal" does not appear. The unavailable message ("The hint service is unavailable. The game is unchanged.") is checked by `checks/browser/mansion-hint-down.mjs`. | `checks/browser/mansion.mjs` (hint source check) and `checks/browser/mansion-hint-down.mjs` | The page is the reference. "Get a hint" is the actual name of the control. |
+
+Also checked and consistent with the page: B5 ("moves down by 3"). A ghost step costs one move and the penalty costs two, so moves drop by 3 and the score drops by 5.
+
+Decision: this note resolves the wording difference for the browser tests. The rows above are not edited. If you prefer the plan wording to be the reference, the page and the browser checks would need changing; that is not part of this note.

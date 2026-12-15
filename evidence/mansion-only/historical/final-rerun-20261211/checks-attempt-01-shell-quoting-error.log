@@ -1,0 +1,13 @@
+fatal: cannot change to '/home/satyam-kumar/Desktop/saswati': No such file or directory
+# J4J5 2026-12-12T00:02:01+05:30 HEAD 
+python3: can't open file '/home/satyam-kumar/Desktop/saswati': [Errno 2] No such file or directory
+# exit 2
+# J6 2026-12-12T00:02:01+05:30
+python3: can't open file '/home/satyam-kumar/Desktop/saswati': [Errno 2] No such file or directory
+# exit 2
+# P4 2026-12-12T00:02:01+05:30
+python3: can't open file '/home/satyam-kumar/Desktop/saswati': [Errno 2] No such file or directory
+# exit 2
+# R6 2026-12-12T00:02:01+05:30
+python3: can't open file '/home/satyam-kumar/Desktop/saswati': [Errno 2] No such file or directory
+# exit 2

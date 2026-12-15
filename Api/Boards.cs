@@ -15,16 +15,27 @@ public sealed record HintContext(IReadOnlyList<string> PermittedDirections, Posi
 public sealed record EngineResult(bool Accepted, string? Reason, object State);
 
 /// <summary>
-/// One playable board. Routes never touch board geometry or rule details; they ask the engine.
-/// The state object is the board's own record (MansionState for the Haunted Mansion board).
+/// One playable board. Routes never touch board geometry or rule details; they ask the engine. Each session
+/// owns its board: the board object is created for the session and stored with it, so the same session always
+/// plays the same arrangement. The state object is the board's own record (MansionState for Haunted Mansion).
 /// </summary>
 public interface IBoardEngine
 {
     string BoardId { get; }
-    object BoardDocument();
-    object Start();
-    EngineResult Apply(object state, MoveAction action);
-    HintContext HintFor(object state);
+
+    /// <summary>A new random board for a new game. When previous is given, the new layout differs from it.</summary>
+    object NewBoard(Random random, object? previous);
+
+    /// <summary>The approved fixed board. Used on request (layout "classic") and for rows stored before per-session boards.</summary>
+    object ClassicBoard { get; }
+
+    /// <summary>The board as the API sends it (camelCase document).</summary>
+    object BoardDocument(object board);
+
+    object BoardFromDocument(string json);
+    object Start(object board);
+    EngineResult Apply(object board, object state, MoveAction action);
+    HintContext HintFor(object board, object state);
     object ParseState(string json);
 }
 
@@ -38,64 +49,51 @@ public sealed class RetiredBoardException(string boardId)
     public string BoardId { get; } = boardId;
 }
 
-/// <summary>The Haunted Mansion board (docs/API-CONTRACT-MANSION.md). Rules live only in MansionRules.</summary>
+/// <summary>The Haunted Mansion board engine. Rules live only in MansionRules; geometry comes from the session's board.</summary>
 public sealed class MansionEngine : IBoardEngine
 {
-    private static readonly MansionBoard Board = Mansion5x5.Board;
+    public string BoardId => Mansion5x5.Board.Id;
 
-    public string BoardId => Board.Id;
+    public object NewBoard(Random random, object? previous) =>
+        MansionBoardGenerator.Generate(random, previous as MansionBoard);
 
-    public object BoardDocument() => new
+    public object ClassicBoard => Mansion5x5.Board;
+
+    public object BoardDocument(object board) => MansionBoardDocument.FromBoard((MansionBoard)board);
+
+    public object BoardFromDocument(string json) =>
+        (System.Text.Json.JsonSerializer.Deserialize<MansionBoardDocument>(json, SessionMapping.Json)
+            ?? throw new InvalidOperationException("Stored board is empty.")).ToBoard();
+
+    public object Start(object board) => MansionRules.Initial((MansionBoard)board);
+
+    public EngineResult Apply(object board, object state, MoveAction action)
     {
-        id = Board.Id,
-        name = Board.Name,
-        width = Board.Width,
-        height = Board.Height,
-        start = new { x = Board.Start.X, y = Board.Start.Y },
-        walls = Board.Walls.Select(w => new { x = w.X, y = w.Y }),
-        clues = Board.Clues.Select(c => new { id = c.Id, x = c.X, y = c.Y, value = c.Value }),
-        key = new { id = Board.Key.Id, x = Board.Key.X, y = Board.Key.Y, value = Board.Key.Value },
-        doors = Board.Doors.Select(d => new { id = d.Id, x = d.X, y = d.Y }),
-        ghosts = Board.Ghosts.Select(g => new
-        {
-            id = g.Id,
-            x = g.X,
-            y = g.Y,
-            penalty = new { moves = g.PenaltyMoves, score = g.PenaltyScore },
-        }),
-        exit = new { x = Board.Exit.X, y = Board.Exit.Y },
-        initialMoves = Board.InitialMoves,
-        winBonusPerMove = Board.WinBonusPerMove,
-    };
-
-    public object Start() => MansionRules.Initial(Board);
-
-    public EngineResult Apply(object state, MoveAction action)
-    {
-        var result = MansionRules.Evaluate(Board, (MansionState)state, action);
+        var result = MansionRules.Evaluate((MansionBoard)board, (MansionState)state, action);
         return new EngineResult(result.Accepted, result.Reason, result.State);
     }
 
-    public HintContext HintFor(object state)
+    public HintContext HintFor(object board, object state)
     {
+        var b = (MansionBoard)board;
         var s = (MansionState)state;
         HintTarget? target = null;
         if (s.Status == "playing")
         {
             if (!s.HasKey)
             {
-                target = new HintTarget(Board.Key.X, Board.Key.Y, "the key");
+                target = new HintTarget(b.Key.X, b.Key.Y, "the key");
             }
             else
             {
-                var clue = Board.Clues.FirstOrDefault(c => !s.Collected.Contains(c.Id));
+                var clue = b.Clues.FirstOrDefault(c => !s.Collected.Contains(c.Id));
                 target = clue is null
-                    ? new HintTarget(Board.Exit.X, Board.Exit.Y, "the exit")
+                    ? new HintTarget(b.Exit.X, b.Exit.Y, "the exit")
                     : new HintTarget(clue.X, clue.Y, "the next clue");
             }
         }
-        return new HintContext(MansionRules.LegalDirections(Board, s), s.Position, target,
-            Board.InitialMoves - s.MovesRemaining);
+        return new HintContext(MansionRules.LegalDirections(b, s), s.Position, target,
+            b.InitialMoves - s.MovesRemaining);
     }
 
     public object ParseState(string json)

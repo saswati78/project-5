@@ -1,5 +1,7 @@
 # Acceptance report: Haunted Mansion Mystery (5×5), Mansion-only release
 
+> **Superseded.** The current results are in [FINAL-ACCEPTANCE-REPORT.md](FINAL-ACCEPTANCE-REPORT.md) (2026-12-14 pass). The statuses below are from an earlier pass and are kept as a record. Do not use them as current status.
+
 Written for: the facilitator and the reviewer of this P5 submission.
 
 Status words: **PASS** (a log or record in `evidence/mansion-only/` shows it), **PARTIAL** (some of it is shown),
@@ -32,13 +34,13 @@ Board: `mansion-5x5` only. Earlier results from before the migration are in `evi
 
 | ID | Requirement | Status | Evidence | Limitations |
 |---|---|---|---|---|
-| R1 | Reference rehearsal in three modes | NOT APPLICABLE | Reference rehearsal removed with the 3×3 game. Historical record: `evidence/archive-treasure-hunt-3x3/r1-reference/` | The Mansion rehearsal (R2) replaces it |
+| R1 | Reference rehearsal in three modes | NOT APPLICABLE | Reference rehearsal removed with the 3×3 game. Historical record: (legacy 3×3 record, removed 2026-12-14) | The Mansion rehearsal (R2) replaces it |
 | R2 | Mansion rehearsal in three modes (HTTP, hint, browser, restart) | PASS | `evidence/mansion-only/rehearsal-{success,validation,timeout}/`: HTTP 17/17, browser 18/18, hint HTTP 200 with source `model`, `fallback`, `fallback` respectively (`rehearsal-mansion.json`) | Browser headless Chromium only |
-| R3 | Known-good image provenance (reference) | NOT APPLICABLE | Historical record `evidence/archive-treasure-hunt-3x3/R3-known-good-provenance/` (the 3×3 known-good image) | No reference image exists in this release. A Mansion known-good image is part of R7 (NOT RUN) |
+| R3 | Known-good image provenance (reference) | NOT APPLICABLE | Historical record (legacy 3×3 record, removed 2026-12-14) (the 3×3 known-good image) | No reference image exists in this release. A Mansion known-good image is part of R7 (NOT RUN) |
 | R4 | Release check for Mansion | PASS | `evidence/mansion-only/release-workflow/`: `mansion-check-001.json` (6 checks, sync) and `mansion-check-002.json` (standalone `check`), both PASS | Local Podman only |
 | R5 | Telemetry: one accepted and one failed action, correlated in Grafana | PARTIAL | `evidence/mansion-only/checks/R5/`: 11/11 checks PASS (accepted action and injected save failure, each with a trace ID; stored state unchanged) | Run from the API built from source with the collector attached. **Not** in the release container, which has no `COLLECTOR_URL`. Container telemetry NOT VERIFIED |
 | R6 | Stop and restart keep the same session | PASS | `evidence/mansion-only/checks/R6/`: 16/16 (session envelope equal before and after restart; a move after restart costs one move) | Process restart on one machine |
-| R7 | Rollback to a known-good image; stored data readable | NOT RUN | The earlier R7 (reference known-good image) is historical: `evidence/archive-treasure-hunt-3x3/r7-*`. No Mansion known-good record exists yet | See section 5. Needs two Mansion images and your approval |
+| R7 | Rollback to a known-good image; stored data readable | NOT RUN | The earlier R7 (reference known-good image) is historical: (legacy 3×3 record, removed 2026-12-14). No Mansion known-good record exists yet | See section 5. Needs two Mansion images and your approval |
 
 ## 3. Mansion tests
 
@@ -46,7 +48,7 @@ Board: `mansion-5x5` only. Earlier results from before the migration are in `evi
 
 | Test | Result | Evidence |
 |---|---|---|
-| U1–U25 (`Rules.Mansion.Tests`) | PASS, 25/25 | `evidence/mansion-only/rules-and-hint/rules-mansion-U1-U25.log`; also in the release pipeline log |
+| U1–U25 (`Rules.Mansion.Tests`) | PASS, 25/25 | `evidence/mansion-only/historical/rules-and-hint/rules-mansion-U1-U25.log`; also in the release pipeline log |
 
 ### 3.2 HTTP (H1–H16, J7)
 
@@ -65,7 +67,7 @@ H14 (save failure keeps the last confirmed state) is in this suite and in R5.
 | J5 malformed or contract-violating reply: 503, state unchanged | PASS | `evidence/mansion-only/checks/J4-J5/mansion-hint-failure.json` (`passed: true`; J4 and J5 together 39/39 checks) |
 | J6 envelope suggests a wall or locked door: 503 | PASS, 13/13 | `evidence/mansion-only/checks/J6/` |
 | J7 hint after win or loss: `hint: null` | PASS | HTTP suite (`evidence/mansion-only/rehearsal-*/tests-mansion.log`) |
-| Hint service unit contract (25 tests, including a guard that no hint file imports `treasure-rules`) | PASS, 25/25 | `evidence/mansion-only/rules-and-hint/hint-server-J-contract.log` |
+| Hint service unit contract (25 tests, including a guard that no hint file imports `treasure-rules`) | PASS, 25/25 | `evidence/mansion-only/historical/rules-and-hint/hint-server-J-contract.log` |
 
 Human judgement of hint usefulness is NOT VERIFIED (section 5).
 
@@ -82,7 +84,7 @@ Browser evidence is headless Chromium only (Playwright 1.61.0). Wording differen
 
 | Test | Result | Evidence |
 |---|---|---|
-| P1 legacy reference row | NOT APPLICABLE (reference retired). Replaced by the retired-row check below | historical `evidence/archive-treasure-hunt-3x3/tests-P1-legacy-reference-row/` |
+| P1 legacy reference row | NOT APPLICABLE (reference retired). Replaced by the retired-row check below | historical (legacy 3×3 record, removed 2026-12-14) |
 | Retired-row safety: a stored `reference` row gives 410 `BOARD_RETIRED` on GET, action and hint; the row's raw bytes are unchanged; a Mansion session still works on the same database | PASS, 10/10 | `evidence/mansion-only/checks/retired-row/` |
 | P2 reference unchanged | NOT APPLICABLE (no reference gameplay remains) | — |
 | P3 Mansion survives restart | PASS, 16/16 (same run as R6) | `evidence/mansion-only/checks/R6/` |

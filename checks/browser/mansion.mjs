@@ -35,6 +35,40 @@ async function newGame(page) {
   await page.waitForFunction(() => document.querySelector('#busy').hidden);
 }
 
+/**
+ * A scripted game on the classic (fixed) board. The API creates it with layout "classic"; the page loads it
+ * through its own Load box, so the moves still go through the real buttons. Used by the route tests.
+ */
+async function classicGame(page) {
+  const id = await page.evaluate(async () => {
+    const r = await fetch('/api/sessions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ boardId: 'mansion-5x5', layout: 'classic' }),
+    });
+    return (await r.json()).sessionId;
+  });
+  await page.fill('#session-id', id);
+  await Promise.all([
+    page.waitForResponse((r) => r.url().includes('/api/sessions/') && r.request().method() === 'GET'),
+    page.click('#load-session'),
+  ]);
+  await page.waitForFunction(() => document.querySelector('#busy').hidden);
+}
+
+/** The aria-label of every tile, in order: a full picture of the arrangement the page is showing. */
+async function layoutOf(page) {
+  return page.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => t.getAttribute('aria-label')).join('|'));
+}
+
+/** The board document the server stored with the current session (independent GET). */
+async function storedBoard(page) {
+  return page.evaluate(async () => {
+    const id = document.querySelector('#session-id').value;
+    return (await (await fetch(`/api/sessions/${encodeURIComponent(id)}`)).json()).board;
+  });
+}
+
 /** Sends one move through the real button and waits for the API response. Returns the HTTP status. */
 async function move(page, direction) {
   const [response] = await Promise.all([
@@ -111,7 +145,7 @@ test('B1', 'New game: 5x5 board, detective at (0,4), 26 moves', async (page, che
 
 test('B2', 'Movement: each direction updates position and moves left', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   const steps = [['east', '(1,4)', '25'], ['north', '(1,3)', '24'], ['south', '(1,4)', '23'], ['west', '(0,4)', '22']];
   for (const [dir, pos, moves] of steps) {
     const status = await move(page, dir);
@@ -127,7 +161,7 @@ test('B2', 'Movement: each direction updates position and moves left', async (pa
 
 test('B3', 'Blocked moves: walls, board edges and the locked door cost no moves', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   for (const dir of ['north', 'west', 'south']) {
     const before = await snapshot(page);
     const status = await move(page, dir);
@@ -158,7 +192,7 @@ test('B3', 'Blocked moves: walls, board edges and the locked door cost no moves'
 
 test('B4', 'Clue and key pickups update score, status and the board', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   await move(page, 'east');
   let status = await move(page, 'east');
   let s = await snapshot(page);
@@ -180,7 +214,7 @@ test('B4', 'Clue and key pickups update score, status and the board', async (pag
 
 test('B5', 'Ghost A: penalty applied once, revisit costs one move only', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   await move(page, 'east');
   await move(page, 'north');
   const status = await move(page, 'east'); // into ghost A at (2,3)
@@ -205,7 +239,7 @@ test('B5', 'Ghost A: penalty applied once, revisit costs one move only', async (
 
 test('B6', 'Official route: win with score 34, 4 moves left', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   let rejected = null;
   for (const [index, dir] of OFFICIAL_ROUTE.entries()) {
     const status = await move(page, dir);
@@ -224,7 +258,7 @@ test('B6', 'Official route: win with score 34, 4 moves left', async (page, check
 
 test('B7', 'Loss: running out of moves shows the failure panel and disables controls', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   // Bounce between (0,4) and (1,4): no ghost, clue or door, so every move costs one move. 26 moves in all.
   const pattern = ['east', 'west'];
   for (let i = 0; i < 26; i += 1) {
@@ -244,7 +278,7 @@ test('B7', 'Loss: running out of moves shows the failure panel and disables cont
 
 test('B8', 'Controls disabled after a win; the stored state cannot change from the page', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   for (const dir of OFFICIAL_ROUTE) await move(page, dir);
   check((await directionsDisabled(page)).every(Boolean), 'all four move buttons disabled after win');
   const before = await snapshot(page);
@@ -271,7 +305,7 @@ async function askHint(page) {
 
 test('B9', 'Hint: the server suggests a permitted direction, shown clearly; the game does not change', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   const before = await snapshot(page);
   const beforeServer = await stored(page);
   const { status, body } = await askHint(page);
@@ -291,7 +325,7 @@ test('B9', 'Hint: the server suggests a permitted direction, shown clearly; the 
 
 test('B9b', 'Hint: fallback shown; unavailable and empty replies handled; the game stays unchanged', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   const before = await snapshot(page);
   const json = (status, data) => ({ status, contentType: 'application/json', body: JSON.stringify(data) });
 
@@ -325,7 +359,7 @@ test('B9b', 'Hint: fallback shown; unavailable and empty replies handled; the ga
 
 test('B9c', 'Hint is disabled after a win or a loss; the server gives no hint for a finished game', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   for (const dir of OFFICIAL_ROUTE) await move(page, dir);
   check(await page.isDisabled('#hint'), 'hint button disabled after win');
   const direct = await page.evaluate(async () => {
@@ -336,7 +370,7 @@ test('B9c', 'Hint is disabled after a win or a loss; the server gives no hint fo
   check(direct.status === 200 && direct.body.hint === null && direct.body.source === 'fallback',
     `server gives hint null after win (HTTP ${direct.status}, source ${direct.body.source})`);
 
-  await newGame(page);
+  await classicGame(page);
   const pattern = ['east', 'west'];
   for (let i = 0; i < 26; i += 1) await move(page, pattern[i % 2]);
   check(await page.getAttribute('#outcome', 'data-status') === 'lost', 'loss reached');
@@ -345,7 +379,7 @@ test('B9c', 'Hint is disabled after a win or a loss; the server gives no hint fo
 
 test('B9d', 'Hints never suggest an illegal direction: each suggested move is accepted by the server', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   let played = 0;
   const rejected = [];
   while (played < 14 && !(await page.isDisabled('#hint'))) {
@@ -365,7 +399,7 @@ test('B9d', 'Hints never suggest an illegal direction: each suggested move is ac
 
 test('B10', 'Session restores after a page refresh; unknown saved session is forgotten', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   await move(page, 'east');
   await move(page, 'east'); // key
   const before = await snapshot(page);
@@ -391,7 +425,7 @@ test('B10', 'Session restores after a page refresh; unknown saved session is for
 test('B12', 'Narrow layout (360 px): no horizontal scroll, board square and inside the screen', async (page, check) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   const m = await page.evaluate(() => {
     const board = document.querySelector('#board').getBoundingClientRect();
     const tiles = [...document.querySelectorAll('.tile')].map((t) => t.getBoundingClientRect());
@@ -411,7 +445,7 @@ test('B12', 'Narrow layout (360 px): no horizontal scroll, board square and insi
 
 test('B13', 'No hidden information: every tile is visible and labelled', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   const tiles = await page.locator('.tile').all();
   let visible = 0; let labelled = 0;
   for (const el of tiles) {
@@ -425,7 +459,7 @@ test('B13', 'No hidden information: every tile is visible and labelled', async (
 
 test('B14', 'Ghosts visible before any encounter; legend shows the penalty values', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   const a = await tileLabel(page, 2, 3);
   const b = await tileLabel(page, 4, 2);
   check(a.startsWith('Ghost A') && !a.includes('already met'), `ghost A drawn at (2,3) before encounter (${a})`);
@@ -438,7 +472,7 @@ test('B14', 'Ghosts visible before any encounter; legend shows the penalty value
 
 test('B15', 'Fail next save: the failure is shown, the state is unchanged, the checkbox resets', async (page, check) => {
   await openMansion(page);
-  await newGame(page);
+  await classicGame(page);
   const before = await snapshot(page);
   // The Testing section is collapsed by default. A user opens it first.
   await page.locator('details', { hasText: 'Testing' }).locator('summary').click();
@@ -456,6 +490,42 @@ test('B15', 'Fail next save: the failure is shown, the state is unchanged, the c
   await move(page, 'east');
   const next = await snapshot(page);
   check(next.position === '(1,4)' && next.moves === '25' && next.error === '', 'the next move succeeds and clears the error');
+});
+
+test('B16', 'Each New game gets a new arrangement, drawn from the board the server stored', async (page, check) => {
+  await openMansion(page);
+  const layouts = [];
+  for (let i = 0; i < 3; i += 1) {
+    await newGame(page);
+    layouts.push(await layoutOf(page));
+    const board = await storedBoard(page);
+    const expected = [
+      ...board.walls.map((w) => [w.x, w.y, 'Wall']),
+      ...board.clues.map((c) => [c.x, c.y, 'Clue']),
+      [board.key.x, board.key.y, 'Key'],
+      [board.doors[0].x, board.doors[0].y, 'Mansion door'],
+      ...board.ghosts.map((g) => [g.x, g.y, 'Ghost']),
+      [board.exit.x, board.exit.y, 'Exit'],
+    ];
+    const wrong = [];
+    for (const [x, y, label] of expected) {
+      const shown = await tileLabel(page, x, y);
+      if (!shown || !shown.startsWith(label)) wrong.push(`(${x},${y}) expected ${label}, shows ${shown}`);
+    }
+    check(wrong.length === 0, `game ${i + 1}: every wall and object is drawn where the server stored it${wrong.length ? ` (${wrong[0]})` : ''}`);
+  }
+  check(new Set(layouts).size === 3, 'three New game clicks show three different arrangements');
+});
+
+test('B17', 'A reloaded game keeps its own arrangement', async (page, check) => {
+  await openMansion(page);
+  await newGame(page);
+  const before = await layoutOf(page);
+  const sessionId = await page.inputValue('#session-id');
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('#session-id').value !== '' && document.querySelector('#busy').hidden);
+  check(await page.inputValue('#session-id') === sessionId, 'the same session is restored after reload');
+  check(await layoutOf(page) === before, 'the restored game has the same arrangement');
 });
 
 test('B11', 'The root address opens the Haunted Mansion page (the only page in this release)', async (page, check) => {

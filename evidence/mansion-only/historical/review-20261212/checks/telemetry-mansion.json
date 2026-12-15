@@ -1,0 +1,88 @@
+{
+  "workspace": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/work/review-02/r5",
+  "source": "/home/satyam-kumar/Desktop/saswati /w05-dotnet-application-development/projects/p5/source",
+  "boardId": "mansion-5x5",
+  "accepted": {
+    "requestId": "r5-acc-d67d8fa7a61a",
+    "httpStatus": 200,
+    "echoedRequestId": "r5-acc-d67d8fa7a61a",
+    "stateAfter": {
+      "position": {
+        "x": 1,
+        "y": 4
+      },
+      "movesRemaining": 25,
+      "score": 0,
+      "collected": [],
+      "status": "playing",
+      "hasKey": false,
+      "doorOpen": false,
+      "ghostsEncountered": []
+    }
+  },
+  "failed": {
+    "requestId": "r5-fail-e4601c529a7e",
+    "httpStatus": 500,
+    "code": "SAVE_FAILED",
+    "bodyRequestId": "r5-fail-e4601c529a7e"
+  },
+  "storedAfterFailure": {
+    "position": {
+      "x": 1,
+      "y": 4
+    },
+    "movesRemaining": 25,
+    "score": 0,
+    "collected": [],
+    "status": "playing",
+    "hasKey": false,
+    "doorOpen": false,
+    "ghostsEncountered": []
+  },
+  "grafana": {
+    "accepted": {
+      "ts": "2026-12-12T14:06:29.5396306Z",
+      "job": "academy-w5-actions",
+      "session": "r5",
+      "name": "game.action",
+      "spanId": "1bb090064bbf2093",
+      "spanStatus": "Unset",
+      "spanDurationMs": 120.6,
+      "requestId": "r5-acc-d67d8fa7a61a",
+      "status": 200,
+      "outcome": "accepted",
+      "traceId": "d59146a32729382f63b80fbfe380e03e",
+      "durationMs": 119
+    },
+    "failed": {
+      "ts": "2026-12-12T14:06:29.7665011Z",
+      "job": "academy-w5-actions",
+      "session": "r5",
+      "name": "game.action",
+      "spanId": "55e12ceb382fb1f7",
+      "spanStatus": "Error",
+      "spanDurationMs": 25.3,
+      "requestId": "r5-fail-e4601c529a7e",
+      "status": 500,
+      "outcome": "rejected",
+      "traceId": "d40760fe1c52d6db96f88e2094adf88f",
+      "durationMs": 25
+    },
+    "queryMode": "grafana-datasource"
+  },
+  "checks": {
+    "accepted action: HTTP 200": true,
+    "accepted action echoes its request ID": true,
+    "failed action: HTTP 500 SAVE_FAILED": true,
+    "failed action: response requestId matches": true,
+    "Grafana: accepted record found": true,
+    "Grafana: accepted record status 200, outcome accepted": true,
+    "Grafana: failed record found": true,
+    "Grafana: failed record status 500": true,
+    "Grafana: failed record outcome rejected": true,
+    "Grafana: failed record has traceId": true,
+    "stored state after failure equals last confirmed state": true
+  },
+  "passed": true,
+  "grafanaDashboardHint": "http://127.0.0.1:48939/d/academy-w5-hints?var-request_id=r5-fail-e4601c529a7e"
+}

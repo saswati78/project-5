@@ -91,7 +91,7 @@ def main():
         if not w.wait_ready(base_url + "/health", 90, proc):
             w.fail("API did not start")
         for board in ("mansion-5x5",):
-            _, _, session = w.http("POST", base_url + "/api/sessions", {"boardId": board})
+            _, _, session = w.http("POST", base_url + "/api/sessions", {"boardId": board, "layout": "classic"})
             sid = session["sessionId"]
             status, _, moved = w.http("POST", f"{base_url}/api/sessions/{sid}/actions",
                                       {"type": "move", "direction": "east"})
@@ -110,10 +110,13 @@ def main():
         evidence["migrationHistory"] = history
         rows = []
         for session_id, board_id, state_json in con.execute('SELECT "SessionId","BoardId","StateJson" FROM "Sessions"'):
-            state = json.loads(state_json)
+            stored = json.loads(state_json)
+            # Rows written since per-session boards hold { "board": ..., "state": ... }; older rows hold the state itself.
+            state = stored["state"] if isinstance(stored, dict) and "state" in stored else stored
             rows.append({"sessionId": session_id, "boardId": board_id,
                          "stateKeys": sorted(state.keys()) if isinstance(state, dict) else None,
-                         "hasKeyField": isinstance(state, dict) and "hasKey" in state})
+                         "hasKeyField": isinstance(state, dict) and "hasKey" in state,
+                         "storedFormat": "board+state" if state is not stored else "state-only"})
         evidence["rows"] = rows
     finally:
         con.close()

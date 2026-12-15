@@ -45,13 +45,22 @@ public static class SessionMapping
     /// <summary>Web defaults: camelCase names, so every GameState field round-trips.</summary>
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
+    /// <summary>
+    /// StateJson holds { "board": <board document>, "state": <state> }. Rows written before per-session boards
+    /// hold the bare state only; they are read as the classic board, unchanged.
+    /// </summary>
     public static SessionRow ToRow(Session session)
     {
+        var engine = Boards.Get(session.BoardId) ?? throw new RetiredBoardException(session.BoardId);
         return new SessionRow
         {
             SessionId = session.SessionId,
             BoardId = session.BoardId,
-            StateJson = JsonSerializer.Serialize(session.State, Json),
+            StateJson = JsonSerializer.Serialize(new
+            {
+                board = engine.BoardDocument(session.Board),
+                state = session.State,
+            }, Json),
         };
     }
 
@@ -59,6 +68,29 @@ public static class SessionMapping
     public static Session FromRow(SessionRow row)
     {
         var engine = Boards.Get(row.BoardId) ?? throw new RetiredBoardException(row.BoardId);
-        return new Session(row.SessionId, row.BoardId, engine.ParseState(row.StateJson));
+        using var document = JsonDocument.Parse(row.StateJson);
+        var root = document.RootElement;
+        if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("board", out var board)
+            && root.TryGetProperty("state", out var state))
+        {
+            return new Session(row.SessionId, row.BoardId, engine.ParseState(state.GetRawText()),
+                engine.BoardFromDocument(board.GetRawText()));
+        }
+
+        return new Session(row.SessionId, row.BoardId, engine.ParseState(row.StateJson), engine.ClassicBoard);
+    }
+
+    /// <summary>The response envelope: sessionId, boardId, state, id (same as sessionId) and the session's board.</summary>
+    public static object Envelope(Session session)
+    {
+        var engine = Boards.Get(session.BoardId) ?? throw new RetiredBoardException(session.BoardId);
+        return new
+        {
+            sessionId = session.SessionId,
+            boardId = session.BoardId,
+            state = session.State,
+            id = session.SessionId,
+            board = engine.BoardDocument(session.Board),
+        };
     }
 }

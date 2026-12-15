@@ -104,7 +104,7 @@ def main():
                               cwd=os.path.join(build_dir, "Api"), env=env, log_path=os.path.join(ws, "api.log"))
             if not w.wait_ready(base + "/health", 90, api):
                 w.fail("API did not start")
-            _, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5"})
+            _, _, created = w.http("POST", base + "/api/sessions", {"boardId": "mansion-5x5", "layout": "classic"})
             sid = created["sessionId"]
             for d in ROUTE_TO_31:
                 status, _, env_ = w.http("POST", f"{base}/api/sessions/{sid}/actions", {"type": "move", "direction": d})

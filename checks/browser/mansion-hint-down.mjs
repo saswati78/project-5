@@ -30,9 +30,19 @@ try {
   await page.goto(MANSION);
   await page.waitForSelector('.tile');
   await page.waitForFunction(() => document.querySelector('#loading').hidden);
+  // A classic-board game (east is the legal first move here), loaded through the page's Load box.
+  const sessionId = await page.evaluate(async () => {
+    const r = await fetch('/api/sessions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ boardId: 'mansion-5x5', layout: 'classic' }),
+    });
+    return (await r.json()).sessionId;
+  });
+  await page.fill('#session-id', sessionId);
   await Promise.all([
-    page.waitForResponse((r) => r.url().endsWith('/api/sessions') && r.request().method() === 'POST'),
-    page.click('#new-game'),
+    page.waitForResponse((r) => r.url().includes('/api/sessions/') && r.request().method() === 'GET'),
+    page.click('#load-session'),
   ]);
   await page.waitForFunction(() => document.querySelector('#busy').hidden);
 
